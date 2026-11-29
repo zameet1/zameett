@@ -65,11 +65,33 @@ export default async function ArticlePage({ params }) {
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: article.faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
   } : null;
+  const howToSchema = post.schemaType === "HowTo" ? {
+    "@context": "https://schema.org", "@type": "HowTo", "@id": pageUrl + "#how-to",
+    name: post.title, description: post.description, url: pageUrl, image: absoluteUrl(post.image),
+    inLanguage: "en", datePublished: post.date, dateModified: updatedDate,
+    mainEntityOfPage: pageUrl,
+    author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about") },
+    publisher: { "@id": ORGANIZATION_ID },
+    step: article.sections.map((section, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: section.heading.replace(/^\d+\.\s*/, ""),
+      text: [...section.paragraphs, ...(section.bullets || [])].join(" "),
+      url: pageUrl + "#" + sectionId(section.heading),
+    })),
+  } : null;
+  const resourcePromo = post.resourcePromo || {
+    title: "Project checklist",
+    description: "Prepare the information needed for a clearer development or production quote.",
+    href: "/resources/fashion-development-brief-checklist",
+    label: "Open free checklist",
+  };
 
   return <>
     <JsonLd data={articleSchema} />
     <JsonLd data={breadcrumbSchema} />
     {faqSchema && <JsonLd data={faqSchema} />}
+    {howToSchema && <JsonLd data={howToSchema} />}
     <main className="journal-article" id="article">
       <header className="intent-hero article-editorial-hero">
         <div className="inner intent-hero-grid">
@@ -149,7 +171,7 @@ export default async function ArticlePage({ params }) {
 
         <aside className="article-sidebar reveal">
           <div><span>In this guide</span><ol>{article.sections.map((section) => <li key={section.heading}><a href={"#" + sectionId(section.heading)}>{section.heading.replace(/^\d+\.\s*/, "")}</a></li>)}</ol></div>
-          <div className="article-sidebar-card"><span>Project checklist</span><p>Prepare the information needed for a clearer development or production quote.</p><Link href="/resources/fashion-development-brief-checklist">Open free checklist &rarr;</Link></div>
+          <div className="article-sidebar-card"><span>{resourcePromo.title}</span><p>{resourcePromo.description}</p><Link href={resourcePromo.href}>{resourcePromo.label} &rarr;</Link></div>
           <div className="article-sidebar-card"><span>Relevant service</span><p>{post.serviceLabel || "Compare Zameett service paths."}</p><Link href={post.serviceHref || "/services"}>View service &rarr;</Link></div>
         </aside>
       </div>
