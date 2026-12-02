@@ -9,6 +9,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import OpenAIAdsPixel from "@/components/OpenAIAdsPixel";
 import AttributionTracker from "@/components/AttributionTracker";
 import PwaManager from "@/components/PwaManager";
+import { CHRISTMAS_DECOR_ENABLED } from "@/lib/siteFlags";
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createSiteIdentitySchema } from "@/lib/seo";
 
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["300","400","600","700"], style: ["normal","italic"] });
@@ -71,7 +72,7 @@ export default function RootLayout({ children }) {
           "})(window,document,'script','dataLayer','" + googleTagManagerId + "');"
         }} />
       </head>
-      <body>
+      <body className={CHRISTMAS_DECOR_ENABLED ? "christmas-season" : undefined}>
         <noscript><iframe src={"https://www.googletagmanager.com/ns.html?id=" + googleTagManagerId} height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" /></noscript>
         <JsonLd data={createSiteIdentitySchema()} />
         <GoogleAnalytics />

@@ -2988,3 +2988,57 @@ footer.site-footer{padding:clamp(48px,6vw,78px) var(--gutter) 28px;background:ra
   .site-header .nav-resources-menu,.site-header .nav-menu-trigger svg,.mobile-menu,.mobile-nav-submenu,.footer-project-actions a,.footer-contact-shortcuts>a,.site-footer .f-social-btn,.site-footer .footer-col-panel{transition:none!important;transform:none!important}
   .mobile-menu:not(.open){transform:translateX(104%)!important}
 }
+
+/* == CHRISTMAS 2026 — removable seasonal layer ==
+   Decorative only: no layout height, metadata, service copy or CTA changes. */
+.christmas-season>nav.site-header::after{content:"";position:absolute;right:0;bottom:-1px;left:0;height:2px;pointer-events:none;background:linear-gradient(90deg,rgba(41,76,60,0),rgba(41,76,60,.75) 17%,rgba(201,169,110,.8) 49%,rgba(41,76,60,.75) 83%,rgba(41,76,60,0));opacity:.72}
+.christmas-season .header-brand .logo{position:relative;display:inline-block;width:max-content}
+.christmas-season .header-brand .logo::after{content:"";position:absolute;top:-5px;right:-16px;width:10px;height:10px;background:var(--gold);clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);filter:drop-shadow(0 0 7px rgba(201,169,110,.55));animation:christmas-star-glow 4.8s ease-in-out infinite}
+.christmas-season .home .hero{isolation:isolate}
+.christmas-season .home .hero-content{position:relative;z-index:2}
+.christmas-season-label{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px;padding:8px 12px 8px 10px;border:1px solid rgba(232,213,176,.3);border-radius:999px;background:rgba(20,8,14,.24);box-shadow:inset 0 1px rgba(255,255,255,.06);color:var(--gold-lt);font:600 8.5px/1 var(--font-jost),sans-serif;letter-spacing:.17em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.christmas-season-label>span{width:8px;height:8px;flex:0 0 auto;background:var(--gold);clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}
+.christmas-season-label>b{padding-left:9px;border-left:1px solid rgba(232,213,176,.28);color:rgba(250,247,242,.72);font:inherit;letter-spacing:.12em}
+.christmas-hero-decor{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.christmas-hero-sprig{position:absolute;top:clamp(102px,13vh,152px);right:clamp(26px,4.8vw,78px);width:clamp(150px,17vw,240px);height:auto;opacity:.88;filter:drop-shadow(0 18px 28px rgba(14,6,10,.32));transform:rotate(2deg)}
+.christmas-sprig-stem{fill:none;stroke:rgba(232,213,176,.78);stroke-width:2;stroke-linecap:round}
+.christmas-sprig-needles{fill:none;stroke:rgba(73,112,87,.9);stroke-width:7;stroke-linecap:round}
+.christmas-sprig-thread{fill:none;stroke:rgba(232,213,176,.72);stroke-width:1.4;stroke-linecap:round}
+.christmas-bauble{stroke:rgba(250,247,242,.65);stroke-width:1.5}
+.christmas-bauble-gold{fill:rgba(201,169,110,.92)}
+.christmas-bauble-berry{fill:rgba(119,29,61,.95)}
+.christmas-sprig-star{fill:rgba(232,213,176,.94);filter:drop-shadow(0 0 7px rgba(232,213,176,.42))}
+.christmas-glint{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(250,247,242,.74);box-shadow:0 0 9px rgba(232,213,176,.6);animation:christmas-glint-drift 7.5s ease-in-out infinite}
+.christmas-glint-two,.christmas-glint-five{width:3px;height:3px;background:rgba(201,169,110,.9)}
+.christmas-glint-one{top:22%;right:34%;animation-delay:-1.8s}
+.christmas-glint-two{top:38%;right:9%;animation-delay:-5.2s}
+.christmas-glint-three{top:59%;right:26%;animation-delay:-3.5s}
+.christmas-glint-four{top:78%;right:12%;animation-delay:-6.4s}
+.christmas-glint-five{top:31%;right:47%;animation-delay:-2.4s}
+.christmas-glint-six{top:69%;right:43%;animation-delay:-4.7s}
+.christmas-season footer.site-footer{position:relative;isolation:isolate}
+.christmas-season footer.site-footer::before{content:"";position:absolute;z-index:2;top:0;right:var(--gutter);left:var(--gutter);height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(73,112,87,.72) 24%,rgba(201,169,110,.85) 50%,rgba(73,112,87,.72) 76%,transparent)}
+.christmas-season .footer-project-panel{position:relative;overflow:hidden}
+.christmas-season .footer-project-panel::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 7% 18%,rgba(232,213,176,.2) 0 2px,transparent 2.7px),radial-gradient(circle at 82% 23%,rgba(201,169,110,.21) 0 2px,transparent 2.7px),radial-gradient(circle at 91% 68%,rgba(250,247,242,.13) 0 1.5px,transparent 2.2px),linear-gradient(135deg,rgba(44,80,63,.1),transparent 34%)}
+.christmas-season .footer-project-panel>*{position:relative;z-index:1}
+@keyframes christmas-star-glow{0%,100%{opacity:.62;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes christmas-glint-drift{0%,100%{opacity:.28;transform:translate3d(0,5px,0) scale(.8)}50%{opacity:.9;transform:translate3d(0,-10px,0) scale(1.12)}}
+@media(max-width:960px){
+  .christmas-hero-sprig{top:94px;right:18px;width:150px;opacity:.55}
+  .christmas-glint-one,.christmas-glint-three,.christmas-glint-five{display:none}
+  .christmas-glint-two{top:21%;right:26%}
+  .christmas-glint-four{top:72%;right:9%}
+  .christmas-glint-six{top:48%;right:18%}
+}
+@media(max-width:520px){
+  .christmas-season .header-brand .logo::after{top:-4px;right:-13px;width:8px;height:8px}
+  .christmas-season-label{gap:7px;margin-bottom:16px;padding:7px 9px;font-size:8.5px;letter-spacing:.12em}
+  .christmas-season-label>b{padding-left:7px}
+  .christmas-hero-sprig{top:88px;right:-34px;width:128px;opacity:.38}
+  .christmas-glint-two{top:17%;right:27%}
+  .christmas-glint-four{display:none}
+  .christmas-glint-six{top:58%;right:10%}
+}
+@media(prefers-reduced-motion:reduce){
+  .christmas-season .header-brand .logo::after,.christmas-glint{animation:none!important}
+}
