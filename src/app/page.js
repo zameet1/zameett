@@ -4,6 +4,8 @@ import CoverImage from "@/components/CoverImage";
 import WorkShowcase from "@/components/WorkShowcase";
 import ProjectBriefPanel from "@/components/ProjectBriefPanel";
 import HomePricingHighlight from "@/components/HomePricingHighlight";
+import ChristmasHeroDecor from "@/components/ChristmasHeroDecor";
+import { CHRISTMAS_DECOR_ENABLED } from "@/lib/siteFlags";
 import { createPageMetadata } from "@/lib/seo";
 
 const homeTitle = "Fashion Design, Tech Packs & Modest-Wear Development | Zameett";
@@ -44,7 +46,9 @@ export default function HomePage() {
       <main className="home">
         <section className="hero">
           <div className="hero-bg"><CoverImage src="/images/21.jpeg" alt="Zameett fashion design and modest-wear development" priority /></div>
+          {CHRISTMAS_DECOR_ENABLED && <ChristmasHeroDecor />}
           <div className="hero-inner"><div className="hero-content">
+            {CHRISTMAS_DECOR_ENABLED && <p className="christmas-season-label"><span aria-hidden="true" /> Season&apos;s Greetings <b>December 2026</b></p>}
             <p className="hero-eyebrow">Pakistan-Based · UK & Worldwide Enquiries Welcome</p>
             <h1 className="hero-h1 home-hero-title">Fashion Design &amp; Tech Packs.<em>Build Your Collection With Clarity.</em></h1>
             <p className="hero-sub">Zameett provides original fashion design, technical drawings, production-ready tech packs and textile print design for clothing brands. We also review sampling and manufacturing briefs mainly for modest wear and abayas, with project-specific scope and MOQ confirmed before payment.</p>
