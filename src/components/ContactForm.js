@@ -86,7 +86,19 @@ function getPackagePrefill(packageParam) {
 }
 
 function getServicePrefill(serviceValue) {
-  if (["Custom Editable Tech-Pack Template", "Fashion Design & Tech Packs"].includes(serviceValue)) {
+  if (serviceValue === "Fashion Tech Pack (Abaya / Kaftan / Modest Wear)") {
+    return {
+      productCategory: "Modest wear / abaya",
+      projectRoute: "Design / technical development only",
+      numberOfStyles: "",
+    };
+  }
+
+  if ([
+    "Custom Editable Tech-Pack Template",
+    "Fashion Design & Tech Packs",
+    "Fashion Tech Pack & Technical Design",
+  ].includes(serviceValue)) {
     return {
       productCategory: "",
       projectRoute: "Design / technical development only",
@@ -94,7 +106,7 @@ function getServicePrefill(serviceValue) {
     };
   }
 
-  if (serviceValue === "Textile Print Design") {
+  if (["Textile Print Design", "Custom Textile Patterns & Artwork"].includes(serviceValue)) {
     return {
       productCategory: "Textile print / surface pattern",
       projectRoute: "Design / technical development only",
@@ -110,7 +122,12 @@ function getServicePrefill(serviceValue) {
     };
   }
 
-  if (serviceValue === "Modest-Wear Manufacturing") {
+  if ([
+    "Modest-Wear Manufacturing",
+    "Modest-Wear Sampling & Manufacturing",
+    "Custom Clothing Manufacturing (Private Label)",
+    "Sampling & Production",
+  ].includes(serviceValue)) {
     return {
       productCategory: "Modest wear / abaya",
       projectRoute: "Sampling and manufacturing",
