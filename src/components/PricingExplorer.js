@@ -100,55 +100,54 @@ function PackageCard({ pricingPackage, index }) {
   );
 }
 
-function categoryFromHash() {
-  if (typeof window === "undefined") return "";
-  const hash = window.location.hash;
-  const tabPrefix = "#pricing-tab-";
-  const packagePrefix = "#package-";
-
-  if (hash.startsWith(tabPrefix)) {
-    const categoryId = decodeURIComponent(hash.slice(tabPrefix.length));
-    return PACKAGE_CATEGORIES.some((category) => category.id === categoryId) ? categoryId : "";
+function selectionFromHash(hash) {
+  let scrollId;
+  try {
+    scrollId = decodeURIComponent(hash.slice(1));
+  } catch {
+    return null;
   }
 
-  if (hash.startsWith(packagePrefix)) {
-    const packageSlug = decodeURIComponent(hash.slice(packagePrefix.length));
-    return PRICING_PACKAGES.find((item) => item.slug === packageSlug)?.category || "";
-  }
+  const category = PACKAGE_CATEGORIES.find(({ id }) => scrollId === `pricing-tab-${id}`);
+  if (category) return { categoryId: category.id, scrollId };
 
-  return "";
+  const pricingPackage = PRICING_PACKAGES.find(({ slug }) => scrollId === `package-${slug}`);
+  return pricingPackage ? { categoryId: pricingPackage.category, scrollId } : null;
 }
 
 export default function PricingExplorer() {
-  const [activeCategory, setActiveCategory] = useState(PACKAGE_CATEGORIES[0].id);
+  const [selection, setSelection] = useState({ categoryId: PACKAGE_CATEGORIES[0].id, scrollId: "" });
+  const activeCategory = selection.categoryId;
   const tabRefs = useRef([]);
 
   useEffect(() => {
     trackAnalyticsEvent("pricing_view", { page_path: "/pricing" });
 
-    function syncCategoryFromHash() {
-      const categoryId = categoryFromHash();
-      if (!categoryId) return;
-      const index = PACKAGE_CATEGORIES.findIndex((category) => category.id === categoryId);
-      setActiveCategory(categoryId);
-      window.requestAnimationFrame(() => {
-        tabRefs.current[index]?.scrollIntoView({ block: "nearest", inline: "center" });
-        if (window.location.hash.startsWith("#package-")) {
-          window.setTimeout(() => {
-            document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 80);
-        }
-      });
+    function syncSelectionFromHash() {
+      const linkedSelection = selectionFromHash(window.location.hash);
+      if (linkedSelection) setSelection(linkedSelection);
     }
 
-    syncCategoryFromHash();
-    window.addEventListener("hashchange", syncCategoryFromHash);
-    return () => window.removeEventListener("hashchange", syncCategoryFromHash);
+    syncSelectionFromHash();
+    window.addEventListener("hashchange", syncSelectionFromHash);
+    return () => window.removeEventListener("hashchange", syncSelectionFromHash);
   }, []);
+
+  useEffect(() => {
+    const { categoryId, scrollId } = selection;
+    if (!scrollId) return;
+
+    const linkedElement = document.getElementById(scrollId);
+    // Category links point to desktop tabs, which are hidden on narrow screens.
+    const target = linkedElement?.getClientRects().length
+      ? linkedElement
+      : document.getElementById(`pricing-panel-${categoryId}`);
+    target?.scrollIntoView({ block: "start", inline: "nearest" });
+  }, [selection]);
 
   function activateCategory(categoryId, focusIndex) {
     if (categoryId !== activeCategory) {
-      setActiveCategory(categoryId);
+      setSelection({ categoryId, scrollId: "" });
       trackAnalyticsEvent("pricing_category_change", { pricing_category: categoryId });
     }
 
