@@ -86,6 +86,12 @@ export default async function ArticlePage({ params }) {
     href: "/resources/fashion-development-brief-checklist",
     label: "Open free checklist",
   };
+  const quoteCta = post.quoteCta || {
+    title: "Develop your next product with a clear scope.",
+    description: "Share your category, style count, available files, quantity and target date. Zameett will recommend the most suitable design, technical-development, sampling or reviewed production route.",
+    href: "/contact#get-in-touch",
+    label: "Get a Quote",
+  };
 
   return <>
     <JsonLd data={articleSchema} />
@@ -158,9 +164,12 @@ export default async function ArticlePage({ params }) {
 
           <div className="article-end-cta reveal">
             <p className="s-tag">Apply This to Your Collection</p>
-            <h2>Develop your next product with a clear scope.</h2>
-            <p>Share your category, style count, available files, quantity and target date. Zameett will recommend the most suitable design, technical-development, sampling or reviewed production route.</p>
-            <div><Link href="/contact#get-in-touch" className="btn btn-gold">Get a Quote <span aria-hidden="true">&rarr;</span></Link><Link href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</Link></div>
+            <h2>{quoteCta.title}</h2>
+            <p>{quoteCta.description}</p>
+            <div>
+              <Link href={quoteCta.href} className="btn btn-gold">{quoteCta.label} <span aria-hidden="true">&rarr;</span></Link>
+              <Link href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</Link>
+            </div>
           </div>
 
           <section className="article-related">
