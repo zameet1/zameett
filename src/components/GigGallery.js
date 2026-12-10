@@ -2,7 +2,7 @@
 import { useState } from "react";
 import CoverImage from "./CoverImage";
 
-export default function GigGallery({ images, alt }) {
+export default function GigGallery({ images, thumbnails = images, alt }) {
   const [active, setActive] = useState(0);
   const [touchX, setTouchX] = useState(null);
   const count = images.length;
@@ -54,7 +54,7 @@ export default function GigGallery({ images, alt }) {
               aria-label={`View image ${i + 1}`}
               aria-current={i === active}
             >
-              <CoverImage src={src} alt="" sizes="120px" />
+              <CoverImage src={thumbnails[i] || src} alt="" sizes="120px" />
             </button>
           ))}
         </div>
