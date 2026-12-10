@@ -139,7 +139,7 @@ export default async function GigPage({ params }) {
             <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/services">Services</Link> &nbsp;/&nbsp; {gig.short}</p>
             <div className="gig-top reveal">
               {gig.slug === "fashion-tech-packs" && serviceInfo}
-              <GigGallery images={gig.gallery} alt={gig.title} />
+              <GigGallery images={gig.gallery} thumbnails={gig.thumbnails} alt={gig.title} />
               {gig.slug !== "fashion-tech-packs" && serviceInfo}
             </div>
             {gig.slug === "fashion-tech-packs" && <TechPackServiceExperience />}

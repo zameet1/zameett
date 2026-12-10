@@ -44,7 +44,8 @@ export const GIGS = [
     metaDescription: "Custom textile print design for fashion brands: seamless repeats, placement artwork and colourways. Packages from $60 USD; scope is confirmed before payment.",
     serviceValue: "Custom Textile Patterns & Artwork",
     cover: "/services/textile-1.jpeg",
-    gallery: ["/services/textile-1.jpeg", "/services/textile-2.jpeg", "/services/textile-3.jpeg"],
+    gallery: ["/services/textile-1.webp", "/services/textile-2.webp", "/services/textile-3.webp"],
+    thumbnails: ["/services/textile-1-thumb.webp", "/services/textile-2-thumb.webp", "/services/textile-3-thumb.webp"],
     pdf: "/services/textile-prints-portfolio.pdf",
     intro: [
       "Zameett develops original textile artwork around your brand direction, garment category, fabric, physical scale and intended print method. The service is suitable when you need artwork created for a defined fashion product rather than a generic stock pattern.",
