@@ -9,7 +9,8 @@ export const GIGS = [
     metaDescription: "Fashion tech pack services for UK and international clothing brands: technical flats, BOMs, measurements and supplier-ready files. Scope confirmed first.",
     serviceValue: "Fashion Tech Pack & Technical Design",
     cover: "/services/abaya-1.jpeg",
-    gallery: ["/services/abaya-1.jpeg", "/services/abaya-2.jpeg", "/services/abaya-3.jpeg"],
+    gallery: ["/services/abaya-1.webp", "/services/abaya-2.webp", "/services/abaya-3.webp"],
+    thumbnails: ["/services/abaya-1-thumb.webp", "/services/abaya-2-thumb.webp", "/services/abaya-3-thumb.webp"],
     intro: [
       "Modest garments often require specialist attention to proportion, drape, layering and embellishment placement. Our tech packs document these decisions clearly so your manufacturer has an accurate production reference.",
       "Technical-design support is also available for womenswear, menswear, childrenswear, streetwear, activewear, dresses and outerwear. Scope and deliverable formats are confirmed in the proposal for each project.",
@@ -79,7 +80,8 @@ export const GIGS = [
     metaDescription: "Modest-wear development, sampling and manufacturing support for UK and international brands. Pakistan-based; scope, MOQ and shipping quoted per project.",
     serviceValue: "Modest-Wear Sampling & Manufacturing",
     cover: "/services/manufacturing-1.jpeg",
-    gallery: ["/services/manufacturing-1.jpeg", "/services/manufacturing-2.jpeg", "/services/manufacturing-3.jpeg"],
+    gallery: ["/services/manufacturing-1.webp", "/services/manufacturing-2.webp", "/services/manufacturing-3.webp"],
+    thumbnails: ["/services/manufacturing-1-thumb.webp", "/services/manufacturing-2-thumb.webp", "/services/manufacturing-3-thumb.webp"],
     intro: [
       "Zameett helps modest-fashion brands move from an early idea or existing design into a clearly documented, sample-reviewed product. The route can include concept refinement, technical documentation, textile artwork, material sourcing, sampling and production coordination, depending on the brief.",
       "Our design and technical-development services support apparel categories beyond modest wear. Sampling and manufacturing specialisation is primarily abayas, kaftans, modest dresses, scarves, layering pieces and coordinated modest collections; every physical-production enquiry is reviewed for capability and fit.",
