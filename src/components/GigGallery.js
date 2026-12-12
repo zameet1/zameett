@@ -2,7 +2,7 @@
 import { useState } from "react";
 import CoverImage from "./CoverImage";
 
-export default function GigGallery({ images, thumbnails = images, alt }) {
+export default function GigGallery({ images, thumbnails = images, alt, imageAlts = [] }) {
   const [active, setActive] = useState(0);
   const [touchX, setTouchX] = useState(null);
   const count = images.length;
@@ -21,7 +21,7 @@ export default function GigGallery({ images, thumbnails = images, alt }) {
           setTouchX(null);
         }}
       >
-        <CoverImage src={images[active]} alt={alt} priority sizes="(max-width: 900px) 100vw, 50vw" />
+        <CoverImage src={images[active]} alt={imageAlts[active] || alt} priority sizes="(max-width: 900px) 100vw, 50vw" />
         {count > 1 && (
           <>
             <button
@@ -51,7 +51,7 @@ export default function GigGallery({ images, thumbnails = images, alt }) {
               type="button"
               className={`gig-thumb${i === active ? " active" : ""}`}
               onClick={() => setActive(i)}
-              aria-label={`View image ${i + 1}`}
+              aria-label={imageAlts[i] ? `View ${imageAlts[i]}` : `View image ${i + 1}`}
               aria-current={i === active}
             >
               <CoverImage src={thumbnails[i] || src} alt="" sizes="120px" />
