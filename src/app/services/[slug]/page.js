@@ -24,7 +24,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const gig = getGig(slug);
   if (!gig) return {};
-  return createPageMetadata({ title: gig.title, description: gig.metaDescription || gig.tagline, path: "/services/" + gig.slug, image: { url: gig.cover, width: 1600, height: 1132, alt: gig.title } });
+  return createPageMetadata({
+    title: gig.title,
+    description: gig.metaDescription || gig.tagline,
+    path: "/services/" + gig.slug,
+    image: { url: gig.cover, width: 1600, height: 1132, alt: gig.galleryAlts?.[0] || gig.title },
+  });
 }
 
 export default async function GigPage({ params }) {
@@ -42,7 +47,6 @@ export default async function GigPage({ params }) {
       ["What is a tech pack?", "/blog/what-is-a-tech-pack"],
       ["Create a clothing tech pack in 12 steps", "/blog/how-to-create-a-tech-pack"],
       ["How much does a tech pack cost?", "/blog/tech-pack-cost"],
-      ["See a production-ready tech pack structure", "/blog/tech-pack-example"],
       ["Understand the fashion BOM", "/blog/bill-of-materials-fashion"],
     ],
     "custom-textile-patterns": [
@@ -123,7 +127,15 @@ export default async function GigPage({ params }) {
           <div><span>Pricing</span><strong>Confirmed before payment</strong></div>
         </div>
       )}
-      {gig.slug === "fashion-tech-packs" && serviceActions}
+      {gig.slug === "fashion-tech-packs" && (
+        <>
+          {serviceActions}
+          <p className={styles.detailExample}>
+            <Link href="/blog/tech-pack-example" prefetch={false}>See a worked tech pack example</Link>
+            {" "}that follows one pocket from drawing to fit review on a fictional overshirt.
+          </p>
+        </>
+      )}
       <ul className="gig-highlights">{gig.list.slice(0, 4).map((item) => <li key={item}>{item}</li>)}</ul>
       {gig.slug !== "fashion-tech-packs" && serviceActions}
       {gig.pdf && <a className="gig-pdf-dl" href={gig.pdf} download>&#8681; Download portfolio (PDF)</a>}
@@ -139,7 +151,12 @@ export default async function GigPage({ params }) {
             <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/services">Services</Link> &nbsp;/&nbsp; {gig.short}</p>
             <div className="gig-top reveal">
               {gig.slug === "fashion-tech-packs" && serviceInfo}
-              <GigGallery images={gig.gallery} thumbnails={gig.thumbnails} alt={gig.title} />
+              <GigGallery
+                images={gig.gallery}
+                thumbnails={gig.thumbnails}
+                alt={gig.title}
+                imageAlts={gig.galleryAlts}
+              />
               {gig.slug !== "fashion-tech-packs" && serviceInfo}
             </div>
             {gig.slug === "fashion-tech-packs" && <TechPackServiceExperience />}

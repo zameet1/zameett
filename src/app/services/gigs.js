@@ -2,15 +2,19 @@
 export const GIGS = [
   {
     slug: "fashion-tech-packs",
-    updatedDate: "2026-11-19",
+    updatedDate: "2026-12-12",
     title: "Fashion Tech Pack Services & Technical Design",
     short: "Fashion Tech Packs",
     tagline: "Professional fashion design and production-ready tech packs for clothing brands preparing to sample, quote or manufacture.",
     metaDescription: "Fashion tech pack services for UK and international clothing brands: technical flats, BOMs, measurements and supplier-ready files. Scope confirmed first.",
     serviceValue: "Fashion Tech Pack & Technical Design",
-    cover: "/services/abaya-1.jpeg",
-    gallery: ["/services/abaya-1.webp", "/services/abaya-2.webp", "/services/abaya-3.webp"],
-    thumbnails: ["/services/abaya-1-thumb.webp", "/services/abaya-2-thumb.webp", "/services/abaya-3-thumb.webp"],
+    cover: "/services/abaya-3.jpeg",
+    gallery: ["/services/abaya-3.webp", "/images/techpack.jpeg"],
+    thumbnails: ["/services/abaya-3-thumb.webp", "/services/tech-pack-tablet-thumb.webp"],
+    galleryAlts: [
+      "Abaya technical flats, materials and measurement sheets",
+      "Garment illustrations and specification pages on a tablet beside fabric swatches",
+    ],
     intro: [
       "Modest garments often require specialist attention to proportion, drape, layering and embellishment placement. Our tech packs document these decisions clearly so your manufacturer has an accurate production reference.",
       "Technical-design support is also available for womenswear, menswear, childrenswear, streetwear, activewear, dresses and outerwear. Scope and deliverable formats are confirmed in the proposal for each project.",
