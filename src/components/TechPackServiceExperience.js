@@ -2,39 +2,39 @@ import Link from "next/link";
 import styles from "./TechPackServiceExperience.module.css";
 
 const inputs = [
-  "A sketch or reference images",
-  "Brand, customer and product direction",
-  "Known measurements, artwork or supplier notes",
+  "A sketch, reference images or an existing tech pack",
+  "The garment type, intended customer and size range",
+  "Any fabric, artwork or supplier details you already have",
 ];
 
 const deliverables = [
-  ["01", "Technical flats", "Clear front, back and required detail views that describe the garment without relying on illustration alone."],
-  ["02", "Construction notes", "Seams, stitching, finishes, closures and important assembly details documented for the agreed product."],
-  ["03", "Bill of materials", "Fabric, lining, trims, labels, hardware and relevant supplier references organised in one specification."],
-  ["04", "Measurement specification", "Points of measurement and sizing information prepared within the scope confirmed for your project."],
-  ["05", "Artwork placement", "Print, embroidery, logo and embellishment position, scale and colour direction where required."],
-  ["06", "Handover files", "Final PDF plus editable source files where stated in the selected package and written scope."],
+  ["01", "Technical flats", "Front and back drawings show seams, openings and other details. We add close-ups where needed."],
+  ["02", "Construction notes", "Notes explain how to join panels, finish edges and attach closures."],
+  ["03", "Bill of materials", "A list of fabrics, lining, trims, labels and hardware, with supplier references where known."],
+  ["04", "Measurement sheet", "A chart shows where to measure the garment and the target values for the agreed sizes."],
+  ["05", "Artwork placement", "Notes show where prints, embroidery, logos or embellishments go, with scale and colour where needed."],
+  ["06", "Final files", "You get a final PDF. The proposal lists any editable source files included in your package."],
 ];
 
 const steps = [
-  ["01", "Brief review", "We check the garment, references, intended customer and the information already available."],
-  ["02", "Scope confirmation", "Pages, formats, delivery estimate, revision rounds and exclusions are confirmed before payment."],
-  ["03", "Design and documentation", "The approved direction is developed into technical drawings and an organised specification."],
-  ["04", "Review and handover", "Consolidated feedback is applied, final files are checked and the approved package is delivered."],
+  ["01", "Brief review", "We review the garment, customer, references and files you already have."],
+  ["02", "Agree the scope", "We confirm the pages, formats, estimated timing, revision rounds and exclusions before payment."],
+  ["03", "Draw and document", "We turn the approved design into flats, measurements and material notes."],
+  ["04", "Review and hand over", "We apply agreed feedback, check the files and send the final pack."],
 ];
 
 export const TECH_PACK_FAQS = [
   {
     question: "What can a Zameett fashion tech pack include?",
-    answer: "A scoped pack can include technical flats, construction call-outs, a bill of materials, measurements and points of measure, colourways, artwork placement, labels, packaging notes and revision control. The exact pages and file formats are confirmed for the garment before payment.",
+    answer: "A pack can include technical flats, construction notes, a bill of materials and a measurement sheet. We can add colourways, artwork, labels, packaging notes and a revision record where needed. We confirm the pages and formats before payment.",
   },
   {
     question: "Can a UK clothing brand use the files with its own manufacturer?",
-    answer: "Yes. Zameett is Pakistan-based and works remotely with UK and international brands. The approved files can be handed to a nominated UK or overseas manufacturer, but any supplier-specific template, measurement method or export requirement should be shared before final delivery.",
+    answer: "Yes. Zameett works remotely from Pakistan with UK and international brands. You can share the approved files with your own UK or overseas manufacturer. Send us their template, measurement method and file requirements before final export.",
   },
   {
     question: "What should I send before requesting a tech-pack quotation?",
-    answer: "Share the garment category, sketches or references, intended customer, size range, known materials, artwork, branding, target market and any supplier requirements. Missing decisions can be identified during the brief review instead of being guessed.",
+    answer: "Send the garment type, a sketch or references, and the customer and size range you have in mind. Include any known fabrics, branding and artwork. Tell us where you plan to sell and share any supplier requirements you have. We will flag the open decisions when we review your brief.",
   },
   {
     question: "Does a tech-pack package include sampling or manufacturing?",
@@ -46,7 +46,7 @@ export const TECH_PACK_FAQS = [
   },
   {
     question: "How are revisions and final file formats handled?",
-    answer: "The proposal states the included revision rounds, feedback route, final PDF and any editable source files. Consolidated feedback is applied against the current version so the handover does not mix superseded instructions.",
+    answer: "Your proposal lists the revision rounds, how to send feedback and the files you will receive. We apply your agreed changes to the current version. You receive the final PDF and any source files listed in the proposal.",
   },
 ];
 
@@ -55,23 +55,23 @@ export default function TechPackServiceExperience() {
     <section className={styles.experience} aria-labelledby="tech-pack-service-experience-title">
       <div className={`${styles.intro} reveal`}>
         <div>
-          <p className={styles.eyebrow}>From idea to a clearer factory conversation</p>
-          <h2 id="tech-pack-service-experience-title">Know exactly what this service does.</h2>
+          <p className={styles.eyebrow}>Design &amp; technical development</p>
+          <h2 id="tech-pack-service-experience-title">What your tech pack can include</h2>
         </div>
         <p>
-          Zameett turns an approved garment direction into structured technical documentation for sampling,
-          supplier quotation and production planning. The exact pages are matched to your product instead of
-          forcing every garment into the same template.
+          The pages depend on your garment and its next step. For a quote, your supplier needs details that
+          affect cost, such as fabric and trims. For a first sample, they also need to know how to make and
+          measure the garment.
         </p>
       </div>
 
       <div className={styles.exchange}>
         <article className={`${styles.briefCard} reveal`}>
-          <span className={styles.cardLabel}>You can start with</span>
-          <h3>You do not need a finished tech pack to begin.</h3>
+          <span className={styles.cardLabel}>Your project brief</span>
+          <h3>What to send for a quote</h3>
           <ul>{inputs.map((item) => <li key={item}>{item}</li>)}</ul>
-          <p>Missing information is identified during the brief review before the scope is confirmed.</p>
-          <Link href="/contact?service=fashion-tech-packs#get-in-touch">
+          <p>Send what you have. We will flag what needs a decision when we review your brief.</p>
+          <Link href="/contact?service=fashion-tech-packs#project-brief-form">
             Send your brief <span aria-hidden="true">&rarr;</span>
           </Link>
         </article>
@@ -88,25 +88,20 @@ export default function TechPackServiceExperience() {
       </div>
 
       <div className={`${styles.scopeNote} reveal`}>
-        <strong>A clear boundary protects your project.</strong>
+        <strong>Scope and specialist services</strong>
         <p>
-          Sewing-pattern development, grading, physical samples and manufacturing are separate unless they are
-          specifically included in a written Zameett proposal. For an abaya-specific completed pack, review the
-          {" "}<Link href="/solutions/abaya-tech-pack-designer">abaya tech-pack design service</Link>. For a reusable
-          internal framework instead, review the {" "}
-          <Link href="/solutions/editable-fashion-tech-pack-template">custom editable template service</Link>.
-        </p>
-        <p>
-          For a UK or international supplier handover, share the nominated manufacturer&apos;s current template,
-          measurement method and file requirements before final export. The completed pack documents the approved
-          product; the receiving supplier remains responsible for confirming its own capability and quotation.
+          Sampling, manufacturing, sewing-pattern development and grading each need written agreement.
+          Your manufacturer confirms the quote and what they can make. For an abaya project, see our{" "}
+          <Link href="/solutions/abaya-tech-pack-designer">abaya tech pack design service</Link>.
+          For a reusable document your team can fill in, see our{" "}
+          <Link href="/solutions/editable-fashion-tech-pack-template">custom editable tech pack templates</Link>.
         </p>
       </div>
 
       <div className={styles.process}>
         <div className={`${styles.processHeading} reveal`}>
-          <p className={styles.eyebrow}>A controlled four-step workflow</p>
-          <h2>Simple for the client. Structured for production.</h2>
+          <p className={styles.eyebrow}>Project process</p>
+          <h2>From your brief to the final tech pack</h2>
         </div>
         <div className={styles.processGrid}>
           {steps.map(([number, title, description], index) => (
