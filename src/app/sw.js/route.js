@@ -1,4 +1,4 @@
-const CACHE_PREFIX = "zameett-assets-";
+const WORKER_SOURCE = String.raw`const CACHE_PREFIX = "zameett-assets-";
 
 self.addEventListener("install", () => {
   // Do not prefetch pages during install. This keeps PWA registration light and
@@ -52,3 +52,17 @@ self.addEventListener("notificationclick", (event) => {
     }),
   );
 });
+`;
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  return new Response(WORKER_SOURCE, {
+    headers: {
+      "Content-Type": "application/javascript; charset=utf-8",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      Pragma: "no-cache",
+      Expires: "0",
+    },
+  });
+}

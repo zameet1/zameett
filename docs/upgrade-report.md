@@ -95,7 +95,7 @@ The upgrade should make service scope, pricing routes, entity relationships, top
 
 Prepared: 2026-12-13
 
-Local implementation status: complete and release-tested. Production verification is recorded separately after the Hostinger deployment serves the new build ID.
+Implementation status: complete and release-tested. The v2 release and image-build hotfix are merged and independently verified on production; the final service-worker header follow-up is release-tested locally and documented below.
 
 ### 1. Initial HTML now contains the real page
 
@@ -111,7 +111,8 @@ Local implementation status: complete and release-tested. Production verificatio
 - Added a Sharp build-time pipeline and manifest, run before every development or production build.
 - Generated hashed AVIF and WebP variants at 480, 768, 1080, 1600 and 1920 pixels where the source supports them, plus 240, 320, 560 and 800 pixel card/LCP variants. Nothing is upscaled.
 - `CoverImage` now emits `<picture>` and responsive source sets with a JPEG fallback; call sites have display-specific `sizes`, and the old query-string cache buster is gone.
-- Measurement: 78 source images and 1,034 generated variants. Current raw homepage image total is 975.6 KiB; estimated 390 px / DPR 2 transfer is 162.2 KiB with AVIF or 210.5 KiB with WebP, both below the 250 KiB target. A second audit covers 6 non-home modules and 31 referenced public images.
+- Measurement: 78 source images and 1,034 generated variants. Current raw homepage image total is 975.6 KiB; estimated 390 px / DPR 2 transfer is 166.2 KiB with AVIF or 210.5 KiB with WebP, both below the 250 KiB target. A second audit covers 6 non-home modules and 31 referenced public images.
+- The first clean Hostinger image build took 14m 24s. Reducing AVIF encoder effort from 4 to 3, without changing quality, dimensions or formats, reduced a clean local generation from about 95s to 47.5s and the next clean Hostinger deployment to 6m 0s. Pipeline version 3 prevents stale effort-4 variants from being reused.
 - `TODO(owner)`: replace `/images/21.jpeg` with an original at least 1920 px wide. The current 960 px image is capped at its native maximum desktop width until then.
 - **Files:** `.gitignore`, `package.json`, `package-lock.json`, `scripts/optimize-images.mjs`, `scripts/audit-responsive-images.mjs`, `scripts/audit-non-home-responsive-images.mjs`, `src/generated/image-manifest.json`, `src/generated/image-sources.json`, `src/components/CoverImage.js`, `src/components/WorkShowcase.js`, `src/components/PortfolioGallery.js`, `src/components/TalaPortfolioFeature.js`, `src/app/page.js`, `src/app/blog/page.js`, `src/app/blog/[slug]/page.js`, `src/app/portfolio/tala-mahj/page.js`, `src/app/solutions/[slug]/page.js`, `src/app/supply-chain/page.js`, `src/app/globals.css`, `next.config.mjs`.
 
@@ -130,7 +131,7 @@ Local implementation status: complete and release-tested. Production verificatio
 
 - Added `Strict-Transport-Security: max-age=31536000; includeSubDomains` without preload and `Cross-Origin-Opener-Policy: same-origin`.
 - Added a real `Content-Security-Policy-Report-Only` policy limited to the app plus the current Google, OpenAI, Whop and Supabase integrations. It is intentionally not enforcing yet.
-- Local runtime browser console: zero CSP or application warnings/errors after Accept All on the homepage, portfolio and contact flow.
+- Local runtime browser console: zero CSP or application warnings/errors after Accept All on the homepage, portfolio and contact flow. The live homepage also produced zero warnings/errors after Accept All in a clean production browser sample.
 - Local response-header dump:
 
   ```text
@@ -198,18 +199,19 @@ Each of 27 articles has two real authoritative source links and its own generate
 - At 375 × 812 the homepage moved from the measured 10,643 px (about 13 screens) to approximately 6,495 px (8 screens) without removing crawlable HTML.
 - Core services, selected work, Why, process and evidence use compact scroll-snap rows; the first step of the enquiry form remains immediately interactive and tap targets remain at least 44 px.
 - Contact-page mobile order now places the project brief panel before the contact-detail list. Browser checks found no horizontal overflow on either page.
-- Final browser measurement at 375 × 812: homepage 6,495 px / 7.999 screens, one H1, one main, zero overflow and zero broken images. Contact: form top 762 px, contact details top 2,543 px, query-selected Tech Pack service preserved, zero overflow and zero broken images.
+- Final local browser measurement at 375 × 812: homepage 6,495 px / 7.999 screens, one H1, one main, zero overflow and zero broken images. Contact: form top 762 px, contact details top 2,543 px, query-selected Tech Pack service preserved, zero overflow and zero broken images.
+- Live production measurement at 375 × 812 reproduced the 6,495 px / 7.999-screen homepage with zero overflow or broken images. The Contact form remained before the contact-detail block; desktop reproduced a 960 px AVIF hero at a 960 px rendered width with no upscaling.
 - **Files:** `src/app/globals.css`, `src/app/page.js`, `src/app/contact/page.js`, `src/components/ContactProjectBrief.js`.
 
 ### 9. Service worker failures are visible and testable
 
-- Desktop Chrome did not reproduce the original registration failure; the worker registered successfully. The previous live response did, however, use `application/x-javascript` and a seven-day cache.
-- The runtime now serves `/sw.js` as `application/javascript; charset=utf-8` with `no-cache, no-store, must-revalidate`.
+- Desktop Chrome did not reproduce the original registration failure; the live worker registered, activated and controlled the page successfully even though Hostinger's static CDN returned the legacy `application/x-javascript` type.
+- Production verification found that Hostinger overrode the intended static-file headers with a seven-day cache. The worker has therefore moved from `public/sw.js` to a dynamic root Route Handler so the application, rather than the static CDN rule, owns `application/javascript; charset=utf-8` and `no-cache, no-store, must-revalidate`.
 - Registration errors are no longer swallowed; only a sanitised non-PII error name can be reported, and only after analytics consent.
-- `scripts/smoke-hostinger-runtime.mjs` verifies status, JavaScript MIME and parse validity. Local result: 200, valid parse, 1,762 bytes, active registration.
+- `scripts/smoke-hostinger-runtime.mjs` verifies status, JavaScript MIME and parse validity. The new Route Handler passes locally: 200, `application/javascript; charset=utf-8`, valid 1,762-byte JavaScript, no-store headers and an activated clean-Chrome registration.
 - Desktop Chrome and the in-app browser are verified. **Android Chrome remains unverified**, so this task is not treated as fully cross-device complete.
 - `TODO(owner)`: after deployment, reproduce registration, update and cache behaviour once in Android Chrome.
-- **Files:** `src/components/PwaManager.js`, `next.config.mjs`, `scripts/smoke-hostinger-runtime.mjs`.
+- **Files:** `src/components/PwaManager.js`, `src/app/sw.js/route.js`, `public/sw.js` (removed), `next.config.mjs`, `scripts/smoke-hostinger-runtime.mjs`.
 
 ### 10. Release safeguards and smaller items
 
@@ -237,10 +239,15 @@ Each of 27 articles has two real authoritative source links and its own generate
 - Local production browser QA: one H1 and one main, no horizontal overflow, no broken images, no runtime/CSP console warnings or errors, the form appears before contact details on mobile, the desktop hero is capped at its native 960 px width, and the portfolio lightbox plus Tala case-study AVIF images render.
 - Dependency reproducibility: `npm ci --ignore-scripts --dry-run --offline` passes with Sharp declared directly.
 
-### V2 live verification still required
+### V2 production verification
 
-- **PENDING after merge:** run `npm run smoke:live-build -- --expected <merge-sha>` against `https://zameett.com/` and confirm both canonical and cache-busted pages expose the new build ID. This is the stale Hostinger/CDN safeguard.
-- **PENDING after merge:** dump live HSTS, COOP, CSP Report-Only, service-worker MIME/cache and responsive-image cache headers.
-- **PENDING after merge:** inspect production console/network on homepage, service, blog, portfolio, contact, sign-in/account and the available checkout path under Reject, partial and Accept All states. Shop is disabled, so unavailable commerce paths must not be represented as tested.
+- **PASS:** GitHub PR #102 merged into `master` as `2a34b20f674a523fa288f95650c81c0d40a96106`. Both canonical and cache-busted homepages exposed build ID `2a34b20f674a` after Hostinger switched versions.
+- **PASS:** Image-build PR #103 merged as `7ed498aeb1b6e40499ffbc74a84c6d92f92eb650`; both live build-marker checks passed and the Hostinger deployment completed in 6m 0s instead of 14m 24s.
+- **PASS:** Eight critical live routes returned 200 with one H1, one main, the expected canonical, real initial HTML and no root loading fallback: Home, Tech Packs, Pricing, Tech Pack Cost, Abaya Manufacturer, Contact, Founders and Tala Mahj.
+- **PASS:** `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` returned 200. `/shop` returned a temporary 307 to `/pricing`, matching the unconfirmed Shop decision.
+- **PASS:** Live HTML returned HSTS for one year with subdomains, COOP `same-origin`, and the staged CSP Report-Only policy. The homepage served responsive AVIF output; mobile and desktop browser checks found no overflow or broken images.
+- **PASS:** The live consent matrix passed Reject, analytics-only, advertising-only and Accept-then-withdraw scenarios. There were no pre-choice requests, no mixed Google container under partial consent, no denied-category identifiers, and withdrawal hard-reloaded with zero post-reload tracker requests.
+- **PASS:** Production Chrome registered and activated the service worker. The static-CDN MIME/cache discrepancy was reproduced and the dynamic Route Handler follow-up passed lint, full build, runtime smoke and clean-Chrome activation locally before release.
+- **NOT REPRESENTED AS TESTED:** Shop checkout is unavailable while Shop is disabled. Sign-in/account authenticated flows were not exercised with a real account during this release.
 - **PENDING owner/device:** Android Chrome service-worker registration, update and offline/cache behaviour.
 - **OWNER:** consent-mode choice; GTM GA4 and per-tag consent configuration; 1920 px hero; permanent/temporary Shop decision; real LinkedIn and Google Business Profile URLs; sourced public reviews; eleven article visuals and category case studies.
