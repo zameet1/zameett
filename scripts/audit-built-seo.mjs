@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { SHOP_ENABLED } from "../src/lib/siteFlags.js";
 
 const ORGANIZATION_ID = "https://zameett.com/#organization";
 const EXPECTED_FOUNDER_IDS = [
@@ -104,6 +105,7 @@ function walk(dir) {
     const ogUrl = source.match(/<meta property="og:url" content="([^"]*)"/)?.[1] || "";
     const twitterTitle = source.match(/<meta name="twitter:title" content="([^"]*)"/)?.[1] || "";
     const h1 = (source.match(/<h1(?:\s|>)/g) || []).length;
+    const main = (source.match(/<main(?:\s|>)/g) || []).length;
     const robots = source.match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
     const jsonLd = [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => match[1]);
     const parsedJsonLd = [];
@@ -170,7 +172,7 @@ function walk(dir) {
         }
       }
     }
-    rows.push({ file: normalizedFile, title, desc, canonical, ogUrl, twitterTitle, h1, robots, jsonLd: jsonLd.length });
+    rows.push({ file: normalizedFile, title, desc, canonical, ogUrl, twitterTitle, h1, main, robots, jsonLd: jsonLd.length });
   }
 }
 
@@ -187,6 +189,23 @@ const issues = rows.filter((row) => {
   const privatePage = /noindex/i.test(row.robots);
   return !row.title || (!row.desc && !systemPage) || (!row.canonical && !systemPage && !privatePage) || row.h1 !== 1;
 });
+const publicRows = rows.filter((row) => {
+  const systemPage = row.file.includes("_not-found") || row.file.includes("_global-error");
+  const privatePage = /noindex/i.test(row.robots);
+  const disabledShopPage = !SHOP_ENABLED && row.canonical.includes("https://zameett.com/shop");
+  return !systemPage && !privatePage && !disabledShopPage;
+});
+const landmarkIssues = publicRows
+  .filter((row) => row.main !== 1)
+  .map(({ file, canonical, main }) => ({ file, canonical, main }));
+const metadataLengthIssues = publicRows
+  .filter((row) => row.title.length < 30 || row.title.length > 65 || row.desc.length < 110 || row.desc.length > 165)
+  .map(({ file, canonical, title, desc }) => ({
+    file,
+    canonical,
+    titleLength: title.length,
+    descriptionLength: desc.length,
+  }));
 const socialMismatches = rows
   .filter((row) => row.canonical && row.ogUrl && row.canonical !== row.ogUrl)
   .map(({ file, canonical, ogUrl }) => ({ file, canonical, ogUrl }));
@@ -217,6 +236,8 @@ console.log(JSON.stringify({
   entityProviderMismatches,
   serviceIdentityIssues,
   missingFounderEntities,
+  landmarkIssues,
+  metadataLengthIssues,
   duplicateTitles,
   duplicateDescriptions,
   duplicateCanonicals,
@@ -231,6 +252,8 @@ if (
   entityProviderMismatches.length ||
   serviceIdentityIssues.length ||
   missingFounderEntities.length ||
+  landmarkIssues.length ||
+  metadataLengthIssues.length ||
   duplicateTitles.length ||
   duplicateDescriptions.length ||
   duplicateCanonicals.length

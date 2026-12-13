@@ -40,6 +40,15 @@ export default async function GigPage({ params }) {
   const category = gig.slug === "fashion-tech-packs" ? "design-techpack" : gig.slug === "custom-textile-patterns" ? "custom-print" : null;
   const packages = category ? getPackagesByCategory(category) : [];
   const startingPrice = packages.length ? Math.min(...packages.map((item) => item.price)) : null;
+  const serviceKeyFacts = [
+    ["Deliverables", gig.list.slice(0, 3).join(" · ")],
+    ["File formats", gig.slug === "fashion-tech-packs" ? "Final PDF; editable source files where listed" : gig.slug === "custom-textile-patterns" ? "Production exports and layered source files where listed" : "Project and approval records named in the proposal"],
+    ["Revisions", packages.length ? [...new Set(packages.map((item) => item.revisions))].join(" · ") : "Defined in the written project proposal"],
+    ["Timeline", packages.length ? [...new Set(packages.map((item) => item.delivery))].join(" · ") : "Project-specific after product and supplier review"],
+    ["Starting price", startingPrice !== null ? `$${startingPrice} USD` : "Project-specific quotation"],
+    ["Production MOQ", gig.slug === "clothing-manufacturing" ? "Project-specific by product and supplier route" : "Separate if physical production is requested"],
+    ["Delivery reach", gig.slug === "clothing-manufacturing" ? "Shipping route confirmed for product and destination" : "Digital handoff for UK and worldwide projects"],
+  ];
   const contactAnchor = gig.slug === "fashion-tech-packs" ? "project-brief-form" : "get-in-touch";
   const learningLinks = {
     "fashion-tech-packs": [
@@ -119,7 +128,12 @@ export default async function GigPage({ params }) {
     <div className="gig-info">
       <p className="s-tag">Featured Service</p>
       <h1 className="gig-title">{gig.title}</h1>
-      <p className="gig-tagline">{gig.tagline}</p>
+      <p className="gig-tagline" id="service-answer">
+        {gig.tagline}{" "}
+        {startingPrice !== null
+          ? `Published packages start at $${startingPrice} USD, with deliverables, revisions and the package-specific schedule confirmed before payment.`
+          : "Deliverables, timing, price and any physical-production MOQ are confirmed for the reviewed project before payment."}
+      </p>
       {startingPrice !== null && (
         <div className={styles.detailPriceSignal} aria-label="Published package summary">
           <div><span>Packages from</span><strong>{"$" + startingPrice + " USD"}</strong></div>
@@ -159,6 +173,9 @@ export default async function GigPage({ params }) {
               />
               {gig.slug !== "fashion-tech-packs" && serviceInfo}
             </div>
+            <dl className={`${styles.detailFacts} reveal`} aria-label={`${gig.short} key facts`}>
+              {serviceKeyFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
             {gig.slug === "fashion-tech-packs" && <TechPackServiceExperience />}
             <div className="gig-body">
               <div className="gig-desc reveal">

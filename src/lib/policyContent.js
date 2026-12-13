@@ -1,7 +1,7 @@
 export const POLICIES = {
   "refund-cancellation": {
     title: "Refund & Cancellation Policy",
-    description: "Cancellation, refund and project-pause rules for Zameett service work.",
+    description: "Read Zameett cancellation, refund and project-pause terms for service work, including completed milestones, supplier costs and manufacturing commitments.",
     intro: "Refund and cancellation eligibility depends on the work completed, committed supplier costs and the written project scope.",
     sections: [
       { title: "Before work starts", paragraphs: ["A cancellation received before work starts may be eligible for a refund less payment-processing fees and any non-recoverable reservation, research or supplier costs already approved."] },
@@ -12,7 +12,7 @@ export const POLICIES = {
   },
   "digital-product-refund": {
     title: "Digital Product Refund Policy",
-    description: "Refund rules for immediately delivered Zameett digital templates.",
+    description: "Read Zameett refund rules for immediately delivered digital products, duplicate purchases and missing, corrupted or inaccessible files.",
     intro: "Digital products are supplied immediately or by delivery email and cannot ordinarily be returned after access has been provided.",
     sections: [
       { title: "Non-refundable after delivery", paragraphs: ["Once a download link, attachment or account download has been delivered or accessed, the purchase is non-refundable, except where mandatory consumer law requires otherwise."] },
@@ -23,7 +23,7 @@ export const POLICIES = {
   },
   "digital-product-licence": {
     title: "Digital Product Licence",
-    description: "Permitted use and restrictions for Zameett digital templates.",
+    description: "Read the permitted commercial use and restrictions for Zameett digital templates, including editing, supplier sharing, resale and redistribution.",
     intro: "A digital-product purchase grants a limited, non-exclusive, non-transferable licence to the purchasing brand or individual.",
     sections: [
       { title: "Permitted use", items: ["Edit the template for the purchasing brand's own product-development projects.", "Export working copies for suppliers involved in those projects.", "Use completed brand-specific documents commercially for the purchasing brand."] },
@@ -34,7 +34,7 @@ export const POLICIES = {
   },
   "shipping-delivery": {
     title: "Shipping & Delivery Policy",
-    description: "Shipping scope, charges, customs and delivery-risk information.",
+    description: "Review how Zameett handles project-specific shipping options, estimates, charges, customs, carrier delays, inspection and delivery claims.",
     intro: "Shipping options, cost, destination and delivery responsibility are confirmed for each physical project.",
     sections: [
       { title: "Quotes and timing", paragraphs: ["Shipping estimates are not guaranteed delivery dates. Dispatch depends on final approval, payment, packing completion, carrier availability and required export documents."] },
@@ -45,7 +45,7 @@ export const POLICIES = {
   },
   "manufacturing-terms": {
     title: "Manufacturing Terms",
-    description: "Project-specific rules for reviewed modest-wear manufacturing.",
+    description: "Review Zameett's project-specific modest-wear manufacturing terms for scope, MOQ, sample approval, tolerances, suppliers and quality checkpoints.",
     intro: "Manufacturing is accepted only after product, quantity, materials, capability, MOQ, price and timing are reviewed.",
     sections: [
       { title: "Scope and MOQ", paragraphs: ["Flexible MOQs may be available. Final minimums depend on garment, fabric, colour, embellishment, labels, supplier requirements and capacity."] },
@@ -57,7 +57,7 @@ export const POLICIES = {
   },
   "sampling-policy": {
     title: "Sampling Policy",
-    description: "Sample scope, corrections and approval responsibilities.",
+    description: "Review Zameett's sample scope, feedback, correction and approval terms before a prototype or pre-production sample moves to the next stage.",
     intro: "A sample is a development reference, not an automatic guarantee that every aspect is approved for bulk production.",
     sections: [
       { title: "Sample scope", paragraphs: ["The quotation identifies sample type, material assumptions, included correction rounds, shipping and expected deliverables."] },
@@ -68,7 +68,7 @@ export const POLICIES = {
   },
   "revision-policy": {
     title: "Revision Policy",
-    description: "How Zameett handles included revisions and scope changes.",
+    description: "Review how Zameett defines included revisions, scope changes, feedback format, additional fees and timing across fashion-development projects.",
     intro: "Revision rounds and deliverables are stated in the quotation or statement of work.",
     sections: [
       { title: "Included revisions", paragraphs: ["An included revision corrects or refines the agreed brief within the stated round. Unused rounds have no cash value and do not transfer between projects."] },
@@ -79,7 +79,7 @@ export const POLICIES = {
   },
   "intellectual-property": {
     title: "Intellectual Property Policy",
-    description: "Ownership, portfolio permission and third-party materials.",
+    description: "Review ownership, payment, licensing, portfolio permission and third-party material responsibilities for Zameett custom work and digital products.",
     intro: "Ownership depends on the deliverable, payment status, licence and written project agreement.",
     sections: [
       { title: "Client deliverables", paragraphs: ["Unless the project agreement states otherwise, rights in custom final deliverables transfer after full payment. Working files, methods, templates and pre-existing Zameett materials remain excluded unless expressly licensed."] },
@@ -90,7 +90,7 @@ export const POLICIES = {
   },
   "cookie-policy": {
     title: "Cookie Policy",
-    description: "How Zameett uses essential, analytics and advertising cookies.",
+    description: "Learn how Zameett uses essential storage and optional analytics or advertising cookies, and how to manage consent choices in the website banner.",
     intro: "Zameett uses essential browser storage for security and functionality. Optional analytics and advertising storage is controlled through the cookie banner.",
     sections: [
       { title: "Essential storage", paragraphs: ["Essential storage supports security, sign-in, session continuity, consent choices, orders and locally dismissed interface prompts. It cannot be disabled through the website banner."] },
@@ -101,7 +101,7 @@ export const POLICIES = {
   },
   "disclaimer": {
     title: "Website Disclaimer",
-    description: "Limits and qualifications applying to Zameett website information.",
+    description: "Review the limits that apply to Zameett website information, estimates, third-party services and product-specific technical or professional advice.",
     intro: "Website content is general information and does not replace a project-specific technical, commercial, legal, tax or logistics review.",
     sections: [
       { title: "No automatic production suitability", paragraphs: ["Examples, templates, articles and portfolio materials do not establish that a design, measurement, material or process is suitable for a particular product or market."] },

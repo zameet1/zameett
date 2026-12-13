@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 const pagePath = "/resources/fashion-development-brief-checklist";
 const pdfPath = "/resources/fashion-development-brief-checklist.pdf";
 const pdfDownloadPath = `${pdfPath}?v=20261121`;
-const title = "Fashion Product Development Brief Checklist | Free PDF";
+const title = "Fashion Product Development Brief Checklist";
 const description = "Plan garments, technical files, sample approvals, quantities, destination and manufacturer handoff before requesting fashion product-development support.";
 
 export const metadata = createPageMetadata({
@@ -58,7 +58,7 @@ const resourceSchema = {
   name: title,
   description,
   url: absoluteUrl(pagePath),
-  inLanguage: "en",
+  inLanguage: "en-GB",
   isPartOf: { "@id": WEBSITE_ID },
   mainEntity: {
     "@type": "CreativeWork",

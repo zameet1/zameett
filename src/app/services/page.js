@@ -111,7 +111,7 @@ const ADDITIONAL_ROUTES = [
 ];
 
 export const metadata = {
-  title: "Fashion Design, Tech Pack Services & Modest-Wear Production",
+  title: "Fashion Design & Tech Pack Services",
   description:
     "Explore Zameett fashion design, professional tech packs, textile prints, sampling, fabric sourcing and modest-wear production support.",
   alternates: { canonical: "/services" },

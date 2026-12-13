@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { TALA_MAHJ_REFERENCE } from "@/data/caseStudies";
+import { TEXTILE_PATTERN_FAQS } from "@/data/serviceFaqs";
 import styles from "./ModestWearDevelopment.module.css";
+
+export { TEXTILE_PATTERN_FAQS };
 
 const categories = [
   ["01", "Seamless repeats", "Continuous artwork for printed yardage, developed with a controlled repeat tile, physical scale and garment use in mind."],
@@ -25,16 +28,6 @@ const process = [
   ["02", "Concept direction", "The written scope defines concept count, complexity, colourways, revision rounds, delivery schedule, source files and exclusions before payment."],
   ["03", "Develop & review", "Motifs, composition, repeat or placement and colour are developed against the approved direction. Feedback is supplied as consolidated revision rounds."],
   ["04", "Prepare handoff", "After artwork approval, scale, repeat or placement references and agreed files are prepared for the selected workflow. The printer remains responsible for strike-off and production validation."],
-];
-
-export const TEXTILE_PATTERN_FAQS = [
-  { question: "What types of textile artwork can Zameett create?", answer: "Projects can include seamless repeat patterns, placement or engineered artwork for defined garment panels, scarf and border compositions, and approved colourway variations. The appropriate route is confirmed from the intended product and print workflow." },
-  { question: "Which fashion products are suitable for this service?", answer: "The service can support printed abayas, dresses, kaftans, shirts, coordinates, scarves, accessories and other apparel products. Garment construction and tech-pack development are separate unless they are explicitly included in a combined scope." },
-  { question: "What do I need to provide before the project starts?", answer: "Share your brand direction, product category, references, intended fabric, print method if known, target colours, physical dimensions or scale, required colourways and the printer's file specification when available. Missing production decisions are identified during scope review." },
-  { question: "How long does custom textile pattern design take?", answer: "Published package schedules apply to standard-complexity artwork after a complete brief and written scope are approved. Collections, intricate motifs, additional colourways, supplier changes or incomplete production information require a project-specific schedule." },
-  { question: "Are fabric printing and strike-offs included?", answer: "No. The listed artwork packages do not include physical fabric printing, strike-offs, laboratory testing, garment sampling, manufacturing or shipping. These are separate supplier or production stages unless a written proposal explicitly says otherwise." },
-  { question: "Will the colours look identical on fabric?", answer: "Digital colour references do not guarantee an identical physical result. Fabric composition, pretreatment, ink, print method, finishing and the supplier's colour workflow all affect output. A physical strike-off should be approved before production." },
-  { question: "Do I receive editable source files?", answer: "Layered or editable source files are supplied only when they are named in the written proposal. Final file format, colour setup, resolution and repeat or placement structure are confirmed for the intended handoff before payment." },
 ];
 
 export default function TextilePatternDevelopment() {

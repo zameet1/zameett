@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CoverImage from "@/components/CoverImage";
 import AuthForm from "@/components/AuthForm";
 import { redirect } from "next/navigation";
@@ -33,7 +34,7 @@ export default async function SignInPage({ searchParams }) {
           </div>
         </div>
         <div className="auth-panel">
-          <a className="auth-back" href="/">← Back to Zameett</a>
+          <Link className="auth-back" href="/">← Back to Zameett</Link>
           <div className="auth-intro">
             <span className="eyebrow">Welcome</span>
             <h2>Sign in to <em>your account.</em></h2>

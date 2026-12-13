@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import Footer from "@/components/Footer";
 import OrderCelebration from "@/components/OrderCelebration";
@@ -41,8 +42,8 @@ export default async function CheckoutSuccess({ searchParams }) {
             <p className="s-body">This order link is no longer valid. Return to pricing to review the currently available packages.</p>
           )}
           <div className="gig-actions">
-            {complete && <a href="/account" className="btn btn-burg">Open Profile</a>}
-            <a href="/pricing" className={complete ? "btn btn-outline" : "btn btn-burg"}>View pricing</a>
+            {complete && <Link href="/account" className="btn btn-burg">Open Profile</Link>}
+            <Link href="/pricing" className={complete ? "btn btn-outline" : "btn btn-burg"}>View pricing</Link>
             {!complete && <a href="mailto:hello@zameett.com" className="btn btn-outline">Contact support</a>}
           </div>
         </div>

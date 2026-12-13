@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import CoverImage from "@/components/CoverImage";
 import JsonLd from "@/components/JsonLd";
@@ -60,7 +61,7 @@ export default function Shop() {
 
       <header className="page-hero shop-hero">
         <div className="inner">
-          <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; Shop</p>
+          <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; Shop</p>
           <h1>Digital templates, <em>ready to download.</em></h1>
           <p>
             Editable tech-pack templates structured by Zameett to help you organise drawings,
@@ -85,7 +86,7 @@ export default function Shop() {
 
           <div className="gig-grid shop-product-grid reveal">
             {PRODUCTS.map((p) => (
-              <a key={p.slug} href={`/shop/${p.slug}#product-details`} className="gig-card prod-card">
+              <Link key={p.slug} href={`/shop/${p.slug}#product-details`} className="gig-card prod-card">
                 <div className="gig-card-img">
                   {p.badge && <span className="prod-badge">{p.badge}</span>}
                   <CoverImage src={p.cover} alt={p.name} sizes="(max-width: 900px) 100vw, 33vw" />
@@ -98,7 +99,7 @@ export default function Shop() {
                     <span className="gig-card-link">View &amp; buy →</span>
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -122,7 +123,7 @@ export default function Shop() {
         <p className="s-tag">Need Something Custom?</p>
         <h2 className="s-title">Prefer us to build the tech pack <em>for you?</em></h2>
         <p className="cta-sub">Share your garment direction and our technical design team can prepare a complete production-ready documentation pack around your product.</p>
-        <div className="cta-btns"><a href="/contact?service=fashion-tech-packs#get-in-touch" className="btn btn-gold">Request Custom Tech Pack →</a><a href="/services/fashion-tech-packs#service-details" className="btn btn-outline-ivory">View Service</a></div>
+        <div className="cta-btns"><Link href="/contact?service=fashion-tech-packs#get-in-touch" className="btn btn-gold">Request Custom Tech Pack →</Link><Link href="/services/fashion-tech-packs#service-details" className="btn btn-outline-ivory">View Service</Link></div>
       </section>
       <Footer />
     </>

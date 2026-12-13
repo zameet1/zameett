@@ -1,4 +1,5 @@
 import CoverImage from "./CoverImage";
+import Link from "next/link";
 import { PRODUCTS } from "@/app/shop/products";
 
 export default function ShopHighlight() {
@@ -20,7 +21,7 @@ export default function ShopHighlight() {
 
         <div className="gig-grid digital-product-grid reveal">
           {PRODUCTS.map((p) => (
-            <a key={p.slug} href={`/shop/${p.slug}#product-details`} className="gig-card prod-card">
+            <Link key={p.slug} href={`/shop/${p.slug}#product-details`} className="gig-card prod-card">
               <div className="gig-card-img">
                 {p.badge && <span className="prod-badge">{p.badge}</span>}
                 <CoverImage src={p.cover} alt={p.name} sizes="(max-width: 900px) 100vw, 33vw" />
@@ -33,12 +34,12 @@ export default function ShopHighlight() {
                   <span className="gig-card-link">View &amp; buy →</span>
                 </div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="sig-foot reveal" style={{ marginTop: 36 }}>
-          <a href="/shop#digital-products" className="btn btn-outline">Browse the Shop →</a>
+          <Link href="/shop#digital-products" className="btn btn-outline">Browse the Shop →</Link>
         </div>
       </div>
     </section>

@@ -121,6 +121,13 @@
 .detailPriceSignal>div+div{padding-left:14px;border-left:1px solid var(--line)}
 .detailPriceSignal span{display:block;color:var(--gold-deep);font:700 7px/1.3 var(--font-jost),sans-serif;letter-spacing:.11em;text-transform:uppercase}
 .detailPriceSignal strong{display:block;margin-top:6px;color:var(--burg);font:700 18px/1.15 var(--font-cormorant),serif}
+.detailFacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,4vw,44px) 0 0;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm)}
+.detailFacts>div{min-width:0;padding:18px 19px}
+.detailFacts>div+div{border-left:1px solid var(--line)}
+.detailFacts>div:nth-child(5){border-left:0}
+.detailFacts>div:nth-child(n+5){border-top:1px solid var(--line)}
+.detailFacts dt{color:var(--gold-deep);font:700 8px/1.35 var(--font-jost),sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.detailFacts dd{margin:7px 0 0;color:var(--mid);font-size:12px;line-height:1.6}
 .detailExample {
   margin: 0 0 18px;
   color: var(--mid);
@@ -155,6 +162,10 @@
   .heroPanel{max-width:620px}
   .packageGrid{grid-template-columns:minmax(0,1fr)}
   .packageSubtitle{min-height:0}
+  .detailFacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detailFacts>div:nth-child(n){border-top:1px solid var(--line);border-left:0}
+  .detailFacts>div:nth-child(-n+2){border-top:0}
+  .detailFacts>div:nth-child(even){border-left:1px solid var(--line)}
   .pricingFooter{gap:22px}
   .pricingFooter a{width:100%;text-align:center}
 }
@@ -188,6 +199,9 @@
   .detailPriceSignal{grid-template-columns:minmax(0,1fr)}
   .detailPriceSignal>div{padding:11px 0}
   .detailPriceSignal>div+div{padding-left:0;border-top:1px solid var(--line);border-left:0}
+  .detailFacts{grid-template-columns:minmax(0,1fr)}
+  .detailFacts>div:nth-child(n){padding:15px 17px;border-top:1px solid var(--line);border-left:0}
+  .detailFacts>div:first-child{border-top:0}
 }
 @media(prefers-reduced-motion:reduce){
   .routeCard,.packageCard,.offerCard,.detailPackageCard,.heroPanel>a span,.routeCard>a span,.offerCard>a span,.packageCta span,.packagePayLink span{transition:none}

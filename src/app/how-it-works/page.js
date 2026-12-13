@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
@@ -5,7 +6,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 const siteUrl = "https://zameett.com";
 
 export const metadata = {
-  title: "How It Works",
+  title: "Fashion Development Process & Workflow",
   description: "A transparent fashion-development workflow for design, tech packs, sourcing, sampling, reviewed production management and dispatch.",
   alternates: { canonical: "/how-it-works" },
   openGraph: {
@@ -63,7 +64,7 @@ export default function HowItWorksPage() {
       <JsonLd data={howToSchema} />
       <header className="page-hero workflow-hero">
         <div className="inner">
-          <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; How It Works</p>
+          <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; How It Works</p>
           <h1>See how your project <em>moves forward.</em></h1>
           <p>Start with one technical task or use the complete process from concept to delivery. We show what each stage includes and what needs approval before work continues.</p>
           <div className="page-hero-proof"><span>Flexible scope</span><span>Sample before bulk</span><span>Visible milestones</span></div>
@@ -94,14 +95,14 @@ export default function HowItWorksPage() {
             </div>
             <div className="workflow-decision reveal">
               <div><h2>We confirm the details before moving forward.</h2><p>Before bulk production, the commercial terms, approved sample, current specification, colour and material references, quantity breakdown and relevant quality plan are confirmed.</p></div>
-              <a className="btn btn-gold" href="/supply-chain#quality-process">See quality controls →</a>
+              <Link className="btn btn-gold" href="/supply-chain#quality-process">See quality controls →</Link>
             </div>
           </div>
         </section>
 
         <section className="premium-section">
           <div className="inner workflow-checklist">
-            <div className="reveal"><p className="s-tag">Prepare for Discovery</p><h2 className="s-title">Send what you have. <em>We will check what is missing.</em></h2><p className="s-body">You do not need a perfect brief. These details help us recommend a realistic starting point and price the correct scope.</p><div style={{ marginTop: 26 }}><a className="btn btn-burg" href="/contact#get-in-touch">Start your brief →</a></div></div>
+            <div className="reveal"><p className="s-tag">Prepare for Discovery</p><h2 className="s-title">Send what you have. <em>We will check what is missing.</em></h2><p className="s-body">You do not need a perfect brief. These details help us recommend a realistic starting point and price the correct scope.</p><div style={{ marginTop: 26 }}><Link className="btn btn-burg" href="/contact#get-in-touch">Start your brief →</Link></div></div>
             <ul className="reveal">{READY.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </section>
@@ -110,7 +111,7 @@ export default function HowItWorksPage() {
           <p className="s-tag">Start with Clarity</p>
           <h2 className="s-title">Tell us where the collection is <em>right now.</em></h2>
           <p className="cta-sub">We will recommend design-only, development, sampling or managed production support based on the real next decision.</p>
-          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss your project →</a><a href="/pricing#packages" className="btn btn-outline-ivory">View pricing guide</a></div>
+          <div className="cta-btns"><Link href="/contact#get-in-touch" className="btn btn-gold">Discuss your project →</Link><Link href="/pricing#packages" className="btn btn-outline-ivory">View pricing guide</Link></div>
         </section>
       </main>
       <Footer />

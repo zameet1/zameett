@@ -20,6 +20,11 @@
 # production
 /build
 
+# local deployment archives (kept outside version control)
+/*.zip
+/*.tgz
+/deploy-stage-*/
+
 # misc
 .DS_Store
 *.pem

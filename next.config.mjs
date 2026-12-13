@@ -6,6 +6,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self)" },
+  { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain"' },
 ];
 const noIndexHeader = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" };
 const checklistPdfHeaders = [
@@ -23,6 +24,7 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/indexnow-key.txt", headers: [noIndexHeader] },
       { source: "/resources/fashion-development-brief-checklist.pdf", headers: checklistPdfHeaders },
       ...privateRoutes.map((source) => ({ source, headers: [noIndexHeader] })),
     ];

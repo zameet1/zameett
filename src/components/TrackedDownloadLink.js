@@ -18,13 +18,15 @@ export default function TrackedDownloadLink({
   resourceName,
 }) {
   function trackDownload() {
-    trackAnalyticsEvent("resource_download", {
+    const parameters = {
       resource_name: resourceName,
       file_name: "fashion-development-brief-checklist.pdf",
       link_location: linkLocation,
       link_url: href,
       page_path: window.location.pathname,
-    });
+    };
+    trackAnalyticsEvent("resource_download", parameters);
+    trackAnalyticsEvent("file_download", parameters);
     trackWhopEvent("resource_download", { event_id: createEventId() });
   }
 

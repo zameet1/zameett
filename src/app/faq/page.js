@@ -1,3 +1,4 @@
+import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FAQS } from "@/components/faqData";
 import Footer from "@/components/Footer";
@@ -39,7 +40,7 @@ export default function FaqPage() {
       <main>
         <header className="page-hero">
           <div className="inner">
-            <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; FAQ</p>
+            <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; FAQ</p>
             <p className="s-tag">Clear Answers</p>
             <h1>Plan your project with <em>fewer unknowns.</em></h1>
             <p>Learn what Zameett provides, what is quoted separately and what information helps us recommend the right fashion-development route.</p>
@@ -51,7 +52,7 @@ export default function FaqPage() {
               <p className="s-tag">Frequently Asked Questions</p>
               <h2 className="s-title" id="faq-title">The essentials before <em>you enquire.</em></h2>
               <p className="s-body" style={{ marginBottom: 30 }}>Every proposal confirms the agreed deliverables, timing, revisions, exclusions and payment terms for that specific project.</p>
-              <a className="btn btn-burg" href="/contact#get-in-touch">Discuss Your Project →</a>
+              <Link className="btn btn-burg" href="/contact#get-in-touch">Discuss Your Project →</Link>
             </div>
             <FaqAccordion />
           </div>

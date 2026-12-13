@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 
 const EVIDENCE_LINKS = [
   { label: "Published work", title: "Portfolio references", text: "Review 14 selected references with a stated work type, Zameett role and evidence standard.", href: "/portfolio#portfolio-gallery", cta: "Inspect the portfolio" },
@@ -67,12 +68,12 @@ export default function AutoReviews() {
   if (!liveReviews.length) return <>
     <p className="t-rating">Review the work, scope, workflow and production controls before you decide.</p>
     <div className="trust-evidence-grid reveal">
-      {EVIDENCE_LINKS.map((item, index) => <a className="trust-evidence-card" href={item.href} key={item.title}>
+      {EVIDENCE_LINKS.map((item, index) => <Link className="trust-evidence-card" href={item.href} key={item.title}>
         <span>{String(index + 1).padStart(2, "0")} · {item.label}</span>
         <strong>{item.title}</strong>
         <p>{item.text}</p>
         <b>{item.cta} →</b>
-      </a>)}
+      </Link>)}
     </div>
   </>;
 

@@ -122,6 +122,7 @@ export default function PricingExplorer() {
 
   useEffect(() => {
     trackAnalyticsEvent("pricing_view", { page_path: "/pricing" });
+    trackAnalyticsEvent("view_pricing", { page_path: "/pricing" });
 
     function syncSelectionFromHash() {
       const linkedSelection = selectionFromHash(window.location.hash);
@@ -187,7 +188,7 @@ export default function PricingExplorer() {
 
         <div className={styles.choiceHelp}>
           <div><strong>Not sure which route?</strong><span>Start with the output you need today. We review fit before payment.</span></div>
-          <a href="/contact#get-in-touch">Ask for a recommendation →</a>
+          <Link href="/contact#get-in-touch">Ask for a recommendation →</Link>
         </div>
 
         <div className={styles.tabList} role="tablist" aria-label="Pricing package categories">

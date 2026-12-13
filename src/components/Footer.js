@@ -71,7 +71,7 @@ export default function Footer() {
         <section className="footer-project-panel" aria-labelledby="footer-project-title">
           <div>
             <span>Not sure where to start?</span>
-            <h2 id="footer-project-title">Tell us what you are building.</h2>
+            <p className="footer-project-title" id="footer-project-title">Start with a clear project brief.</p>
             <p>We review your brief, then confirm the suitable route, scope, timing and price before payment.</p>
           </div>
           <div className="footer-project-actions">
@@ -83,7 +83,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link href="/" className="footer-logo" aria-label="Zameett home">Zamee<span>tt</span></Link>
-            <p className="footer-desc">Fashion design and technical development across apparel categories, with specialist modest-wear sampling and manufacturing support.</p>
+            <p className="footer-desc">Pakistan-based fashion design and product-development support for original concepts, tech packs, textile prints and specialist modest-wear projects.</p>
             <ul className="footer-trust-list" aria-label="Project assurances">
               <li><FiCheck aria-hidden="true" /> Design-only projects welcome</li>
               <li><FiCheck aria-hidden="true" /> Sample before approved production</li>
@@ -102,7 +102,7 @@ export default function Footer() {
               const panelId = `footer-${group.title.toLowerCase()}-links`;
               return (
                 <div key={group.title} className={`footer-col${open ? " open" : ""}`}>
-                  <h2 className="footer-col-desktop-title">{group.title}</h2>
+                  <p className="footer-col-desktop-title">{group.title}</p>
                   <button
                     type="button"
                     className="footer-col-head"

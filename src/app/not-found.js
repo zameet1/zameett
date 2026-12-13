@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -16,8 +17,8 @@ export default function NotFound() {
           you back to something beautiful.
         </p>
         <div className="cta-btns">
-          <a href="/" className="btn btn-gold">Back to Home →</a>
-          <a href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</a>
+          <Link href="/" className="btn btn-gold">Back to Home →</Link>
+          <Link href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</Link>
         </div>
       </section>
       <Footer />

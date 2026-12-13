@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { CHRISTMAS_DECOR_EXPIRES_AT } from "@/lib/siteFlags";
 
 const PENDING_HASH_KEY = "zameett_pending_hash_target";
 const PENDING_HASH_TTL = 10000;
@@ -14,13 +15,28 @@ export default function SiteChrome() {
     if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     main.classList.remove("page-transition-in");
     const frame = window.requestAnimationFrame(() => main.classList.add("page-transition-in"));
-    const timer = window.setTimeout(() => main.classList.remove("page-transition-in"), 560);
+    const timer = window.setTimeout(() => main.classList.remove("page-transition-in"), 320);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       main.classList.remove("page-transition-in");
     };
   }, [pathname]);
+
+  useEffect(() => {
+    const expiresAt = Date.parse(CHRISTMAS_DECOR_EXPIRES_AT);
+    if (!Number.isFinite(expiresAt)) return undefined;
+
+    function removeExpiredPresentation() {
+      if (Date.now() >= expiresAt) document.body.classList.remove("christmas-season");
+    }
+
+    removeExpiredPresentation();
+    const remaining = expiresAt - Date.now();
+    if (remaining <= 0 || remaining > 2_147_483_647) return undefined;
+    const timer = window.setTimeout(removeExpiredPresentation, remaining + 1000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     function onScroll() {
@@ -98,7 +114,7 @@ export default function SiteChrome() {
     ].join(",");
     const cardSelector = [
       ".svc-card", ".gig-card", ".t-card", ".why-card", ".sig-card",
-      ".intent-directory-grid > a", ".intent-facts article", ".intent-gallery-item",
+      ".intent-directory-grid > a", ".intent-facts article", ".intent-facts > div", ".intent-gallery-item",
       ".intent-process-grid article", ".val", ".c-item", ".pain-item", ".p-step",
       ".shop-benefit-grid article", ".contact-step-grid article", ".contact-detail",
       ".faq-item", ".work-showcase-card", ".dp-card", ".shl-card",
@@ -159,7 +175,7 @@ export default function SiteChrome() {
           revealTimers.delete(timer);
           element.classList.remove("reveal-pending", "reveal-in");
           element.style.removeProperty("--reveal-delay");
-        }, 760);
+        }, 600);
         revealTimers.add(timer);
       };
       observer = new IntersectionObserver(

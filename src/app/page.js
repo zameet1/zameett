@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import AutoReviews from "@/components/AutoReviews";
 import CoverImage from "@/components/CoverImage";
@@ -8,7 +9,7 @@ import ChristmasHeroDecor from "@/components/ChristmasHeroDecor";
 import { CHRISTMAS_DECOR_ENABLED } from "@/lib/siteFlags";
 import { createPageMetadata } from "@/lib/seo";
 
-const homeTitle = "Fashion Design, Tech Packs & Modest-Wear Development | Zameett";
+const homeTitle = "Fashion Design, Tech Packs & Modest Wear | Zameett";
 const homeDescription = "Fashion design, technical drawings, tech packs, textile print design and specialist modest-wear support for UK and international clothing brands.";
 export const metadata = { ...createPageMetadata({ title: homeTitle, description: homeDescription, path: "/" }), title: { absolute: homeTitle } };
 
@@ -50,15 +51,15 @@ export default function HomePage() {
           <div className="hero-inner"><div className="hero-content">
             {CHRISTMAS_DECOR_ENABLED && <p className="christmas-season-label"><span aria-hidden="true" /> Season&apos;s Greetings <b>December 2026</b></p>}
             <p className="hero-eyebrow">Pakistan-Based · UK & Worldwide Enquiries Welcome</p>
-            <h1 className="hero-h1 home-hero-title">Fashion Design &amp; Tech Packs.<em>Build Your Collection With Clarity.</em></h1>
-            <p className="hero-sub">Zameett provides original fashion design, technical drawings, production-ready tech packs and textile print design for clothing brands. We also review sampling and manufacturing briefs mainly for modest wear and abayas, with project-specific scope and MOQ confirmed before payment.</p>
-            <div className="hero-btns"><a href="#ways-to-work" className="btn btn-gold">Choose Your Service →</a><a href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</a></div>
-            <a href="/pricing" className="home-hero-quiet-link">Compare packages from $60 USD <span aria-hidden="true">→</span></a>
+            <h1 className="hero-h1 home-hero-title">Fashion Design &amp; Tech Packs.{" "}<em>Build Your Collection With Clarity.</em></h1>
+            <p className="hero-sub">Original fashion design, technical drawings, tech packs and textile prints for clothing brands, plus specialist modest-wear sampling and manufacturing support. Scope and MOQ are confirmed per project.</p>
+            <div className="hero-btns"><a href="#get-a-quote" className="btn btn-gold">Start Your Brief →</a><Link href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</Link></div>
+            <Link href="/pricing" className="home-hero-quiet-link">Print packages from $60 · tech packs from $95 USD <span aria-hidden="true">→</span></Link>
           </div></div>
         </section>
 
         <section className="home-trust-bar" aria-label="Zameett service assurances"><div className="inner">
-          <a href="/pricing">Packages from $60 USD →</a><span>Design-Only Available</span><span>Sample Before Bulk</span><span>Project-Specific MOQ</span>
+          <Link href="/pricing">Prints from $60 · tech packs from $95 →</Link><span>Design-Only Available</span><span>Sample Before Bulk</span><span>Project-Specific MOQ</span>
         </div></section>
 
         <section className="home-core-services" id="ways-to-work" aria-labelledby="home-core-services-title"><div className="inner">
@@ -69,13 +70,13 @@ export default function HomePage() {
           </div>
           <nav className="home-core-services-grid reveal" aria-label="Choose a fashion development service">
             {CLIENT_ROUTES.map((service, index) => (
-              <a href={service.href} key={service.title}>
+              <Link href={service.href} key={service.title}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{service.title}</strong>
                 <small>{service.text}</small>
                 <em>{service.price}</em>
                 <b aria-hidden="true">→</b>
-              </a>
+              </Link>
             ))}
           </nav>
           <p className="home-core-services-note">Not sure which route fits? <a href="#get-a-quote">Send your brief</a> and we will recommend the right starting point. Design and technical-development services are available across apparel categories; sampling and manufacturing specialisation is primarily modest wear and abayas.</p>
@@ -103,7 +104,7 @@ export default function HomePage() {
             <div className="p-step"><div className="p-circle"><span>3</span></div><h3>Development</h3><p>Designs, technical files or samples are prepared against the agreed brief.</p></div>
             <div className="p-step"><div className="p-circle"><span>4</span></div><h3>Approval</h3><p>The approved version and any open conditions are confirmed in writing.</p></div>
             <div className="p-step"><div className="p-circle"><span>5</span></div><h3>Handover</h3><p>Approved files or goods move to the agreed delivery or dispatch route.</p></div>
-          </div><div className="sig-foot reveal"><a href="/how-it-works#workflow" className="btn btn-outline">View the complete workflow →</a></div>
+          </div><div className="sig-foot reveal"><Link href="/how-it-works#workflow" className="btn btn-outline">View the complete workflow →</Link></div>
         </div></section>
 
         <section className="testimonials home-testimonials"><div className="inner"><div className="t-head reveal"><p className="s-tag">Trust & Evidence</p><h2 className="s-title">Start with proof <em>you can inspect.</em></h2></div><AutoReviews /></div></section>

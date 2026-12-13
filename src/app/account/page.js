@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient, hasSupabaseConfig } from "@/lib/supabase/server";
@@ -183,9 +184,9 @@ export default async function AccountPage() {
           <article className="profile-orders profile-panel">
             <div className="profile-panel-head">
               <div><span>Purchases</span><h2>Orders & downloads</h2></div>
-              <a href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"}>
+              <Link href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"}>
                 {SHOP_ENABLED ? "Shop products →" : "View service packages →"}
-              </a>
+              </Link>
             </div>
             {orders.length ? (
               <div className="profile-order-list">
@@ -200,7 +201,7 @@ export default async function AccountPage() {
                     <div className="profile-order-price">
                       <strong>$0</strong>
                       {SHOP_ENABLED ? (
-                        <a href={`/shop/${order.slug}#product-details`}>View product</a>
+                        <Link href={`/shop/${order.slug}#product-details`}>View product</Link>
                       ) : (
                         <span>Archived purchase</span>
                       )}
@@ -215,9 +216,9 @@ export default async function AccountPage() {
                   <h3>No orders yet</h3>
                   <p>{SHOP_ENABLED ? "Your completed digital-product orders and available downloads will appear here." : "The digital shop is temporarily unavailable. You can still start a custom design or technical-development project."}</p>
                 </div>
-                <a href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"} className="btn btn-outline">
+                <Link href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"} className="btn btn-outline">
                   {SHOP_ENABLED ? "Browse shop" : "View service packages"}
-                </a>
+                </Link>
               </div>
             )}
           </article>
@@ -226,7 +227,7 @@ export default async function AccountPage() {
             <span className="profile-kicker">Projects & quotes</span>
             <h2>Start or continue a collection.</h2>
             <p>Send your design direction, tech-pack requirements or manufacturing brief to the Zameett team.</p>
-            <a href="/contact#get-in-touch" className="btn btn-burg">Start a project →</a>
+            <Link href="/contact#get-in-touch" className="btn btn-burg">Start a project →</Link>
           </article>
 
           <article className="profile-action profile-panel profile-support">
