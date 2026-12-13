@@ -19,7 +19,7 @@ export default function BusinessStrength() {
           ))}
         </div>
         <div className="business-strength-actions reveal">
-          <a href="/pricing#pricing-guide" className="btn btn-burg">View Pricing Guide →</a>
+          <a href="/pricing#packages" className="btn btn-burg">View Pricing Guide →</a>
           <a href="/supply-chain#quality-process" className="btn btn-outline">Explore Supply Chain & QC</a>
           <a href="/blog" className="business-text-link">Read founder guides →</a>
         </div>
