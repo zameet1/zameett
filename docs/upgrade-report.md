@@ -2,7 +2,7 @@
 
 Prepared: 2026-12-13
 
-Status: implementation and local release verification complete; production verification remains pending until the reviewed branch is merged and Hostinger finishes deployment.
+Status: implementation, review, merge and production verification complete. PR #100 was merged on 2026-12-13 and the Hostinger deployment was independently checked on the live domain.
 
 ## Scope completed in code
 
@@ -77,13 +77,13 @@ Status meanings: **PASS** = verified in this release; **PENDING** = not yet run 
 | Representative routes render at phone width without horizontal overflow | PASS | Seven critical routes tested at 390 x 844; zero horizontal overflow or failed images. |
 | Keyboard navigation and modal focus behavior work | PASS | Cookie dialog focus/escape and portfolio lightbox focus trap/restoration verified in browser. |
 | Metadata, canonical, Open Graph and schemas are present and aligned | PASS | Built audit found zero invalid JSON-LD, breadcrumb, service identity, social or metadata-length issues. |
-| `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` return 200 | PENDING | Verify after deployment. |
-| Production console is free of application errors | PENDING | Verify representative live pages after deployment. |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` return 200 | PASS | All four production endpoints returned 200; the sitemap includes the new topic hubs and excludes the disabled shop. |
+| Production console is free of application errors | PASS | Homepage and representative service, pricing, portfolio, contact and topic pages produced no browser console errors. |
 | Analytics aliases reach the configured analytics property | PENDING | Verify in realtime/debug reporting after deployment. |
 | IndexNow key is configured and submissions are accepted | OWNER | Configure a valid key, then submit only changed canonical URLs. |
 | Named authors, founding year, ratings and client logos are evidence-backed | OWNER | Complete the entity-profile TODOs; keep fields absent until then. |
-| Pull request reviewed and merged | PENDING | Complete after all local checks pass. |
-| Hostinger deployment is live and independently checked | PENDING | Poll the live routes and compare key content after merge. |
+| Pull request reviewed and merged | PASS | GitHub PR #100 merged cleanly into `master` as `fa8740128df82ec83e3ab378839cdac506b5e995`. |
+| Hostinger deployment is live and independently checked | PASS | Eight key pages, discovery endpoints, schema types, canonicals, the PNG logo, hidden-shop redirect and 390px responsive layouts were verified on `https://zameett.com/`. |
 
 ## Expected impact and limits
 
