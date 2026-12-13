@@ -4,7 +4,7 @@ import { SOLUTIONS } from "../app/solutions/solutions.js";
 import { PACKAGE_CATEGORIES, PRICING_PACKAGES } from "../data/pricing.js";
 import { SERVICE_FAQS_BY_SLUG } from "../data/serviceFaqs.js";
 import { POLICIES } from "./policyContent.js";
-import { SITE_DESCRIPTION, SITE_URL } from "./seo.js";
+import { SITE_DESCRIPTION, SITE_LEGAL_NAME, SITE_URL } from "./seo.js";
 
 const CONTACT_EMAIL = "hello@zameett.com";
 const FOUNDERS_PATH = "/about/founders";
@@ -61,6 +61,8 @@ function dateValue(post) {
 export const AI_DISCOVERY_DATA = Object.freeze({
   site: Object.freeze({
     name: "Zameett",
+    legalName: SITE_LEGAL_NAME,
+    companyStatus: "Registered company",
     url: `${SITE_URL}/`,
     description: SITE_DESCRIPTION,
     contactEmail: CONTACT_EMAIL,
@@ -137,6 +139,8 @@ export function buildLlmsText() {
     `> ${site.description}`,
     "",
     `Canonical website: ${site.url}`,
+    `Legal company name: ${site.legalName}`,
+    `Company status: ${site.companyStatus}`,
     `Contact: ${site.contactEmail}`,
     `Co-founders: ${site.foundersUrl}`,
     "",
@@ -180,6 +184,8 @@ export function buildLlmsFullText() {
     `> ${site.description}`,
     "",
     `Concise guide: ${canonicalUrl("/llms.txt")}`,
+    `Legal company name: ${site.legalName}`,
+    `Company status: ${site.companyStatus}`,
     `Contact: ${site.contactEmail}`,
     "",
     "## Core service pages",

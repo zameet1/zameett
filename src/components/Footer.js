@@ -86,6 +86,7 @@ export default function Footer() {
             <Link href="/" className="footer-logo" aria-label="Zameett home">Zamee<span>tt</span></Link>
             <p className="footer-desc">Pakistan-based fashion design and product-development support for original concepts, tech packs, textile prints and specialist modest-wear projects.</p>
             <ul className="footer-trust-list" aria-label="Project assurances">
+              <li><FiCheck aria-hidden="true" /> Registered company · Zameett Pvt Ltd</li>
               <li><FiCheck aria-hidden="true" /> Design-only projects welcome</li>
               <li><FiCheck aria-hidden="true" /> Sample before approved production</li>
               <li><FiCheck aria-hidden="true" /> Project-specific MOQ</li>
@@ -124,7 +125,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Zameett. All rights reserved.</p>
+          <p>© 2026 Zameett Pvt Ltd. All rights reserved.</p>
           <p className="footer-scope-note">Scope is confirmed before payment.</p>
           <p className="footer-legal"><Link href="/privacy">Privacy</Link><span>·</span><Link href="/terms">Terms</Link><span>·</span><Link href="/legal">All Policies</Link></p>
         </div>
