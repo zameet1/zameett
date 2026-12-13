@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const STORAGE_KEY = "zameett_cookie_consent_v1";
+import { CONSENT_STORAGE_KEY, setBrowserConsent } from "@/lib/attribution";
 
 function updateGoogleConsent(preferences) {
   window.dataLayer = window.dataLayer || [];
@@ -35,12 +34,13 @@ export default function CookieConsent() {
 
   useEffect(() => {
     try {
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      const stored = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || "null");
       if (stored && typeof stored === "object") {
         const saved = {
           analytics: stored.analytics === true,
           advertising: stored.advertising === true,
         };
+        setBrowserConsent(saved);
         updateGoogleConsent(saved);
         queueMicrotask(() => {
           setPreferences(saved);
@@ -49,7 +49,7 @@ export default function CookieConsent() {
       }
     } catch {
       try {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(CONSENT_STORAGE_KEY);
       } catch {
         // The banner still works when browser storage is blocked.
       }
@@ -60,12 +60,13 @@ export default function CookieConsent() {
   }, []);
 
   function save(nextPreferences) {
+    setBrowserConsent(nextPreferences);
     setPreferences(nextPreferences);
     setVisible(false);
     setManaging(false);
     try {
       localStorage.setItem(
-        STORAGE_KEY,
+        CONSENT_STORAGE_KEY,
         JSON.stringify({ ...nextPreferences, updatedAt: new Date().toISOString() }),
       );
     } catch {
