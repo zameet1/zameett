@@ -60,7 +60,7 @@ export default function HomePage() {
         </section>
 
         <section className="home-trust-bar" aria-label="Zameett service assurances"><div className="inner">
-          <Link href="/pricing">Prints from $60 · tech packs from $95 →</Link><span>Design-Only Available</span><span>Sample Before Bulk</span><span>Project-Specific MOQ</span>
+          <Link href="/about">Registered company · Zameett Pvt Ltd →</Link><span>Design-Only Available</span><span>Sample Before Bulk</span><span>Project-Specific MOQ</span>
         </div></section>
 
         <section className="home-core-services" id="ways-to-work" aria-labelledby="home-core-services-title"><div className="inner">

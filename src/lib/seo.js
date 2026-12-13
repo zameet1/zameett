@@ -1,4 +1,5 @@
 export const SITE_NAME = "Zameett";
+export const SITE_LEGAL_NAME = "Zameett Pvt Ltd";
 export const SITE_URL = "https://zameett.com";
 export const SITE_DESCRIPTION = "Zameett is a Pakistan-based fashion design and product-development studio providing original fashion concepts, technical flats, production-ready tech packs, textile print design, and specialist modest-wear development support for brands worldwide.";
 export const DEFAULT_SOCIAL_IMAGE = { url: "/services/abaya-1.jpeg", width: 1600, height: 1132, alt: "Zameett fashion design and product-development work" };
@@ -86,6 +87,7 @@ export function createSiteIdentitySchema() {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: SITE_NAME,
+        legalName: SITE_LEGAL_NAME,
         alternateName: "Zameett Fashion Development",
         url: SITE_URL + "/",
         description: SITE_DESCRIPTION,
