@@ -55,8 +55,15 @@ export function normaliseConsent(value) {
   };
 }
 
+export function setBrowserConsent(value) {
+  const consent = normaliseConsent(value);
+  if (typeof window !== "undefined") window.__zameettRuntimeConsent = consent;
+  return consent;
+}
+
 export function readBrowserConsent() {
   if (typeof window === "undefined") return normaliseConsent(null);
+  if (window.__zameettRuntimeConsent) return normaliseConsent(window.__zameettRuntimeConsent);
   try {
     return normaliseConsent(JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) || "null"));
   } catch {
