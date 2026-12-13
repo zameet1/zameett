@@ -227,7 +227,7 @@ Each of 27 articles has two real authoritative source links and its own generate
 ### V2 local release evidence
 
 - `npm run lint`: PASS.
-- `npm run build`: PASS; Next.js 16.2.11 generated 88 routes and prepared the Hostinger Passenger output.
+- `npm run build`: PASS; Next.js 16.5.1 generated 88 routes and prepared the Hostinger Passenger output.
 - `npm run audit:seo`: PASS; 77 routes, 27 posts, no link or inbound issues.
 - `npm run audit:seo:content`: PASS with zero hard issues; evidence gaps are warnings/TODOs.
 - `npm run audit:seo:built`: PASS; 75 HTML pages including the now-static Contact page, zero schema, social, canonical, breadcrumb, metadata, landmark or streaming issues.
@@ -248,6 +248,15 @@ Each of 27 articles has two real authoritative source links and its own generate
 - **PASS:** Live HTML returned HSTS for one year with subdomains, COOP `same-origin`, and the staged CSP Report-Only policy. The homepage served responsive AVIF output; mobile and desktop browser checks found no overflow or broken images.
 - **PASS:** The live consent matrix passed Reject, analytics-only, advertising-only and Accept-then-withdraw scenarios. There were no pre-choice requests, no mixed Google container under partial consent, no denied-category identifiers, and withdrawal hard-reloaded with zero post-reload tracker requests.
 - **PASS:** Production Chrome registered and activated the service worker. The static-CDN MIME/cache discrepancy was reproduced and the dynamic Route Handler follow-up passed lint, full build, runtime smoke and clean-Chrome activation locally before release.
+- **PASS:** Service-worker PR #104 merged as `608bc2c2bb1082a4791d75d2c663c239b0a03dc3`; the live build marker passed on canonical and cache-busted pages. `/sw.js` now returns `application/javascript; charset=utf-8`, `no-cache, no-store, must-revalidate`, and `Service-Worker-Allowed: /`; production runtime smoke and a clean-Chrome activated/controller check both pass.
 - **NOT REPRESENTED AS TESTED:** Shop checkout is unavailable while Shop is disabled. Sign-in/account authenticated flows were not exercised with a real account during this release.
 - **PENDING owner/device:** Android Chrome service-worker registration, update and offline/cache behaviour.
 - **OWNER:** consent-mode choice; GTM GA4 and per-tag consent configuration; 1920 px hero; permanent/temporary Shop decision; real LinkedIn and Google Business Profile URLs; sourced public reviews; eleven article visuals and category case studies.
+
+### Dependency security follow-up
+
+- The release dependency graph was reviewed against the current npm advisory database. Before the patch, deployed dependencies included published critical/high Next.js and Sharp advisories.
+- Framework packages are aligned at Next.js, `@next/mdx` and `eslint-config-next` 16.5.1; Sharp is 0.35.6. Existing `brace-expansion` and `js-yaml` overrides were moved to advisory-safe releases, and npm applied the remaining compatible transitive updates without `--force`.
+- `npm audit --omit=dev --json`: PASS, zero production vulnerabilities. Full `npm audit --json`: PASS, zero vulnerabilities across production and development dependencies.
+- The complete local Next.js 16 upgrade guide was reviewed before the code check. The repository has no removed 16.5 flags or runtime-config APIs; the intentional `images.qualities: [75, 90]` allowlist remains compatible with the Next.js 16 image restrictions.
+- Regression evidence on Next.js 16.5.1: lint, full 88-route production build, all six SEO/AI/image audits, local runtime smoke and clean-Chrome service-worker activation pass.
