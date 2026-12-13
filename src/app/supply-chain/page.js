@@ -116,7 +116,7 @@ export default function SupplyChainPage() {
           <p className="s-tag">Build a Safer Production Plan</p>
           <h2 className="s-title">Tell us what is ready. <em>Show us where it is stuck.</em></h2>
           <p className="cta-sub">We will recommend the smallest useful scope, from a material or sample review to complete production support.</p>
-          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss Your Project →</a><a href="/pricing#pricing-guide" className="btn btn-outline-ivory">View Pricing Guide</a></div>
+          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss Your Project →</a><a href="/pricing#packages" className="btn btn-outline-ivory">View Pricing Guide</a></div>
         </section>
       </main>
       <Footer />

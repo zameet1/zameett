@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { createClient, hasSupabaseConfig } from "@/lib/supabase/client";
 import { attributionToUserMetadata, readBrowserAttribution } from "@/lib/attribution";
+import { safeAuthDestination } from "@/lib/authRedirect";
 
 export default function AuthForm({ nextPath = "/account" }) {
+  const safeNextPath = safeAuthDestination(nextPath);
   const [mode, setMode] = useState("signin");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -16,7 +18,7 @@ export default function AuthForm({ nextPath = "/account" }) {
     if (!configured) return setMessage("Customer accounts are temporarily unavailable. Please contact support.");
     setBusy(true); setMessage("");
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `https://zameett.com/auth/callback?next=${encodeURIComponent(nextPath)}` } });
+    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `https://zameett.com/auth/callback?next=${encodeURIComponent(safeNextPath)}` } });
     if (error) { setMessage(error.message); setBusy(false); }
   }
 
@@ -36,11 +38,11 @@ export default function AuthForm({ nextPath = "/account" }) {
     const password = String(form.get("password") || "");
     const supabase = createClient();
     if (mode === "signup") {
-      const { error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `https://zameett.com/auth/confirm?next=${encodeURIComponent(nextPath)}`, data: attributionToUserMetadata(readBrowserAttribution()) } });
+      const { error } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `https://zameett.com/auth/confirm?next=${encodeURIComponent(safeNextPath)}`, data: attributionToUserMetadata(readBrowserAttribution()) } });
       setBusy(false); if (error) return setMessage(error.message); setMessage("Check your inbox and verify your email before signing in."); return;
     }
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setBusy(false); if (error) return setMessage(error.message); window.location.assign(nextPath);
+    setBusy(false); if (error) return setMessage(error.message); window.location.assign(safeNextPath);
   }
 
   return <div className="auth-card">

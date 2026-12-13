@@ -3,6 +3,7 @@ import { getProduct } from "@/app/shop/products";
 import { createClient } from "@/lib/supabase/server";
 import { sendCustomerOrderEmail, sendOwnerOrderEmail } from "@/lib/orderEmails";
 import { decodeFreeOrders, encodeFreeOrders, FREE_ORDERS_COOKIE } from "@/lib/freeOrders";
+import { SHOP_ENABLED } from "@/lib/siteFlags";
 
 export const runtime = "nodejs";
 
@@ -11,10 +12,12 @@ function siteOrigin(request) {
 }
 
 export async function POST(request) {
+  const origin = siteOrigin(request);
+  if (!SHOP_ENABLED) return NextResponse.redirect(new URL("/pricing", origin), 303);
+
   const formData = await request.formData();
   const slug = String(formData.get("slug") || "");
   const product = getProduct(slug);
-  const origin = siteOrigin(request);
 
   if (!product || product.priceCents !== 0) return NextResponse.redirect(new URL("/shop?order=invalid", origin), 303);
 

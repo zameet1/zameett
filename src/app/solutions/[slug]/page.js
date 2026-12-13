@@ -241,7 +241,7 @@ export default async function SolutionPage({ params }) {
           <p className="s-tag">{solution.ctaEyebrow || "Tell Us What You Are Building"}</p>
           <h2 className="s-title">{solution.ctaTitleLead || "Get a project-specific scope, timeline and "}<em>{solution.ctaTitleAccent || "MOQ."}</em></h2>
           <p className="cta-sub">{solution.ctaDescription || "Share your designs, quantity and destination. We will review the details and tell you what we recommend next."}</p>
-          <div className="cta-btns"><a href={quoteHref} className="btn btn-gold">{solution.ctaPrimaryLabel || "Get a Quote"} →</a><a href={solution.ctaSecondaryHref || "/services#service-paths"} className="btn btn-outline-ivory">{solution.ctaSecondaryLabel || "View All Services"}</a></div>
+          <div className="cta-btns"><a href={quoteHref} className="btn btn-gold">{solution.ctaPrimaryLabel || "Get a Quote"} →</a><a href={solution.ctaSecondaryHref || "/services#service-routes"} className="btn btn-outline-ivory">{solution.ctaSecondaryLabel || "View All Services"}</a></div>
         </section>
       </main>
       <Footer />

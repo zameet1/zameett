@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient, hasSupabaseConfig } from "@/lib/supabase/server";
 import { decodeFreeOrders, FREE_ORDERS_COOKIE } from "@/lib/freeOrders";
 import { getProjectsForEmail } from "@/lib/clientProjects";
+import { SHOP_ENABLED } from "@/lib/siteFlags";
 import AccountActivityNotifications from "@/components/AccountActivityNotifications";
 
 export const metadata = {
@@ -45,7 +46,9 @@ export default async function AccountPage() {
     .filter((order) => order?.userId === claims.sub)
     .slice(0, 10);
   const projects = getProjectsForEmail(email, appMetadata.zameett_project_updates || {});
-  const totalRecords = orders.length + projects.length;
+  const activeProjectCount = projects.filter(
+    (project) => String(project.status || "").trim().toLowerCase() !== "completed",
+  ).length;
 
   return (
     <main className="account-page profile-page">
@@ -57,8 +60,8 @@ export default async function AccountPage() {
             <p>Manage your Zameett orders, downloads, profile details and project requests from one place.</p>
           </div>
           <div className="profile-summary" aria-label="Profile summary">
-            <div><strong>{totalRecords}</strong><span>Orders</span></div>
-            <div><strong>{projects.length}</strong><span>Active projects</span></div>
+            <div><strong>{orders.length}</strong><span>Orders</span></div>
+            <div><strong>{activeProjectCount}</strong><span>Active projects</span></div>
             <div><strong>{emailVerified ? "Yes" : "Pending"}</strong><span>Email verified</span></div>
           </div>
         </div>
@@ -103,7 +106,7 @@ export default async function AccountPage() {
             <article className="profile-projects profile-panel">
               <div className="profile-panel-head">
                 <div><span>Live project</span><h2>Project progress</h2></div>
-                <span className="project-status-badge">Pending</span>
+                <span className="project-status-badge">{activeProjectCount ? `${activeProjectCount} active` : "Completed"}</span>
               </div>
               <div className="profile-project-list">
                 {projects.map((project) => (
@@ -180,7 +183,9 @@ export default async function AccountPage() {
           <article className="profile-orders profile-panel">
             <div className="profile-panel-head">
               <div><span>Purchases</span><h2>Orders & downloads</h2></div>
-              <a href="/shop#digital-products">Shop products →</a>
+              <a href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"}>
+                {SHOP_ENABLED ? "Shop products →" : "View service packages →"}
+              </a>
             </div>
             {orders.length ? (
               <div className="profile-order-list">
@@ -194,7 +199,11 @@ export default async function AccountPage() {
                     </div>
                     <div className="profile-order-price">
                       <strong>$0</strong>
-                      <a href={`/shop/${order.slug}#product-details`}>View product</a>
+                      {SHOP_ENABLED ? (
+                        <a href={`/shop/${order.slug}#product-details`}>View product</a>
+                      ) : (
+                        <span>Archived purchase</span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -202,8 +211,13 @@ export default async function AccountPage() {
             ) : (
               <div className="profile-empty">
                 <span>01</span>
-                <div><h3>No orders yet</h3><p>Your completed digital-product orders and available downloads will appear here.</p></div>
-                <a href="/shop#digital-products" className="btn btn-outline">Browse shop</a>
+                <div>
+                  <h3>No orders yet</h3>
+                  <p>{SHOP_ENABLED ? "Your completed digital-product orders and available downloads will appear here." : "The digital shop is temporarily unavailable. You can still start a custom design or technical-development project."}</p>
+                </div>
+                <a href={SHOP_ENABLED ? "/shop#digital-products" : "/pricing"} className="btn btn-outline">
+                  {SHOP_ENABLED ? "Browse shop" : "View service packages"}
+                </a>
               </div>
             )}
           </article>

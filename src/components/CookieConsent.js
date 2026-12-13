@@ -48,7 +48,11 @@ export default function CookieConsent() {
         return;
       }
     } catch {
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // The banner still works when browser storage is blocked.
+      }
     }
     queueMicrotask(() => {
       setVisible(true);
@@ -59,10 +63,14 @@ export default function CookieConsent() {
     setPreferences(nextPreferences);
     setVisible(false);
     setManaging(false);
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ ...nextPreferences, updatedAt: new Date().toISOString() }),
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...nextPreferences, updatedAt: new Date().toISOString() }),
+      );
+    } catch {
+      // Apply consent for this page even when preferences cannot be persisted.
+    }
     updateGoogleConsent(nextPreferences);
     window.dispatchEvent(new CustomEvent("zameett:consent", { detail: nextPreferences }));
   }

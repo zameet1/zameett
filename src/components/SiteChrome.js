@@ -85,8 +85,6 @@ export default function SiteChrome() {
       ".home-pricing-grid.reveal", ".home-trust-copy.reveal",
       ".workflow-model-grid.reveal", ".workflow-stage-grid.reveal"
     ].join(",");
-    document.querySelectorAll(gridSelector).forEach((element) => element.classList.remove("reveal", "reveal-pending", "reveal-in"));
-
     const presentationSelector = [
       ".page-hero .inner > *", ".hero-content > *", ".blog-journal-copy > *",
       ".blog-journal-visual", ".blog-section-heading", ".blog-editorial-copy",
@@ -98,11 +96,6 @@ export default function SiteChrome() {
       ".premium-checkout-shell > *", ".auth-shell > *", ".auth-reset-shell > *",
       ".shop-benefits .svc-head", ".related-products .svc-head"
     ].join(",");
-    document.querySelectorAll(presentationSelector).forEach((element, index) => {
-      element.classList.add("reveal");
-      element.style.setProperty("--reveal-delay", `${(index % 5) * 45}ms`);
-    });
-
     const cardSelector = [
       ".svc-card", ".gig-card", ".t-card", ".why-card", ".sig-card",
       ".intent-directory-grid > a", ".intent-facts article", ".intent-gallery-item",
@@ -117,37 +110,90 @@ export default function SiteChrome() {
       ".workflow-stage-card", ".service-pricing-card", ".service-learning-card",
       ".product-faq details", ".legal-section"
     ].join(",");
-    document.querySelectorAll(cardSelector).forEach((element, index) => {
-      element.classList.add("reveal");
-      element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+
+    let firstFrame;
+    let secondFrame;
+    let observer;
+    const revealTimers = new Set();
+    const originalPresentation = new Map();
+
+    function rememberPresentation(element) {
+      if (originalPresentation.has(element)) return;
+      originalPresentation.set(element, {
+        hadReveal: element.classList.contains("reveal"),
+        delay: element.style.getPropertyValue("--reveal-delay"),
+        delayPriority: element.style.getPropertyPriority("--reveal-delay"),
+      });
+    }
+
+    function setupReveals() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.querySelectorAll(gridSelector).forEach((element) => {
+        rememberPresentation(element);
+        element.classList.remove("reveal", "reveal-pending", "reveal-in");
+      });
+
+      document.querySelectorAll(presentationSelector).forEach((element, index) => {
+        rememberPresentation(element);
+        element.classList.add("reveal");
+        element.style.setProperty("--reveal-delay", `${(index % 5) * 45}ms`);
+      });
+
+      document.querySelectorAll(cardSelector).forEach((element, index) => {
+        rememberPresentation(element);
+        element.classList.add("reveal");
+        element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+      });
+
+      const candidates = [...document.querySelectorAll(".reveal")];
+      if (!candidates.length) return;
+
+      candidates.forEach((element) => {
+        rememberPresentation(element);
+        element.classList.add("reveal-pending");
+      });
+      const revealElement = (element) => {
+        element.classList.add("reveal-in");
+        const timer = window.setTimeout(() => {
+          revealTimers.delete(timer);
+          element.classList.remove("reveal-pending", "reveal-in");
+          element.style.removeProperty("--reveal-delay");
+        }, 760);
+        revealTimers.add(timer);
+      };
+      observer = new IntersectionObserver(
+        (entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealElement(entry.target);
+            observer.unobserve(entry.target);
+          }
+        }),
+        { threshold: 0.06, rootMargin: "0px 0px -3% 0px" },
+      );
+      candidates.forEach((element) => observer.observe(element));
+    }
+
+    // SiteChrome is a separate client boundary from the server-rendered page.
+    // Wait until the next painted frame before changing sibling DOM so React can
+    // finish hydrating the page against the unchanged server markup.
+    firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(setupReveals);
     });
 
-    const candidates = [...document.querySelectorAll(".reveal")];
-    if (!candidates.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    candidates.forEach((element) => element.classList.add("reveal-pending"));
-    const revealElement = (element) => {
-      element.classList.add("reveal-in");
-      window.setTimeout(() => {
-        element.classList.remove("reveal-pending", "reveal-in");
-        element.style.removeProperty("--reveal-delay");
-      }, 760);
-    };
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          revealElement(entry.target);
-          observer.unobserve(entry.target);
-        }
-      }),
-      { threshold: 0.06, rootMargin: "0px 0px -3% 0px" },
-    );
-    candidates.forEach((element) => observer.observe(element));
     return () => {
-      observer.disconnect();
-      candidates.forEach((element) => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+      observer?.disconnect();
+      revealTimers.forEach((timer) => window.clearTimeout(timer));
+      originalPresentation.forEach((original, element) => {
         element.classList.remove("reveal-pending", "reveal-in");
-        element.style.removeProperty("--reveal-delay");
+        element.classList.toggle("reveal", original.hadReveal);
+        if (original.delay) {
+          element.style.setProperty("--reveal-delay", original.delay, original.delayPriority);
+        } else {
+          element.style.removeProperty("--reveal-delay");
+        }
       });
     };
   }, [pathname]);

@@ -1,6 +1,7 @@
 import { getAdminDashboardData, requireAdmin } from "@/lib/adminData";
 import { updateClientProjectStage } from "@/app/admin/actions";
 import { getProjectStageOptions } from "@/lib/clientProjects";
+import { SHOP_ENABLED } from "@/lib/siteFlags";
 
 export const metadata = {
   title: "Owner Dashboard",
@@ -198,8 +199,8 @@ export default async function AdminPage({ searchParams }) {
             <div className="admin-collapsible-body admin-two-column admin-collapsible-grid">
               <article className="admin-subpanel admin-inventory">
                 <div className="admin-panel-head"><div><span>Published website</span><h2>Content inventory</h2></div></div>
-                <div className="admin-inventory-stats"><div><strong>{data.inventory.products.length}</strong><span>Digital products</span></div><div><strong>{data.inventory.services}</strong><span>Service pages</span></div><div><strong>{data.inventory.solutions}</strong><span>SEO pages</span></div><div><strong>{data.inventory.blogPosts}</strong><span>Blog articles</span></div></div>
-                <div className="admin-product-list">{data.inventory.products.map((product) => <a href={`/shop/${product.slug}`} target="_blank" rel="noopener noreferrer" key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></a>)}</div>
+                <div className="admin-inventory-stats"><div><strong>{data.inventory.products.length}</strong><span>{SHOP_ENABLED ? "Digital products" : "Archived products"}</span></div><div><strong>{data.inventory.services}</strong><span>Service pages</span></div><div><strong>{data.inventory.solutions}</strong><span>SEO pages</span></div><div><strong>{data.inventory.blogPosts}</strong><span>Blog articles</span></div></div>
+                <div className="admin-product-list">{data.inventory.products.map((product) => SHOP_ENABLED ? <a href={`/shop/${product.slug}`} target="_blank" rel="noopener noreferrer" key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></a> : <div key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></div>)}</div>
               </article>
 
               <article className="admin-subpanel admin-tools">

@@ -110,7 +110,7 @@ export default function HowItWorksPage() {
           <p className="s-tag">Start with Clarity</p>
           <h2 className="s-title">Tell us where the collection is <em>right now.</em></h2>
           <p className="cta-sub">We will recommend design-only, development, sampling or managed production support based on the real next decision.</p>
-          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss your project →</a><a href="/pricing#pricing-guide" className="btn btn-outline-ivory">View pricing guide</a></div>
+          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss your project →</a><a href="/pricing#packages" className="btn btn-outline-ivory">View pricing guide</a></div>
         </section>
       </main>
       <Footer />

@@ -2,6 +2,7 @@ import CoverImage from "@/components/CoverImage";
 import AuthForm from "@/components/AuthForm";
 import { redirect } from "next/navigation";
 import { createClient, hasSupabaseConfig } from "@/lib/supabase/server";
+import { safeAuthDestination } from "@/lib/authRedirect";
 
 export const metadata = {
   title: "Customer Sign In",
@@ -13,10 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function SignInPage({ searchParams }) {
   const requestedNext = (await searchParams)?.next;
-  const nextPath =
-    typeof requestedNext === "string" && requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-      ? requestedNext
-      : "/account";
+  const nextPath = safeAuthDestination(requestedNext);
   if (hasSupabaseConfig()) {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
