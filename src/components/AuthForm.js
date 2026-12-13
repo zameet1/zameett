@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { createClient, hasSupabaseConfig } from "@/lib/supabase/client";
 import { attributionToUserMetadata, readBrowserAttribution } from "@/lib/attribution";
 import { safeAuthDestination } from "@/lib/authRedirect";
@@ -51,7 +52,7 @@ export default function AuthForm({ nextPath = "/account" }) {
     <form className="auth-form" onSubmit={submit}>
       <label>Email address<input type="email" name="email" autoComplete="email" required placeholder="you@yourbrand.com" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
       <label>Password<span className="auth-password-field"><input type={showPassword ? "text" : "password"} name="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required placeholder="Minimum 6 characters" /><button type="button" onClick={() => setShowPassword((current) => !current)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></span></label>
-      {mode === "signup" && <label className="auth-terms"><input type="checkbox" required /><span>I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>}
+      {mode === "signup" && <label className="auth-terms"><input type="checkbox" required /><span>I agree to the <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms</Link> and <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.</span></label>}
       {mode === "signin" && <button type="button" className="auth-forgot" onClick={sendPasswordReset} disabled={busy}>Forgot password?</button>}
       <button className="btn btn-burg auth-submit" type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create My Account" : "Sign In"}</button>
     </form>

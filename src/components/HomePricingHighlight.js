@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePricingHighlight() {
   return (
     <section className="home-pricing-preview home-pricing-teaser" id="pricing" aria-labelledby="home-pricing-title">
@@ -15,7 +17,7 @@ export default function HomePricingHighlight() {
           </div>
           <div className="home-pricing-teaser-action">
             <span>Compare scope, timing and deliverables</span>
-            <a className="btn btn-gold" href="/pricing">View Pricing & Plans <b aria-hidden="true">→</b></a>
+            <Link className="btn btn-gold" href="/pricing">View Pricing & Plans <b aria-hidden="true">→</b></Link>
             <a href="#get-a-quote">Not sure? Send your brief</a>
           </div>
         </div>

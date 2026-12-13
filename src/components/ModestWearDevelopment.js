@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { MODEST_WEAR_FAQS } from "@/data/serviceFaqs";
 import styles from "./ModestWearDevelopment.module.css";
+
+export { MODEST_WEAR_FAQS };
 
 const categories = [
   ["01", "Abayas", "Open and closed abayas, everyday styles, occasion pieces and embellished designs with controlled length, drape and coverage."],
@@ -37,18 +40,6 @@ const responsibilities = [
   ["Zameett scope", "Design refinement, technical-development review and supplier coordination are delivered only where they are named in the written proposal."],
   ["Reviewed supplier scope", "Fabric, sampling, embellishment, garment production, packing or dispatch may be performed by reviewed third-party suppliers when included in the agreed route."],
   ["Your approvals", "You approve the agreed files, materials, physical sample, substitutions, quantities, payment stages and shipping or import assumptions before the next stage begins."],
-];
-
-export const MODEST_WEAR_FAQS = [
-  { question: "What does modest wear product development include?", answer: "The scope can include design refinement, technical flats or tech packs, textile artwork, material and trim sourcing, sampling, written sample corrections and production coordination. The exact deliverables and exclusions are confirmed in the proposal before payment." },
-  { question: "Which garments are suitable for this service?", answer: "Zameett's physical-development specialisation is mainly abayas, kaftans, modest dresses, scarves, layering pieces and coordinated modest-wear collections. Other garments can be reviewed, while design and technical-development services remain available across apparel categories." },
-  { question: "What is the manufacturing MOQ?", answer: "MOQ is project-specific. It depends on the garment, fabric, colour split, embellishment, trims, labels, packaging and supplier requirements. A workable quantity is confirmed only after the product and sourcing route have been reviewed." },
-  { question: "How long does development and manufacturing take?", answer: "There is no single timeline for every project. Timing depends on design readiness, number of styles, material availability, sample rounds, approvals, embellishment, production capacity and delivery destination. The proposal sets out the expected stages and dependencies for the actual brief." },
-  { question: "Can I request development without manufacturing?", answer: "Yes. Design, technical-development and textile-design services can be scoped separately. Sampling and manufacturing are quoted only where requested and suitable for the reviewed project." },
-  { question: "What do you need to prepare a quotation?", answer: "Share the garment categories, number of styles, reference images or technical files, intended quantities, size and colour split, fabric preferences, embellishment, labels, packaging, target timing and delivery country. If information is missing, Zameett will identify what must be decided before a reliable scope is issued." },
-  { question: "Can a UK brand develop or manufacture modest wear with Zameett?", answer: "Yes, when the reviewed product and supplier route are suitable. Zameett is Pakistan-based and can coordinate design files, sample comments and approvals remotely. Sample delivery, labelling, packaging, freight, import responsibilities, project-specific MOQ and production terms are confirmed in writing before payment or bulk production." },
-  { question: "Does Zameett own the factory or perform every production step?", answer: "Zameett does not make a blanket factory-ownership or universal in-house capability claim. The written proposal identifies the services delivered directly by Zameett and the activities performed by reviewed third-party suppliers for the specific project." },
-  { question: "What must be approved before bulk production?", answer: "The required physical sample or approved specification, materials, measurements, embellishment, labels, packaging, project-specific MOQ, price, quality checkpoints, timing and shipping assumptions must be confirmed in writing. Any open condition or approved exception is recorded before bulk production begins." },
 ];
 
 export default function ModestWearDevelopment() {

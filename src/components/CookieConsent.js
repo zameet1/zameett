@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { CONSENT_STORAGE_KEY, setBrowserConsent } from "@/lib/attribution";
 
 function updateGoogleConsent(preferences) {
@@ -25,8 +26,14 @@ function updateGoogleConsent(preferences) {
 }
 
 export default function CookieConsent() {
+  const dialogRef = useRef(null);
+  const settingsTriggerRef = useRef(null);
+  const restoreFocusRef = useRef(false);
+  const savedPreferencesRef = useRef({ analytics: false, advertising: false });
+  const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [managing, setManaging] = useState(false);
+  const [hasSavedChoice, setHasSavedChoice] = useState(false);
   const [preferences, setPreferences] = useState({
     analytics: false,
     advertising: false,
@@ -40,10 +47,13 @@ export default function CookieConsent() {
           analytics: stored.analytics === true,
           advertising: stored.advertising === true,
         };
+        savedPreferencesRef.current = saved;
         setBrowserConsent(saved);
         updateGoogleConsent(saved);
         queueMicrotask(() => {
           setPreferences(saved);
+          setHasSavedChoice(true);
+          setReady(true);
         });
         return;
       }
@@ -56,12 +66,82 @@ export default function CookieConsent() {
     }
     queueMicrotask(() => {
       setVisible(true);
+      setReady(true);
     });
   }, []);
 
+  useEffect(() => {
+    if (!visible) return undefined;
+    const focusFrame = window.requestAnimationFrame(() => {
+      const target = managing
+        ? dialogRef.current?.querySelector(".cookie-preferences input:not([disabled])")
+        : dialogRef.current?.querySelector(".cookie-consent-actions button:not([disabled])");
+      target?.focus();
+    });
+    return () => window.cancelAnimationFrame(focusFrame);
+  }, [visible, managing]);
+
+  useEffect(() => {
+    document.body.classList.toggle("cookie-consent-open", visible);
+    if (!visible) return () => document.body.classList.remove("cookie-consent-open");
+
+    function handleDialogKeyDown(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (!hasSavedChoice) {
+          dialogRef.current?.querySelector(".cookie-btn-secondary")?.click();
+          return;
+        }
+        setPreferences(savedPreferencesRef.current);
+        setManaging(false);
+        setVisible(false);
+        restoreFocusRef.current = true;
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = [...(dialogRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ) || [])].filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!dialogRef.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleDialogKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleDialogKeyDown);
+      document.body.classList.remove("cookie-consent-open");
+    };
+  }, [visible, hasSavedChoice]);
+
+  useEffect(() => {
+    if (!ready || visible || !restoreFocusRef.current) return undefined;
+    const focusFrame = window.requestAnimationFrame(() => {
+      settingsTriggerRef.current?.focus();
+      restoreFocusRef.current = false;
+    });
+    return () => window.cancelAnimationFrame(focusFrame);
+  }, [ready, visible]);
+
   function save(nextPreferences) {
+    restoreFocusRef.current = true;
+    savedPreferencesRef.current = nextPreferences;
     setBrowserConsent(nextPreferences);
     setPreferences(nextPreferences);
+    setHasSavedChoice(true);
     setVisible(false);
     setManaging(false);
     try {
@@ -76,13 +156,36 @@ export default function CookieConsent() {
     window.dispatchEvent(new CustomEvent("zameett:consent", { detail: nextPreferences }));
   }
 
-  if (!visible) return null;
+  function openSettings() {
+    restoreFocusRef.current = true;
+    setManaging(true);
+    setVisible(true);
+  }
+
+  if (!ready) return null;
+
+  if (!visible) {
+    return (
+      <button
+        ref={settingsTriggerRef}
+        type="button"
+        className="cookie-settings-trigger"
+        aria-haspopup="dialog"
+        aria-controls="cookie-consent-dialog"
+        onClick={openSettings}
+      >
+        Cookie settings
+      </button>
+    );
+  }
 
   return (
     <section
+      ref={dialogRef}
+      id="cookie-consent-dialog"
       className="cookie-consent"
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-labelledby="cookie-consent-title"
     >
       <div className="cookie-consent-copy">
@@ -91,7 +194,7 @@ export default function CookieConsent() {
         <p>
           Essential cookies keep accounts and orders working. With your permission,
           analytics and advertising cookies help us improve Zameett and measure our ads.{" "}
-          <a href="/cookie-policy">Cookie policy</a>
+          <Link href="/cookie-policy">Cookie policy</Link>
         </p>
       </div>
 

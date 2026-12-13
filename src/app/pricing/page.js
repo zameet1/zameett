@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import PricingExplorer from "@/components/PricingExplorer";
@@ -73,6 +74,17 @@ const pricingSchema = {
   },
 };
 
+const pricingFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": siteUrl + "/pricing#faq",
+  mainEntity: PRICING_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 const comparisonRows = [
   {
     label: "Published packages",
@@ -109,23 +121,23 @@ const PREMIUM_PRINTED_PACKAGE = getPricingPackage("design-techpack-print-premium
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbSchema, pricingSchema]} />
+      <JsonLd data={[breadcrumbSchema, pricingSchema, pricingFaqSchema]} />
 
       <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-              <a href="/">Home</a><span aria-hidden="true">/</span><span>Pricing</span>
+              <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Pricing</span>
             </nav>
             <p className={styles.heroEyebrow}>Transparent Service Pricing</p>
             <h1>Choose the right scope. <em>See exactly what you receive.</em></h1>
-            <p className={styles.heroLead}>
+            <p className={styles.heroLead} id="pricing-answer">
               Compare prices, delivery times, revisions and included files for each package.
               We review your brief before asking for payment, so the selected scope fits your project.
             </p>
             <div className={styles.heroActions}>
               <a href="#packages">Compare packages <span aria-hidden="true">↓</span></a>
-              <a href="/contact#get-in-touch">Help me choose</a>
+              <Link href="/contact#get-in-touch">Help me choose</Link>
             </div>
             <ul className={styles.trustList}>
               <li>Prices in USD</li>
@@ -155,7 +167,7 @@ export default function PricingPage() {
             </p>
             <div className={styles.heroAsideActions}>
               <a href="#package-design-techpack-print-premium-collection">View recommended package <span aria-hidden="true">→</span></a>
-              <a href="/contact#get-in-touch">Ask for guidance</a>
+              <Link href="/contact#get-in-touch">Ask for guidance</Link>
             </div>
           </aside>
         </div>
@@ -208,7 +220,7 @@ export default function PricingPage() {
               <p className={styles.eyebrow}>Project-Specific Quotes</p>
               <h2 id="production-title">Sampling and production need a real product review.</h2>
               <p>MOQ, sample route, materials, unit cost, quality checkpoints and delivery options are confirmed according to the garment and destination.</p>
-              <a className={styles.sectionCta} href="/contact?package=production-review#get-in-touch">Request a production review <span aria-hidden="true">→</span></a>
+              <Link className={styles.sectionCta} href="/contact?package=production-review#get-in-touch">Request a production review <span aria-hidden="true">→</span></Link>
             </div>
             <ol className={styles.productionServices}>
               {PRODUCTION_QUOTE_SERVICES.map((service, index) => (
@@ -230,7 +242,7 @@ export default function PricingPage() {
               {OPTIONAL_ADDONS.map((item, index) => (
                 <article className={styles.addonCard + " reveal"} style={{ "--reveal-delay": (index % 3) * 45 + "ms" }} key={item}>
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <div><h3>{item}</h3><a className={styles.addonLink} href="/contact?package=production-review#get-in-touch">Request quote →</a></div>
+                  <div><h3>{item}</h3><Link className={styles.addonLink} href="/contact?package=production-review#get-in-touch">Request quote →</Link></div>
                 </article>
               ))}
             </div>
@@ -274,8 +286,8 @@ export default function PricingPage() {
             <h2>Choose a package or let us recommend the right route.</h2>
             <p>Send what you know now. We aim to respond within one business day with the questions needed to confirm scope.</p>
             <div className={styles.finalActions}>
-              <a className={styles.sectionCta} href="/contact#get-in-touch">Start your project <span aria-hidden="true">→</span></a>
-              <a className={styles.sectionCta + " " + styles.secondaryCta} href="/services">Explore services</a>
+              <Link className={styles.sectionCta} href="/contact#get-in-touch">Start your project <span aria-hidden="true">→</span></Link>
+              <Link className={styles.sectionCta + " " + styles.secondaryCta} href="/services">Explore services</Link>
             </div>
           </div>
         </section>

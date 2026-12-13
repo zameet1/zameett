@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { TECH_PACK_FAQS } from "@/data/serviceFaqs";
 import styles from "./TechPackServiceExperience.module.css";
+
+export { TECH_PACK_FAQS };
 
 const inputs = [
   "A sketch, reference images or an existing tech pack",
@@ -21,33 +24,6 @@ const steps = [
   ["02", "Agree the scope", "We confirm the pages, formats, estimated timing, revision rounds and exclusions before payment."],
   ["03", "Draw and document", "We turn the approved design into flats, measurements and material notes."],
   ["04", "Review and hand over", "We apply agreed feedback, check the files and send the final pack."],
-];
-
-export const TECH_PACK_FAQS = [
-  {
-    question: "What can a Zameett fashion tech pack include?",
-    answer: "A pack can include technical flats, construction notes, a bill of materials and a measurement sheet. We can add colourways, artwork, labels, packaging notes and a revision record where needed. We confirm the pages and formats before payment.",
-  },
-  {
-    question: "Can a UK clothing brand use the files with its own manufacturer?",
-    answer: "Yes. Zameett works remotely from Pakistan with UK and international brands. You can share the approved files with your own UK or overseas manufacturer. Send us their template, measurement method and file requirements before final export.",
-  },
-  {
-    question: "What should I send before requesting a tech-pack quotation?",
-    answer: "Send the garment type, a sketch or references, and the customer and size range you have in mind. Include any known fabrics, branding and artwork. Tell us where you plan to sell and share any supplier requirements you have. We will flag the open decisions when we review your brief.",
-  },
-  {
-    question: "Does a tech-pack package include sampling or manufacturing?",
-    answer: "Not unless those stages are explicitly included in a written proposal. Physical sampling, pattern development, grading, sourcing and manufacturing are separate services and decisions.",
-  },
-  {
-    question: "Does Zameett sell sewing patterns or grading as standalone services?",
-    answer: "No. Zameett does not advertise sewing-pattern development or grading as standalone services. Where they are relevant to a wider approved development route, responsibilities and deliverables must be confirmed in writing.",
-  },
-  {
-    question: "How are revisions and final file formats handled?",
-    answer: "Your proposal lists the revision rounds, how to send feedback and the files you will receive. We apply your agreed changes to the current version. You receive the final PDF and any source files listed in the proposal.",
-  },
 ];
 
 export default function TechPackServiceExperience() {

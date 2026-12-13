@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAdminDashboardData, requireAdmin } from "@/lib/adminData";
 import { updateClientProjectStage } from "@/app/admin/actions";
 import { getProjectStageOptions } from "@/lib/clientProjects";
@@ -85,7 +86,7 @@ export default async function AdminPage({ searchParams }) {
         <div className="inner admin-shell">
           <div className="admin-section-heading">
             <div><span>Business pulse</span><h2>Overview</h2></div>
-            <a href="/" target="_blank" rel="noopener noreferrer">View live website →</a>
+            <Link href="/" target="_blank" rel="noopener noreferrer">View live website →</Link>
           </div>
 
           <details className="admin-date-popover">
@@ -98,7 +99,7 @@ export default async function AdminPage({ searchParams }) {
                 <button type="submit">Apply range</button>
               </form>
               <nav className="admin-date-presets" aria-label="Date range presets">
-                {datePresets.map((preset) => <a href={preset.href} key={preset.label}>{preset.label}</a>)}
+                {datePresets.map((preset) => <Link href={preset.href} key={preset.label}>{preset.label}</Link>)}
               </nav>
             </div>
           </details>
@@ -200,7 +201,7 @@ export default async function AdminPage({ searchParams }) {
               <article className="admin-subpanel admin-inventory">
                 <div className="admin-panel-head"><div><span>Published website</span><h2>Content inventory</h2></div></div>
                 <div className="admin-inventory-stats"><div><strong>{data.inventory.products.length}</strong><span>{SHOP_ENABLED ? "Digital products" : "Archived products"}</span></div><div><strong>{data.inventory.services}</strong><span>Service pages</span></div><div><strong>{data.inventory.solutions}</strong><span>SEO pages</span></div><div><strong>{data.inventory.blogPosts}</strong><span>Blog articles</span></div></div>
-                <div className="admin-product-list">{data.inventory.products.map((product) => SHOP_ENABLED ? <a href={`/shop/${product.slug}`} target="_blank" rel="noopener noreferrer" key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></a> : <div key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></div>)}</div>
+                <div className="admin-product-list">{data.inventory.products.map((product) => SHOP_ENABLED ? <Link href={`/shop/${product.slug}`} target="_blank" rel="noopener noreferrer" key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></Link> : <div key={product.slug}><span>{product.name}</span><strong>{product.price}</strong></div>)}</div>
               </article>
 
               <article className="admin-subpanel admin-tools">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
@@ -7,7 +8,7 @@ import ServicePricingHighlight from "@/components/ServicePricingHighlight";
 import AbayaTechPackAuthority from "@/components/AbayaTechPackAuthority";
 import SamplingStageGuide from "@/components/SamplingStageGuide";
 import { getPackagesByCategory } from "@/data/pricing";
-import { ORGANIZATION_ID } from "@/lib/seo";
+import { ORGANIZATION_ID, createPageMetadata } from "@/lib/seo";
 import { SOLUTIONS, getSolution } from "../solutions";
 
 export const dynamicParams = false;
@@ -23,24 +24,17 @@ export async function generateMetadata({ params }) {
   const solution = getSolution(slug);
   if (!solution) return {};
 
-  return {
+  return createPageMetadata({
     title: solution.seoTitle || solution.keyword,
-    description: solution.description,
-    keywords: solution.keywords || [solution.keyword, "modest fashion Pakistan", "Zameett"],
-    alternates: { canonical: `/solutions/${solution.slug}` },
-    openGraph: {
-      title: `${solution.title} | Zameett`,
-      description: solution.description,
-      url: `/solutions/${solution.slug}`,
-      images: [{ url: solution.cover, width: 1600, height: 1132, alt: solution.title }],
+    description: solution.seoDescription || solution.description,
+    path: `/solutions/${solution.slug}`,
+    image: {
+      url: solution.cover,
+      width: 1600,
+      height: 1132,
+      alt: solution.title,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: `${solution.title} | Zameett`,
-      description: solution.description,
-      images: [solution.cover],
-    },
-  };
+  });
 }
 
 export default async function SolutionPage({ params }) {
@@ -116,12 +110,17 @@ export default async function SolutionPage({ params }) {
         <header className="intent-hero">
           <div className="inner intent-hero-grid">
             <div className="intent-hero-copy">
-              <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/services">Services</a> &nbsp;/&nbsp; {solution.keyword}</p>
+              <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/services">Services</Link> &nbsp;/&nbsp; {solution.keyword}</p>
               <p className="s-tag">{solution.eyebrow}</p>
               <h1>{titleLead}<em>{solution.titleAccent}</em></h1>
-              <p className="intent-lead">{solution.description}</p>
+              <p className="intent-lead" id="service-answer">
+                {solution.description}{" "}
+                {solutionStartingPrice !== null
+                  ? `Published packages start at $${solutionStartingPrice} USD, with deliverables, revisions and the package-specific schedule confirmed before payment.`
+                  : "Deliverables, timing, price and any physical-production MOQ are confirmed for the reviewed project before payment."}
+              </p>
               <div className="intent-actions">
-                <a href={quoteHref} className="btn btn-gold">Request a Project Review &rarr;</a>
+                <Link href={quoteHref} className="btn btn-gold">Request a Project Review &rarr;</Link>
                 <a href="#solution-overview" className="btn btn-outline-ivory">Explore the Service</a>
               </div>
               <div className="intent-trust" aria-label="Service commitments">
@@ -146,11 +145,11 @@ export default async function SolutionPage({ params }) {
               <h2 className="s-title">Support matched to <em>your product and brief.</em></h2>
               <p className="s-body">{solution.fit}</p>
             </div>
-            <div className="intent-facts">
-              <article className="reveal"><span>Estimated timeline</span><p>{solution.timeline}</p></article>
-              <article className="reveal"><span>MOQ information</span><p>{solution.moq}</p></article>
-              <article className="reveal"><span>Pricing approach</span><p>{solutionStartingPrice !== null ? `Published packages start at $${solutionStartingPrice} USD, with scope confirmed before payment.` : solution.pricing || "Custom work is priced from the approved scope, not a generic package that hides material or production variables."}</p><a className="intent-fact-link" href="#service-pricing">{solutionStartingPrice !== null ? "View related packages" : "Review the quote route"} →</a></article>
-            </div>
+            <dl className="intent-facts" aria-label="Service key facts">
+              <div className="reveal"><dt>Estimated timeline</dt><dd>{solution.timeline}</dd></div>
+              <div className="reveal"><dt>MOQ information</dt><dd>{solution.moq}</dd></div>
+              <div className="reveal"><dt>Pricing approach</dt><dd>{solutionStartingPrice !== null ? `Published packages start at $${solutionStartingPrice} USD, with scope confirmed before payment.` : solution.pricing || "Custom work is priced from the approved scope, not a generic package that hides material or production variables."}<a className="intent-fact-link" href="#service-pricing">{solutionStartingPrice !== null ? "View related packages" : "Review the quote route"} →</a></dd></div>
+            </dl>
           </div>
         </section>
         {solution.slug === "abaya-tech-pack-designer" && <AbayaTechPackAuthority />}
@@ -195,7 +194,7 @@ export default async function SolutionPage({ params }) {
           <div className="inner">
             <div className="intent-section-head reveal">
               <div><p className="s-tag">{solution.galleryEyebrow || "Relevant Portfolio"}</p><h2 className="s-title">{solution.galleryTitleLead || "Work made for "}<em>{solution.galleryTitleAccent || "real production."}</em></h2></div>
-              <a href={solution.galleryCtaHref || "/portfolio#portfolio-gallery"} className="btn btn-outline">{solution.galleryCtaLabel || "Explore Full Portfolio"} →</a>
+              <Link href={solution.galleryCtaHref || "/portfolio#portfolio-gallery"} className="btn btn-outline">{solution.galleryCtaLabel || "Explore Full Portfolio"} →</Link>
             </div>
             <div className="intent-gallery">
               {solution.gallery.map((image, index) => (
@@ -225,7 +224,7 @@ export default async function SolutionPage({ params }) {
           <section className="service-learning-section" aria-labelledby="solution-learning-title">
             <div className="inner">
               <div className="svc-head reveal"><div><p className="s-tag">{solution.resourceEyebrow || "Prepare Before You Sample"}</p><h2 className="s-title" id="solution-learning-title">{solution.resourceTitleLead || "Useful guides for a "}<em>{solution.resourceTitleAccent || "clearer handoff."}</em></h2></div><p className="s-body">{solution.resourceDescription || "Review the files, sample stages and production decisions that help make physical development more controlled."}</p></div>
-              <div className="service-learning-grid">{solution.resources.map(([label, href]) => <a className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></a>)}</div>
+              <div className="service-learning-grid">{solution.resources.map(([label, href]) => <Link className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></Link>)}</div>
             </div>
           </section>
         ) : null}
@@ -241,7 +240,7 @@ export default async function SolutionPage({ params }) {
           <p className="s-tag">{solution.ctaEyebrow || "Tell Us What You Are Building"}</p>
           <h2 className="s-title">{solution.ctaTitleLead || "Get a project-specific scope, timeline and "}<em>{solution.ctaTitleAccent || "MOQ."}</em></h2>
           <p className="cta-sub">{solution.ctaDescription || "Share your designs, quantity and destination. We will review the details and tell you what we recommend next."}</p>
-          <div className="cta-btns"><a href={quoteHref} className="btn btn-gold">{solution.ctaPrimaryLabel || "Get a Quote"} →</a><a href={solution.ctaSecondaryHref || "/services#service-routes"} className="btn btn-outline-ivory">{solution.ctaSecondaryLabel || "View All Services"}</a></div>
+          <div className="cta-btns"><Link href={quoteHref} className="btn btn-gold">{solution.ctaPrimaryLabel || "Get a Quote"} →</Link><Link href={solution.ctaSecondaryHref || "/services#service-routes"} className="btn btn-outline-ivory">{solution.ctaSecondaryLabel || "View All Services"}</Link></div>
         </section>
       </main>
       <Footer />

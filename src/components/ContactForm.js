@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { PRICING_PACKAGES } from "@/data/pricing";
 import { trackAnalyticsEvent, trackOpenAIAdsCustomEvent, trackWhopEvent } from "@/lib/analytics";
 import { attributionToContactFields, readBrowserAttribution } from "@/lib/attribution";
@@ -286,14 +287,18 @@ export default function ContactForm({ initialService = "", initialPackageParam =
       if (!response.ok) throw new Error(result.error || "Your enquiry could not be sent.");
 
       if (result.accepted !== false) {
-        trackAnalyticsEvent("lead_submit", {
+        const leadParameters = {
           package_slug: packageParam || "custom",
           service_name: service || "not_selected",
           form_location: window.location.pathname,
           project_route: projectRouteEvent,
           target_market_segment: targetMarketSegment,
           target_city_provided: targetCityProvided,
-        });
+        };
+        // Keep the established event during dashboard migration while also
+        // emitting GA4's recommended lead event name.
+        trackAnalyticsEvent("lead_submit", leadParameters);
+        trackAnalyticsEvent("generate_lead", leadParameters);
         trackAnalyticsEvent("conversion", {
           send_to: GOOGLE_ADS_LEAD_CONVERSION,
         });
@@ -448,7 +453,7 @@ export default function ContactForm({ initialService = "", initialPackageParam =
         </details>
         {fileError && <p className="form-error" role="alert">{fileError}</p>}
         <div className="form-group"><label htmlFor="message">Project Details *</label><textarea id="message" name="Message" maxLength="4000" required placeholder="Describe your collection, fabrics, quantities, target customer and important constraints." /></div>
-        <label className="form-consent"><input type="checkbox" name="Privacy Consent" value="Accepted" required /><span>I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and consent to Zameett using these details to respond to my enquiry. *</span></label>
+        <label className="form-consent"><input type="checkbox" name="Privacy Consent" value="Accepted" required /><span>I have read the <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link> and consent to Zameett using these details to respond to my enquiry. *</span></label>
       </section>
 
       <div className={styles.actions}>

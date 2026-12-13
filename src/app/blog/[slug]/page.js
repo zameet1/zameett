@@ -6,7 +6,22 @@ import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, canonicalUrl, createBreadcrumbSchema, ORGANIZATION_ID } from "@/lib/seo";
 import { ARTICLES } from "../articles";
 import { POSTS, getPost } from "../posts";
-import { postCategory } from "../category";
+import { getBlogTopicHubByCategory, postCategory } from "../category";
+
+const BLOG_META_TITLES = {
+  "abaya-manufacturer-moq": "Abaya MOQ: What New Brands Should Know",
+  "prepare-textile-print-for-production": "Textile Print Artwork for Fabric Production",
+  "private-label-abaya-manufacturing": "Private-Label Abaya Manufacturing Guide",
+  "production-management-fashion-brand": "Fashion Production Management Guide",
+  "seamless-repeat-pattern": "Seamless Repeat Patterns in Textile Design",
+  "types-of-garment-samples": "Types of Garment Samples: Proto, Fit & PP",
+  "what-is-a-tech-pack": "What Is a Tech Pack? Clothing Brand Guide",
+};
+
+const BLOG_META_DESCRIPTIONS = {
+  "modest-fashion-manufacturer-pakistan": "Use this checklist to compare modest-fashion manufacturers by product fit, samples, materials, MOQ, quality controls, responsibilities and terms.",
+  "placement-print-vs-all-over-print": "A placement print sits in a garment area; an all-over print repeats across fabric. Compare coverage, seams, sizing, sampling and supplier questions.",
+};
 
 export const dynamicParams = false;
 export function generateStaticParams() { return POSTS.map(({ slug }) => ({ slug })); }
@@ -17,25 +32,26 @@ export async function generateMetadata({ params }) {
   if (!post) return {};
   const canonical = canonicalUrl("/blog/" + post.slug);
   const image = absoluteUrl(post.image);
-  const socialTitle = post.title + " | Zameett";
+  const metadataTitle = BLOG_META_TITLES[post.slug] || post.title;
+  const metadataDescription = BLOG_META_DESCRIPTIONS[post.slug] || post.description;
+  const socialTitle = metadataTitle + " | Zameett";
   return {
-    title: post.title,
-    description: post.description,
-    keywords: [post.primaryKeyword, ...(post.keywords || [])].filter(Boolean),
+    title: metadataTitle,
+    description: metadataDescription,
     alternates: { canonical },
     authors: [{ name: "Zameett Editorial Team", url: "/about" }],
     openGraph: {
-      title: socialTitle, description: post.description, url: canonical, type: "article",
+      title: socialTitle, description: metadataDescription, url: canonical, type: "article",
       publishedTime: post.date, modifiedTime: post.updatedDate || post.date,
       authors: ["Zameett Editorial Team"],
       images: [{ url: image, alt: post.imageAlt || post.title }],
     },
-    twitter: { card: "summary_large_image", title: socialTitle, description: post.description, images: [{ url: image, alt: post.imageAlt || post.title }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description: metadataDescription, images: [{ url: image, alt: post.imageAlt || post.title }] },
   };
 }
 
 function sectionId(heading) { return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
-function formatDate(value) { return new Date(value + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }); }
+function formatDate(value) { return new Date(value + "T12:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }); }
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
@@ -43,23 +59,29 @@ export default async function ArticlePage({ params }) {
   const article = ARTICLES[slug];
   if (!post || !article) notFound();
 
+  const category = postCategory(post);
+  const topicHub = getBlogTopicHubByCategory(category);
+  if (!topicHub) notFound();
   const pageUrl = canonicalUrl("/blog/" + post.slug);
   const relatedSlugs = post.related || [];
   const explicitRelated = relatedSlugs.map(getPost).filter(Boolean);
-  const clusterRelated = POSTS.filter((item) => item.slug !== post.slug && postCategory(item) === postCategory(post) && !relatedSlugs.includes(item.slug));
+  const clusterRelated = POSTS.filter((item) => item.slug !== post.slug && postCategory(item) === category && !relatedSlugs.includes(item.slug));
   const related = [...explicitRelated, ...clusterRelated].slice(0, 3);
   const updatedDate = post.updatedDate || post.date;
 
   const articleSchema = {
     "@context": "https://schema.org", "@type": "BlogPosting", "@id": pageUrl + "#article",
     headline: post.title, description: post.description, image: absoluteUrl(post.image),
-    datePublished: post.date, dateModified: updatedDate, mainEntityOfPage: pageUrl, inLanguage: "en",
-    articleSection: postCategory(post), keywords: [post.primaryKeyword, ...(post.keywords || [])].filter(Boolean).join(", "),
+    datePublished: post.date, dateModified: updatedDate, mainEntityOfPage: pageUrl, inLanguage: "en-GB",
+    articleSection: category, keywords: [post.primaryKeyword, ...(post.keywords || [])].filter(Boolean).join(", "),
     author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about") },
     publisher: { "@id": ORGANIZATION_ID },
   };
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: "/blog/" + post.slug },
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: topicHub.cardLabel, path: "/blog/topics/" + topicHub.slug },
+    { name: post.title, path: "/blog/" + post.slug },
   ]);
   const faqSchema = article.faq?.length ? {
     "@context": "https://schema.org", "@type": "FAQPage",
@@ -68,7 +90,7 @@ export default async function ArticlePage({ params }) {
   const howToSchema = post.schemaType === "HowTo" ? {
     "@context": "https://schema.org", "@type": "HowTo", "@id": pageUrl + "#how-to",
     name: post.title, description: post.description, url: pageUrl, image: absoluteUrl(post.image),
-    inLanguage: "en", datePublished: post.date, dateModified: updatedDate,
+    inLanguage: "en-GB", datePublished: post.date, dateModified: updatedDate,
     mainEntityOfPage: pageUrl,
     author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about") },
     publisher: { "@id": ORGANIZATION_ID },
@@ -102,8 +124,8 @@ export default async function ArticlePage({ params }) {
       <header className="intent-hero article-editorial-hero">
         <div className="inner intent-hero-grid">
           <div className="intent-hero-copy">
-            <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/blog">Blog</Link> &nbsp;/&nbsp; {postCategory(post)}</p>
-            <p className="s-tag">Zameett Journal &middot; {postCategory(post)}</p>
+            <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/blog">Blog</Link> &nbsp;/&nbsp; <Link href={"/blog/topics/" + topicHub.slug}>{topicHub.cardLabel}</Link> &nbsp;/&nbsp; {post.title}</p>
+            <p className="s-tag">Zameett Journal &middot; {category}</p>
             <h1>{post.title}</h1>
             <p className="intent-lead">{post.description}</p>
             <div className="intent-trust" aria-label="Article details">
@@ -180,6 +202,7 @@ export default async function ArticlePage({ params }) {
 
         <aside className="article-sidebar reveal">
           <div><span>In this guide</span><ol>{article.sections.map((section) => <li key={section.heading}><a href={"#" + sectionId(section.heading)}>{section.heading.replace(/^\d+\.\s*/, "")}</a></li>)}</ol></div>
+          <div className="article-sidebar-card"><span>{topicHub.cardLabel}</span><p>{topicHub.cardDescription}</p><Link href={"/blog/topics/" + topicHub.slug}>View all topic guides &rarr;</Link></div>
           <div className="article-sidebar-card"><span>{resourcePromo.title}</span><p>{resourcePromo.description}</p><Link href={resourcePromo.href}>{resourcePromo.label} &rarr;</Link></div>
           <div className="article-sidebar-card"><span>Relevant service</span><p>{post.serviceLabel || "Compare Zameett service paths."}</p><Link href={post.serviceHref || "/services"}>View service &rarr;</Link></div>
         </aside>

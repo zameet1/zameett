@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function BusinessStrength() {
   const strengths = [
     ["01", "Modest-wear specialisation", "We treat abayas, kaftans, modest dresses, bias cuts and embellished pieces as a specialist technical category, not generic apparel."],
@@ -19,9 +21,9 @@ export default function BusinessStrength() {
           ))}
         </div>
         <div className="business-strength-actions reveal">
-          <a href="/pricing#packages" className="btn btn-burg">View Pricing Guide →</a>
-          <a href="/supply-chain#quality-process" className="btn btn-outline">Explore Supply Chain & QC</a>
-          <a href="/blog" className="business-text-link">Read founder guides →</a>
+          <Link href="/pricing#packages" className="btn btn-burg">View Pricing Guide →</Link>
+          <Link href="/supply-chain#quality-process" className="btn btn-outline">Explore Supply Chain & QC</Link>
+          <Link href="/blog" className="business-text-link">Read founder guides →</Link>
         </div>
       </div>
     </section>

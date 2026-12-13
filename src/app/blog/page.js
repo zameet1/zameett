@@ -5,7 +5,7 @@ import BlogExplorer from "@/components/BlogExplorer";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { createPageMetadata } from "@/lib/seo";
 import { POSTS } from "./posts";
-import { BLOG_CLUSTERS } from "./category";
+import { BLOG_TOPIC_HUBS } from "./category";
 
 const HERO_IMAGE = {
   url: "/blog/zameett-journal-hero.webp",
@@ -13,13 +13,6 @@ const HERO_IMAGE = {
   height: 1013,
   alt: "Fashion development workspace with technical sketches, fabric swatches and specification sheets",
 };
-
-const CLUSTER_COPY = [
-  ["Tech Pack Library", "Specifications, technical flats, BOMs and manufacturer handoffs.", "what-is-a-tech-pack"],
-  ["Modest-Wear Studio", "Abaya development, materials, MOQ, embellishment and production.", "private-label-abaya-manufacturing"],
-  ["Brand Development", "Collection planning, sampling, sourcing and production control.", "fashion-collection-development"],
-  ["Textile Design", "Seamless repeats, placements, colourways and supplier-ready artwork.", "seamless-repeat-pattern"],
-];
 
 const LEARNING_PATHS = [
   ["01", "Define the product", "Clarify the garment, customer, materials and commercial direction before technical development.", "fashion-collection-development", "Plan your collection"],
@@ -32,7 +25,6 @@ export const metadata = createPageMetadata({
   description: "Practical guides for fashion brands on tech packs, product development, garment sampling, abaya manufacturing, production and textile print design.",
   path: "/blog",
   image: HERO_IMAGE,
-  keywords: ["fashion development blog", "fashion tech pack guides", "abaya manufacturing guides", "textile print design"],
 });
 
 export default function Blog() {
@@ -42,6 +34,7 @@ export default function Blog() {
 
   return <>
     <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Journal", path: "/blog" }]} />
+    <main>
     <header className="blog-journal-hero">
       <div className="inner blog-journal-hero-grid">
         <div className="blog-journal-copy">
@@ -65,7 +58,7 @@ export default function Blog() {
     <section className="blog-cluster-intro" aria-labelledby="blog-topics-title">
       <div className="inner">
         <div className="blog-section-heading"><div><p className="s-tag">Choose Your Starting Point</p><h2 className="s-title" id="blog-topics-title">Explore the journal by <em>specialist topic.</em></h2></div><p>Follow one connected learning path or search the complete library below.</p></div>
-        <div className="blog-cluster-grid">{BLOG_CLUSTERS.map((cluster, index) => <Link className="reveal" href={"/blog/" + CLUSTER_COPY[index][2]} key={cluster}><span>0{index + 1}</span><small>{CLUSTER_COPY[index][0]}</small><h3>{cluster}</h3><p>{CLUSTER_COPY[index][1]}</p><b>Start exploring <i aria-hidden="true">&rarr;</i></b></Link>)}</div>
+        <div className="blog-cluster-grid">{BLOG_TOPIC_HUBS.map((hub, index) => <Link className="reveal" href={"/blog/topics/" + hub.slug} key={hub.slug}><span>0{index + 1}</span><small>{hub.cardLabel}</small><h3>{hub.category}</h3><p>{hub.cardDescription}</p><b>Start exploring <i aria-hidden="true">&rarr;</i></b></Link>)}</div>
       </div>
     </section>
 
@@ -85,6 +78,7 @@ export default function Blog() {
       <div className="blog-editorial-copy"><p className="s-tag">From Learning to Development</p><h2 className="s-title">Need help preparing <em>your product files?</em></h2><p>Review our services or send your brief. We will recommend the support that fits your product and current stage.</p></div>
       <div className="blog-editorial-actions"><Link className="btn btn-gold" href="/services">Explore Services</Link><Link className="btn btn-outline-ivory" href="/contact#get-in-touch">Start Your Project</Link></div>
     </div></section>
+    </main>
     <Footer />
   </>;
 }

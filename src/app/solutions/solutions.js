@@ -6,6 +6,7 @@ export const SOLUTIONS = [
     updatedDate: "2026-10-21",
     keyword: "Abaya manufacturer in Pakistan",
     seoTitle: "Abaya Manufacturer in Pakistan for Modest Brands",
+    seoDescription: "Abaya development and manufacturing support in Pakistan for modest-fashion brands, with sampling, project-specific MOQ and written approvals.",
     keywords: [
       "abaya manufacturer in Pakistan",
       "custom abaya manufacturer Pakistan",
@@ -137,7 +138,7 @@ export const SOLUTIONS = [
     titleAccent: "in Pakistan",
     description: "Low-MOQ modest-wear manufacturing review in Pakistan for abayas, kaftans and modest dresses, with sampling, quantity planning and written production scope.",
     cover: "/services/manufacturing-3.jpeg",
-    gallery: ["/services/manufacturing-3.jpeg", "/images/22.jpeg", "/images/27.jpeg"],
+    gallery: ["/services/manufacturing-3.jpeg", "/images/20.jpeg", "/images/27.jpeg"],
     contactValue: "Sampling & Production",
     trustPoints: ["MOQ confirmed by project", "Sample approval before bulk", "Size-colour mix documented"],
     fit: "Emerging brands testing one focused abaya or modest-wear capsule, boutiques planning controlled exclusives and established labels validating a new style before a larger run. Suitability depends on the actual product and supplier route; a low target quantity is not automatically workable for every fabric, colour or custom component.",
@@ -184,6 +185,7 @@ export const SOLUTIONS = [
     updatedDate: "2026-10-26",
     keyword: "Abaya tech pack designer",
     seoTitle: "Abaya Tech Pack Design Services for Fashion Brands",
+    seoDescription: "Abaya tech pack design for fashion brands, including technical flats, materials, measurements and supplier-ready documentation from $95 USD.",
     keywords: [
       "abaya tech pack designer",
       "abaya tech pack design",
@@ -251,6 +253,7 @@ export const SOLUTIONS = [
     updatedDate: "2026-10-21",
     keyword: "Custom editable fashion tech-pack template design",
     seoTitle: "Custom Editable Tech Pack Template Design Service",
+    seoDescription: "Custom editable tech pack template design for apparel teams that need branded, reusable layouts; scope and final file formats are confirmed before payment.",
     keywords: [
       "custom fashion tech pack template",
       "editable fashion tech pack template",
@@ -349,7 +352,7 @@ export const SOLUTIONS = [
     titleAccent: "for Modest Fashion Brands",
     description: "Garment sampling and fitting support for UK and international fashion brands, with physical samples, documented corrections and approval before production.",
     cover: "/services/manufacturing-2.jpeg",
-    gallery: ["/services/manufacturing-2.jpeg", "/images/18.jpeg", "/images/23.jpeg"],
+    gallery: ["/services/manufacturing-2.jpeg", "/images/10.jpeg", "/images/23.jpeg"],
     contactValue: "Sampling & Fit Review",
     fit: "For UK and international brands preparing a first garment sample or reviewing the fit of an existing one. Zameett is based in Pakistan and specialises in samples for abayas, kaftans, modest dresses, scarves and coordinated modest-wear products. We review other apparel categories before confirming scope.",
     timeline: "The sampling schedule is project-specific and confirmed after the files, material route, construction, embellishment, sample stage, review method and delivery destination are approved.",

@@ -1,4 +1,5 @@
 import CoverImage from "./CoverImage";
+import Link from "next/link";
 
 const WORK = [
   { image: "/images/03.jpeg", label: "Collection Design", title: "From direction to silhouette" },
@@ -20,7 +21,7 @@ export default function WorkShowcase({ compact = false }) {
           </div>
           <div>
             <p>Selected design, technical-development, sampling and modest-wear production references coordinated by Zameett.</p>
-            <a href="/portfolio#portfolio-gallery">Explore full portfolio →</a>
+            <Link href="/portfolio#portfolio-gallery">Explore full portfolio →</Link>
           </div>
         </div>
         <div className="work-showcase-grid">

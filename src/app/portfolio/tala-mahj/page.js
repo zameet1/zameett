@@ -35,7 +35,7 @@ const referenceSchema = {
   url: `${SITE_URL}${reference.path}`,
   name: reference.title,
   description: reference.description,
-  inLanguage: "en",
+  inLanguage: "en-GB",
   dateModified: "2026-10-29",
   isPartOf: {
     "@type": "CollectionPage",

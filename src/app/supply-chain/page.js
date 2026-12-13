@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -53,7 +54,7 @@ export default function SupplyChainPage() {
       <JsonLd data={serviceSchema} />
       <header className="page-hero supply-hero">
         <div className="inner">
-          <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; Supply Chain</p>
+          <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; Supply Chain</p>
           <h1>Keep materials, suppliers and <em>delivery under control.</em></h1>
           <p>Zameett records product decisions, approvals and quality expectations in one place. Your collection does not have to rely on scattered messages or supplier assumptions.</p>
           <div className="page-hero-proof"><span>Pakistan based</span><span>Modest-wear specialist</span><span>Worldwide projects</span></div>
@@ -105,9 +106,9 @@ export default function SupplyChainPage() {
           <div className="inner">
             <div className="svc-head reveal"><div><p className="s-tag">Choose the Support</p><h2 className="s-title">Use one service or combine <em>the stages you need.</em></h2></div></div>
             <div className="svc-grid reveal">
-              <a className="svc-card" href="/solutions/fabric-sourcing-modest-fashion#solution-overview"><div className="svc-num">01</div><h3>Fabric & Trim Sourcing</h3><p>Material choices documented against product, price and supplier constraints.</p></a>
-              <a className="svc-card featured" href="/solutions/fashion-sampling-services#solution-overview"><span className="svc-badge">Approve first</span><div className="svc-num">02</div><h3>Sampling & Fitting</h3><p>Prototype, modesty checks and consolidated technical revisions before bulk.</p></a>
-              <a className="svc-card" href="/solutions/fashion-production-management#solution-overview"><div className="svc-num">03</div><h3>Production Management</h3><p>Critical-path, supplier, approval, quality and shipment coordination.</p></a>
+              <Link className="svc-card" href="/solutions/fabric-sourcing-modest-fashion#solution-overview"><div className="svc-num">01</div><h3>Fabric & Trim Sourcing</h3><p>Material choices documented against product, price and supplier constraints.</p></Link>
+              <Link className="svc-card featured" href="/solutions/fashion-sampling-services#solution-overview"><span className="svc-badge">Approve first</span><div className="svc-num">02</div><h3>Sampling & Fitting</h3><p>Prototype, modesty checks and consolidated technical revisions before bulk.</p></Link>
+              <Link className="svc-card" href="/solutions/fashion-production-management#solution-overview"><div className="svc-num">03</div><h3>Production Management</h3><p>Critical-path, supplier, approval, quality and shipment coordination.</p></Link>
             </div>
           </div>
         </section>
@@ -116,7 +117,7 @@ export default function SupplyChainPage() {
           <p className="s-tag">Build a Safer Production Plan</p>
           <h2 className="s-title">Tell us what is ready. <em>Show us where it is stuck.</em></h2>
           <p className="cta-sub">We will recommend the smallest useful scope, from a material or sample review to complete production support.</p>
-          <div className="cta-btns"><a href="/contact#get-in-touch" className="btn btn-gold">Discuss Your Project →</a><a href="/pricing#packages" className="btn btn-outline-ivory">View Pricing Guide</a></div>
+          <div className="cta-btns"><Link href="/contact#get-in-touch" className="btn btn-gold">Discuss Your Project →</Link><Link href="/pricing#packages" className="btn btn-outline-ivory">View Pricing Guide</Link></div>
         </section>
       </main>
       <Footer />

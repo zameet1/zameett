@@ -10,6 +10,7 @@ import OpenAIAdsPixel from "@/components/OpenAIAdsPixel";
 import WhopPixel from "@/components/WhopPixel";
 import AttributionTracker from "@/components/AttributionTracker";
 import PwaManager from "@/components/PwaManager";
+import MobileContactBar from "@/components/MobileContactBar";
 import { CHRISTMAS_DECOR_ENABLED } from "@/lib/siteFlags";
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createSiteIdentitySchema } from "@/lib/seo";
 
@@ -17,7 +18,12 @@ const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["300","400","500","600"] });
 const googleTagManagerId = process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID || "GTM-T7NL4P3W";
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim() || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim() || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 const siteTitle = "Zameett | Fashion Design & Product Development";
+const siteVerification = {
+  ...(googleVerification ? { google: googleVerification } : {}),
+  ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+};
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +34,6 @@ export const metadata = {
   applicationName: SITE_NAME,
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: SITE_NAME },
   formatDetection: { email: false, address: false, telephone: false },
-  keywords: ["fashion design services","fashion tech pack design","textile print design","fashion product development","modest wear development","abaya manufacturer Pakistan","modest fashion manufacturer"],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -43,14 +48,14 @@ export const metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: { type: "website", url: SITE_URL, title: siteTitle, description: SITE_DESCRIPTION, siteName: SITE_NAME, images: [DEFAULT_SOCIAL_IMAGE] },
   twitter: { card: "summary_large_image", title: siteTitle, description: SITE_DESCRIPTION, images: [{ url: DEFAULT_SOCIAL_IMAGE.url, alt: DEFAULT_SOCIAL_IMAGE.alt }] },
-  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+  ...(Object.keys(siteVerification).length ? { verification: siteVerification } : {}),
 };
 
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#4A0E2B" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cormorant.variable + " " + jost.variable}>
+    <html lang="en-GB" className={cormorant.variable + " " + jost.variable}>
       <head>
         <Script id="google-consent-default" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html:
           "window.dataLayer=window.dataLayer||[];" +
@@ -64,7 +69,7 @@ export default function RootLayout({ children }) {
           "'security_storage':'granted'," +
           "'wait_for_update':500});"
         }} />
-        <Script id="google-tag-manager" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html:
+        <Script id="google-tag-manager" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html:
           "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':" +
           "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0]," +
           "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=" +
@@ -83,6 +88,7 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Nav />
         <div id="main-content" tabIndex={-1}>{children}</div>
+        <MobileContactBar />
         <CookieConsent />
         <SiteChrome />
       </body>

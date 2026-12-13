@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ProjectBriefPanel from "@/components/ProjectBriefPanel";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FAQS } from "@/components/faqData";
@@ -23,7 +24,7 @@ const faqSchema = {
 };
 
 export const metadata = {
-  title: "Contact",
+  title: "Contact & Fashion Project Enquiries",
   description:
     "Contact Zameett for fashion design, technical development, fabric sourcing, sampling, production management or modest-wear manufacturing support.",
   alternates: { canonical: "/contact" },
@@ -71,9 +72,10 @@ export default async function Contact({ searchParams }) {
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <JsonLd data={faqSchema} />
+      <main>
       <header className="page-hero contact-hero">
         <div className="inner">
-          <p className="crumb"><a href="/">Home</a> &nbsp;/&nbsp; Contact</p>
+          <p className="crumb"><Link href="/">Home</Link> &nbsp;/&nbsp; Contact</p>
           <h1>Tell us about <em>your collection.</em></h1>
           <p>
             Share your brief and we aim to respond within one business day. Tell us as much or as
@@ -193,6 +195,7 @@ export default async function Contact({ searchParams }) {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );
