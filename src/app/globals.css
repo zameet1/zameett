@@ -2222,6 +2222,14 @@ nav.article-faq a{color:var(--burg);text-decoration:underline;text-underline-off
 
 /* == FINAL TYPOGRAPHY AND TRUST DETAILS == */
 .intent-hero h1 em{color:var(--gold-deep);font-weight:300;font-style:italic}
+.abaya-facts-box{margin:clamp(28px,4vw,46px) auto;padding:clamp(22px,3vw,32px);border:1px solid rgba(201,169,110,.42);border-radius:var(--radius-md);background:linear-gradient(135deg,var(--gold-pale),var(--surface));box-shadow:var(--shadow-sm)}
+.abaya-facts-box dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;overflow:hidden;border:1px solid rgba(74,14,43,.1);border-radius:10px;background:rgba(74,14,43,.1)}
+.abaya-facts-box dl>div{min-width:0;padding:16px;background:rgba(255,253,250,.94)}
+.abaya-facts-box dt{margin:0 0 7px;color:var(--gold-deep);font:700 8px/1.35 var(--font-jost),sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.abaya-facts-box dd{margin:0;color:var(--burg);font:600 18px/1.18 var(--font-cormorant),serif;overflow-wrap:anywhere}
+.abaya-facts-box>p{margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:820px){.abaya-facts-box dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.abaya-facts-box dl{grid-template-columns:minmax(0,1fr)}}
 .svc-card h2{margin:0 0 13px;color:var(--burg);font:600 clamp(25px,2.2vw,31px)/1.06 var(--font-cormorant),serif}
 .svc-card.featured h2{color:var(--gold-lt)}
 .t-head .s-title,.cta .s-title{margin-left:auto;margin-right:auto}

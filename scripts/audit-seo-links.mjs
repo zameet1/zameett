@@ -9,6 +9,7 @@ import { BLOG_TOPIC_HUBS } from "../src/app/blog/category.js";
 import { POLICIES } from "../src/lib/policyContent.js";
 import { PUBLIC_STATIC_ROUTES } from "../src/lib/seo.js";
 import { SHOP_ENABLED } from "../src/lib/siteFlags.js";
+import { ABAYA_CLUSTER_PAGES } from "../src/data/abayaCluster.js";
 
 const base=[...PUBLIC_STATIC_ROUTES.map((route)=>route||"/"),...Object.keys(POLICIES).map((slug)=>`/${slug}`),"/sign-in","/account","/admin","/reset-password","/resources/fashion-development-brief-checklist.pdf"];
 const routes=new Set([...base,...POSTS.map(p=>"/blog/"+p.slug),...BLOG_TOPIC_HUBS.map((hub)=>"/blog/topics/"+hub.slug),...GIGS.map(p=>"/services/"+p.slug),...SOLUTIONS.map(p=>"/solutions/"+p.slug),...PRODUCTS.map(p=>"/shop/"+p.slug)]);
@@ -78,8 +79,12 @@ if (fs.existsSync(builtRoot)) {
   }
 }
 const inboundCounts = [...inboundByRoute].map(([route, sources]) => ({ route, inboundPages: sources.size })).sort((a, b) => a.inboundPages - b.inboundPages || a.route.localeCompare(b.route));
-const inboundLinkIssues = builtHtmlFiles.length ? inboundCounts.filter((row) => row.inboundPages < 4) : [];
+const abayaClusterRoutes = new Set(ABAYA_CLUSTER_PAGES.map(({ path: route }) => route));
+const inboundLinkIssues = builtHtmlFiles.length
+  ? inboundCounts.filter((row) => row.inboundPages < (abayaClusterRoutes.has(row.route) ? 6 : 4))
+  : [];
+const abayaClusterInboundCounts = inboundCounts.filter((row) => abayaClusterRoutes.has(row.route));
 const inboundAuditStatus = builtHtmlFiles.length ? "checked" : "skipped: run after next build";
 
-console.log(JSON.stringify({routes:routes.size,blogPosts:POSTS.length,broken,missingImages,missingArticles,invalidRelatedLinks,invalidCommercialUpdatedDates,duplicateTitles,duplicateDescriptions,duplicatePrimaryKeywords,inboundAuditStatus,inboundCounts,inboundLinkIssues},null,2));
+console.log(JSON.stringify({routes:routes.size,blogPosts:POSTS.length,broken,missingImages,missingArticles,invalidRelatedLinks,invalidCommercialUpdatedDates,duplicateTitles,duplicateDescriptions,duplicatePrimaryKeywords,inboundAuditStatus,inboundCounts,abayaClusterInboundCounts,inboundLinkIssues},null,2));
 if(broken.length||missingImages.length||missingArticles.length||invalidRelatedLinks.length||invalidCommercialUpdatedDates.length||duplicateTitles.length||duplicateDescriptions.length||duplicatePrimaryKeywords.length||inboundLinkIssues.length)process.exitCode=1;

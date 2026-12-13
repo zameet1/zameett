@@ -12,6 +12,7 @@ const STATIC_ROUTE_IMAGES = {
   "/about": ["/images/30.jpeg", "/images/14.jpeg"],
   "/portfolio": ["/images/01.jpeg", "/images/02.jpeg", "/images/03.jpeg"],
   "/portfolio/tala-mahj": ["/portfolio/tala-mahj/tala-christmas-mahjong-mat.webp"],
+  "/resources/abaya-measurement-spec-template": ["/images/techpack.jpeg"],
   "/services": ["/services/abaya-1.jpeg"],
 };
 
@@ -30,10 +31,12 @@ function entry(path, { lastModified, changeFrequency, priority, images }) {
 }
 export default function sitemap() {
   const checklistUpdated = "2026-11-21";
+  const abayaTemplateUpdated = "2026-12-13";
   const talaPortfolioUpdated = "2026-10-29";
   const entries = [
     ...PUBLIC_STATIC_ROUTES.filter((route) => SHOP_ENABLED || route !== "/shop").map((route) => entry(route, {
       ...(route === "/resources/fashion-development-brief-checklist" ? { lastModified: checklistUpdated } : {}),
+      ...(route === "/resources/abaya-measurement-spec-template" ? { lastModified: abayaTemplateUpdated } : {}),
       ...(route === "/portfolio/tala-mahj" ? { lastModified: talaPortfolioUpdated } : {}),
       ...(STATIC_ROUTE_IMAGES[route] ? { images: STATIC_ROUTE_IMAGES[route] } : {}),
       changeFrequency: route === "/blog" ? "weekly" : "monthly",

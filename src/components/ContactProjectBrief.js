@@ -4,12 +4,15 @@ import { useSearchParams } from "next/navigation";
 import ProjectBriefPanel from "@/components/ProjectBriefPanel";
 import { GIGS } from "@/app/services/gigs";
 import { SOLUTIONS } from "@/app/solutions/solutions";
+import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
 import { getPricingPackage } from "@/data/pricing";
 
 export default function ContactProjectBrief() {
   const searchParams = useSearchParams();
   const requestedPackage = searchParams.get("package") || "";
   const requestedService = searchParams.get("service") || "";
+  const requestedSourcePage = searchParams.get("source_page") || "";
+  const initialSourcePage = ABAYA_CLUSTER_PATHS.has(requestedSourcePage) ? requestedSourcePage : "";
   const pricingPackage = getPricingPackage(requestedPackage);
 
   let initialService = "";
@@ -31,6 +34,7 @@ export default function ContactProjectBrief() {
     <ProjectBriefPanel
       initialService={initialService}
       initialPackageParam={initialPackageParam}
+      initialSourcePage={initialSourcePage}
     />
   );
 }

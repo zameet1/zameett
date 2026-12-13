@@ -168,7 +168,7 @@ function validCurrentStep(form, step) {
   return false;
 }
 
-export default function ContactForm({ initialService = "", initialPackageParam = "" }) {
+export default function ContactForm({ initialService = "", initialPackageParam = "", initialSourcePage = "" }) {
   const formRef = useRef(null);
   const [step, setStep] = useState(1);
   const [sent, setSent] = useState(false);
@@ -276,6 +276,7 @@ export default function ContactForm({ initialService = "", initialPackageParam =
     try {
       const formData = new FormData(form);
       formData.set("Enquiry Page", window.location.pathname);
+      if (initialSourcePage) formData.set("Enquiry Source Page", initialSourcePage);
       const targetMarketSegment = getTargetMarketSegment(formData.get("Target Market or Country"));
       const targetCityProvided = Boolean(String(formData.get("Target City or Region") || "").trim());
       const projectRouteEvent = PROJECT_ROUTE_EVENTS.get(String(formData.get("Project Route") || "")) || "other";
@@ -291,6 +292,8 @@ export default function ContactForm({ initialService = "", initialPackageParam =
           package_slug: packageParam || "custom",
           service_name: service || "not_selected",
           form_location: window.location.pathname,
+          source_page: initialSourcePage || window.location.pathname,
+          content_group: initialSourcePage ? "abaya_cluster" : "general",
           project_route: projectRouteEvent,
           target_market_segment: targetMarketSegment,
           target_city_provided: targetCityProvided,

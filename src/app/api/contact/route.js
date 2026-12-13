@@ -1,4 +1,5 @@
 import { sendHostingerMail } from "@/lib/hostingerMail";
+import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,7 +8,7 @@ const MAX_BODY_BYTES = 6 * 1024 * 1024;
 const MAX_FILES_BYTES = 5 * 1024 * 1024;
 const ALLOWED_FILE_TYPES = new Set(["application/pdf","image/jpeg","image/png","application/zip","application/x-zip-compressed"]);
 const REQUIRED_FIELDS = ["First Name","Last Name","Email","Product Category","Project Route","Project Stage","Estimated Budget","Service Required","Target Market or Country","Message","Privacy Consent"];
-const ATTRIBUTION_FIELD_NAMES = ["Enquiry Page","Attribution Source","Attribution Medium","Attribution Campaign","Attribution Campaign ID","Attribution Term","Attribution Content","Latest Paid Source","Latest Paid Medium","Google Click ID","Google GBRAID","Google WBRAID","First Landing Page","Attribution Referrer","Attribution Recorded At","Latest Paid Touch At"];
+const ATTRIBUTION_FIELD_NAMES = ["Enquiry Page","Enquiry Source Page","Attribution Source","Attribution Medium","Attribution Campaign","Attribution Campaign ID","Attribution Term","Attribution Content","Latest Paid Source","Latest Paid Medium","Google Click ID","Google GBRAID","Google WBRAID","First Landing Page","Attribution Referrer","Attribution Recorded At","Latest Paid Touch At"];
 const FIELD_NAMES = ["Package","First Name","Last Name","Email","Phone","Brand Name","Service Required","Custom Service","Product Category","Project Route","Project Stage","Estimated Budget","Number of Styles","Required Quantity","Target Sizes","Target Market or Country","Target City or Region","Required Delivery Date","Preferred Communication","NDA Required","How Did You Hear About Us","Google Drive or WeTransfer Link","Message","Privacy Consent",...ATTRIBUTION_FIELD_NAMES];
 
 const rateStore = globalThis.__zameettContactRateStore || new Map();
@@ -61,6 +62,9 @@ export async function POST(request) {
   if (clean(formData.get("Website"))) return Response.json({ success: true, accepted: false });
 
   const fields = Object.fromEntries(FIELD_NAMES.map((name) => [name, clean(formData.get(name))]));
+  if (fields["Enquiry Source Page"] && !ABAYA_CLUSTER_PATHS.has(fields["Enquiry Source Page"])) {
+    fields["Enquiry Source Page"] = "";
+  }
   const missing = REQUIRED_FIELDS.filter((name) => !fields[name]);
   if (missing.length || !validEmail(fields.Email)) return Response.json({ error: "Please complete all required fields with a valid email address." }, { status: 400 });
 

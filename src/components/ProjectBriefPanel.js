@@ -1,6 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 
-export default function ProjectBriefPanel({ initialService = "", initialPackageParam = "" }) {
+export default function ProjectBriefPanel({ initialService = "", initialPackageParam = "", initialSourcePage = "" }) {
   return (
     <div id="project-brief" className="reveal contact-form-panel project-brief-panel" data-project-brief="three-step">
       <div className="contact-form-head">
@@ -10,9 +10,10 @@ export default function ProjectBriefPanel({ initialService = "", initialPackageP
       </div>
       <div id="project-brief-form" className="project-brief-form-anchor" tabIndex={-1}>
         <ContactForm
-          key={`${initialService}:${initialPackageParam}`}
+          key={`${initialService}:${initialPackageParam}:${initialSourcePage}`}
           initialService={initialService}
           initialPackageParam={initialPackageParam}
+          initialSourcePage={initialSourcePage}
         />
       </div>
     </div>

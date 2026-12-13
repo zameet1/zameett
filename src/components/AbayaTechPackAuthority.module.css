@@ -10,6 +10,23 @@
 .decisionCard>span{color:rgba(74,14,43,.25);font:600 30px/1 var(--font-cormorant),serif}
 .decisionCard h3{margin:28px 0 12px;color:var(--burg);font:600 clamp(24px,2.3vw,31px)/1.04 var(--font-cormorant),serif}
 .decisionCard p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+.pageGuide,.realPack,.comparison{margin-top:clamp(58px,7vw,86px)}
+.pageGuideHeading{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,.65fr);gap:18px clamp(34px,6vw,82px);align-items:end;margin-bottom:25px}
+.pageGuideHeading h2{max-width:17ch;margin:0;color:var(--burg);font:600 clamp(34px,4vw,49px)/.98 var(--font-cormorant),serif;letter-spacing:-.025em;text-wrap:balance}
+.pageGuideHeading>p:last-child{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.pageGuideHeading>.eyebrow{grid-column:1/-1;margin-bottom:0}
+.tableScroll{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm);outline-offset:4px}
+.tableScroll table{width:100%;min-width:780px;border-collapse:collapse}
+.tableScroll th,.tableScroll td{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font:400 11px/1.65 var(--font-jost),sans-serif;text-align:left;vertical-align:top}
+.tableScroll thead th{color:var(--ivory);background:var(--burg);font-weight:700;letter-spacing:.04em}
+.tableScroll tbody th{width:22%;color:var(--burg);background:var(--gold-pale);font-weight:700}
+.tableScroll tr:last-child>*{border-bottom:0}.tableScroll tr>*:last-child{border-right:0}
+.adjacent{margin:18px 0 0;padding:17px 20px;border-left:3px solid var(--gold);color:var(--muted);background:rgba(255,255,255,.65);font-size:12px;line-height:1.75}
+.adjacent strong{color:var(--burg)}
+.assetGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.assetGrid figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm)}
+.assetGrid figure>div{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ivory-dk)}
+.assetGrid img{object-fit:cover}.assetGrid figcaption{padding:13px 15px;color:var(--muted);font-size:10px;line-height:1.6}
 .handoff{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,.72fr);gap:clamp(42px,8vw,100px);align-items:end;margin-top:clamp(46px,6vw,70px);padding:clamp(32px,5vw,58px);border:1px solid rgba(201,169,110,.3);border-radius:var(--radius-lg);background:radial-gradient(circle at 88% 15%,rgba(201,169,110,.16),transparent 28%),linear-gradient(140deg,var(--burg-deep),#4a0e2b);box-shadow:0 34px 80px -50px rgba(0,0,0,.9)}
 .handoff>div:first-child>span{color:var(--gold);font:700 8px/1.4 var(--font-jost),sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .handoff h2{margin-top:18px;color:var(--ivory);font-size:clamp(35px,4vw,50px)}
@@ -38,7 +55,7 @@
 .guideCard b{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);color:var(--gold-deep);font:700 8px/1.3 var(--font-jost),sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .guideCard i{font-size:15px;font-style:normal}
 @media(hover:hover) and (pointer:fine){.decisionCard:hover{transform:translateY(-5px);border-color:rgba(201,169,110,.7);box-shadow:0 30px 68px -44px rgba(53,9,32,.45)}.decisionCard:hover::after{transform:scaleX(1)}.handoffCopy a:hover{transform:translateY(-2px);background:rgba(255,255,255,.07)}.handoffCopy a:last-child:hover{color:var(--burg-deep);background:var(--gold)}.nextRoutes a:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--ivory);background:var(--burg)}.guideCard:hover{transform:translateY(-5px);border-color:rgba(201,169,110,.7);box-shadow:0 26px 58px -38px rgba(53,9,32,.42)}}
-@media(max-width:980px){.heading,.handoff,.briefHeading{grid-template-columns:minmax(0,1fr)}.heading,.briefHeading{gap:22px}.decisionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.guideGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.decisionCard{min-height:235px}}
+@media(max-width:980px){.heading,.handoff,.briefHeading,.pageGuideHeading{grid-template-columns:minmax(0,1fr)}.heading,.briefHeading,.pageGuideHeading{gap:22px}.decisionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.guideGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.decisionCard{min-height:235px}.assetGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.briefGrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.section{padding:62px 20px}.heading h2{max-width:100%;font-size:clamp(37px,10.5vw,46px)}.heading>p,.briefHeading>p{font-size:13px;line-height:1.75}.decisionGrid,.guideGrid{grid-template-columns:minmax(0,1fr)}.decisionCard{min-height:0;padding:25px 22px}.decisionCard h3{margin-top:20px}.handoff{gap:25px;padding:29px 22px;border-radius:15px}.handoff h2{max-width:100%;font-size:36px}.handoffCopy>div{gap:9px}.brief{margin-top:60px}.briefHeading h2{max-width:100%;font-size:35px}.briefCard{padding:23px 21px}.nextRoutes{display:grid}.nextRoutes a{justify-content:center;text-align:center}.guides{margin-top:60px;padding-top:44px}.guideCard{min-height:170px;padding:23px 21px}}
+@media(max-width:640px){.section{padding:62px 20px}.heading h2{max-width:100%;font-size:clamp(37px,10.5vw,46px)}.heading>p,.briefHeading>p{font-size:13px;line-height:1.75}.decisionGrid,.guideGrid,.assetGrid{grid-template-columns:minmax(0,1fr)}.decisionCard{min-height:0;padding:25px 22px}.decisionCard h3{margin-top:20px}.pageGuideHeading h2{max-width:100%;font-size:35px}.tableScroll th,.tableScroll td{padding:13px}.handoff{gap:25px;padding:29px 22px;border-radius:15px}.handoff h2{max-width:100%;font-size:36px}.handoffCopy>div{gap:9px}.brief{margin-top:60px}.briefHeading h2{max-width:100%;font-size:35px}.briefCard{padding:23px 21px}.nextRoutes{display:grid}.nextRoutes a{justify-content:center;text-align:center}.guides{margin-top:60px;padding-top:44px}.guideCard{min-height:170px;padding:23px 21px}}
 @media(prefers-reduced-motion:reduce){.decisionCard,.decisionCard::after,.handoffCopy a,.nextRoutes a,.guideCard{transition:none!important;transform:none!important}}

@@ -5,6 +5,7 @@ import { POSTS } from "../src/app/blog/posts.js";
 import { SEO_POSTS } from "../src/app/blog/seo-posts.js";
 import { postCategory } from "../src/app/blog/category.js";
 import { getBlogEvidence } from "../src/app/blog/evidence.js";
+import { ABAYA_FACTS } from "../src/data/abayaFacts.js";
 
 const redirectedSlugs = new Set(["garment-sampling-process-modest-fashion"]);
 const targetSlugs = new Set(SEO_POSTS.map((post) => post.slug));
@@ -17,6 +18,35 @@ const duplicates = (key) => Object.entries(POSTS.reduce((groups, post) => {
 
 const issues = [];
 const warnings = [];
+const abayaFactFields = [
+  ["asOf", ABAYA_FACTS.asOf],
+  ["location", ABAYA_FACTS.location],
+  ["garmentTypes", ABAYA_FACTS.garmentTypes],
+  ["fabrics", ABAYA_FACTS.fabrics],
+  ["sizeRange", ABAYA_FACTS.sizeRange],
+  ["moq.perStyle", ABAYA_FACTS.moq?.perStyle],
+  ["moq.perColour", ABAYA_FACTS.moq?.perColour],
+  ["moq.notes", ABAYA_FACTS.moq?.notes],
+  ["sampling.feeFromUsd", ABAYA_FACTS.sampling?.feeFromUsd],
+  ["sampling.feeToUsd", ABAYA_FACTS.sampling?.feeToUsd],
+  ["sampling.leadTimeDays", ABAYA_FACTS.sampling?.leadTimeDays],
+  ["sampling.creditedAgainstBulk", ABAYA_FACTS.sampling?.creditedAgainstBulk],
+  ["bulkLeadTimeWeeks.from", ABAYA_FACTS.bulkLeadTimeWeeks?.from],
+  ["bulkLeadTimeWeeks.to", ABAYA_FACTS.bulkLeadTimeWeeks?.to],
+  ["unitCostExamples", ABAYA_FACTS.unitCostExamples],
+  ["shipping", ABAYA_FACTS.shipping],
+  ["paymentTerms", ABAYA_FACTS.paymentTerms],
+  ["techPack.pagesTypical", ABAYA_FACTS.techPack?.pagesTypical],
+  ["techPack.fileFormats", ABAYA_FACTS.techPack?.fileFormats],
+  ["techPack.turnaroundDays", ABAYA_FACTS.techPack?.turnaroundDays],
+  ["techPack.revisionsIncluded", ABAYA_FACTS.techPack?.revisionsIncluded],
+  ["publishableAssets", ABAYA_FACTS.publishableAssets],
+];
+const nullAbayaFactFields = abayaFactFields
+  .filter(([, value]) => value === null || value === undefined)
+  .map(([field]) => field);
+for (const field of nullAbayaFactFields) warnings.push(`abayaFacts.${field}: TODO(owner) value is null`);
+
 const rows = POSTS.map((post) => {
   const article = ARTICLES[post.slug];
   const category = postCategory(post);
@@ -77,5 +107,13 @@ const duplicateSocialImages = Object.entries(rows.reduce((groups, row) => {
 }, {})).filter(([, slugs]) => slugs.length > 1);
 for (const [image, slugs] of duplicateSocialImages) issues.push(`social/schema image is not unique ${image}: ${slugs.join(", ")}`);
 
-console.log(JSON.stringify({ posts: POSTS.length, targetArticles: targetSlugs.size, rows, reusedHeroImages, warnings, issues }, null, 2));
+console.log(JSON.stringify({
+  posts: POSTS.length,
+  targetArticles: targetSlugs.size,
+  rows,
+  reusedHeroImages,
+  nullAbayaFactFields,
+  warnings,
+  issues,
+}, null, 2));
 if (issues.length) process.exitCode = 1;

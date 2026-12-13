@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import AbayaClusterLinks from "@/components/AbayaClusterLinks";
 import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import { createPageMetadata } from "@/lib/seo";
@@ -109,6 +110,7 @@ export default async function BlogTopicHubPage({ params }) {
           </div>
         </div>
       </section>
+      {hub.slug === "abaya-modest-wear" && <AbayaClusterLinks currentPath={hubPath} />}
     </main>
     <Footer />
   </>;

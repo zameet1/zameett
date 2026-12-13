@@ -80,7 +80,7 @@ export default function HomePage() {
               </Link>
             ))}
           </nav>
-          <p className="home-core-services-note">Not sure which route fits? <a href="#get-a-quote">Send your brief</a> and we will recommend the right starting point. Design and technical-development services are available across apparel categories; sampling and manufacturing specialisation is primarily modest wear and abayas.</p>
+          <p className="home-core-services-note">Not sure which route fits? <a href="#get-a-quote">Send your brief</a> and we will recommend the right starting point. Design and technical-development services are available across apparel categories; sampling and manufacturing specialisation is primarily modest wear and abayas. For an abaya project, compare <Link href="/solutions/abaya-tech-pack-designer">abaya tech-pack design</Link> with <Link href="/solutions/abaya-manufacturer-pakistan">abaya development and manufacturing support</Link>.</p>
         </div></section>
 
         <HomePricingHighlight />

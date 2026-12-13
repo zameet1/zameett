@@ -13,14 +13,17 @@ function createEventId() {
 export default function TrackedDownloadLink({
   children,
   className,
+  fileName,
   href,
   linkLocation,
   resourceName,
 }) {
   function trackDownload() {
+    const derivedFileName = fileName || href.split("?")[0].split("/").filter(Boolean).at(-1) || "resource";
     const parameters = {
+      resource: resourceName,
       resource_name: resourceName,
-      file_name: "fashion-development-brief-checklist.pdf",
+      file_name: derivedFileName,
       link_location: linkLocation,
       link_url: href,
       page_path: window.location.pathname,
