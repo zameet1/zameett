@@ -37,7 +37,7 @@ export const BLOG_SOURCE_SETS = {
 
 const FIGURES = {
   "abaya-manufacturing-cost": {
-    src: "/services/manufacturing-1.jpeg",
+    src: "/services/manufacturing-3.jpeg",
     alt: "Zameett product-development graphic showing fashion sketches and a studio workflow",
     caption: "A Zameett educational graphic showing product-development inputs. A manufacturing quote still requires the exact garment, materials, quantity and supplier scope.",
   },
@@ -47,7 +47,7 @@ const FIGURES = {
     caption: "Development evidence should connect colourways, technical documentation and approved garment details before production release.",
   },
   "how-to-create-a-tech-pack-for-abayas": {
-    src: "/services/abaya-3.jpeg",
+    src: "/images/techpack.jpeg",
     alt: "Abaya technical flats, measurement table and material references",
     caption: "A Zameett technical-documentation reference showing flats, measurements and material information for an abaya-style garment.",
   },
@@ -119,6 +119,13 @@ const FIGURES = {
   },
 };
 
+const POST_SOURCE_OVERRIDES = {
+  // Do not inherit care-labelling links for commercial-planning claims they do
+  // not substantiate. Add a source only when it directly supports the article.
+  "abaya-manufacturing-cost": [],
+  "abaya-manufacturer-moq": [],
+};
+
 const HERO_REVIEW = {
   "abaya-manufacturing-cost": "needs-owner-asset",
   "private-label-vs-custom-manufacturing": "needs-owner-asset",
@@ -149,7 +156,9 @@ const CASE_STUDY_TODOS = {
 export function getBlogEvidence(post, category) {
   return {
     figure: FIGURES[post.slug] || null,
-    sources: BLOG_SOURCE_SETS[category] || [],
+    sources: Object.hasOwn(POST_SOURCE_OVERRIDES, post.slug)
+      ? POST_SOURCE_OVERRIDES[post.slug]
+      : BLOG_SOURCE_SETS[category] || [],
     heroReview: HERO_REVIEW[post.slug] || "reviewed",
     assetTodo: ASSET_TODOS[post.slug] || (FIGURES[post.slug]
       ? null

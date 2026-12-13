@@ -10,6 +10,23 @@ const CONTACT_EMAIL = "hello@zameett.com";
 const FOUNDERS_PATH = "/about/founders";
 const GUIDE_LIMIT = 15;
 
+const FREE_RESOURCES = Object.freeze([
+  Object.freeze({
+    title: "Abaya Measurement Spec Template",
+    summary: "Ungated XLSX and print PDF with blank garment details, points of measure, size columns and revision fields. Values and tolerances must be confirmed for the actual style.",
+    url: canonicalUrl("/resources/abaya-measurement-spec-template"),
+    formats: "XLSX and PDF",
+    updatedDate: "2026-12-13",
+  }),
+  Object.freeze({
+    title: "Fashion Development Brief Checklist",
+    summary: "A free planning checklist for defining a fashion-design, tech-pack, sampling or manufacturing enquiry.",
+    url: canonicalUrl("/resources/fashion-development-brief-checklist"),
+    formats: "Web page and PDF",
+    updatedDate: "2026-11-21",
+  }),
+]);
+
 const SERVICE_PRICE_CATEGORIES = Object.freeze({
   "fashion-tech-packs": "design-techpack",
   "custom-textile-patterns": "custom-print",
@@ -109,6 +126,7 @@ export const AI_DISCOVERY_DATA = Object.freeze({
     summary: singleLine(POLICIES[slug].description),
     url: canonicalUrl(`/${slug}`),
   }))),
+  freeResources: FREE_RESOURCES,
   selectedGuides: Object.freeze([...POSTS]
     .sort((left, right) => dateValue(right) - dateValue(left) || left.title.localeCompare(right.title))
     .slice(0, GUIDE_LIMIT)
@@ -132,7 +150,7 @@ function faqMarkdown(faqs) {
 }
 
 export function buildLlmsText() {
-  const { site, coreServices, pricingRoutes, keyPolicies, selectedGuides } = AI_DISCOVERY_DATA;
+  const { site, coreServices, pricingRoutes, keyPolicies, freeResources, selectedGuides } = AI_DISCOVERY_DATA;
   const lines = [
     "# Zameett",
     "",
@@ -156,6 +174,10 @@ export function buildLlmsText() {
     "",
     "Sampling and manufacturing are quoted after project review. Manufacturing MOQ is project-specific and depends on the garment, fabric, colour, embellishment, trims, packaging and suppliers. Scope is confirmed before payment.",
     "",
+    "## Free resources",
+    "",
+    ...freeResources.map((resource) => `- [${resource.title}](${resource.url}) — ${resource.formats}. Updated ${resource.updatedDate}. ${resource.summary}`),
+    "",
     "## Key policies",
     "",
     ...keyPolicies.map((policy) => `- [${policy.title}](${policy.url}) — ${policy.summary}`),
@@ -177,7 +199,7 @@ export function buildLlmsText() {
 }
 
 export function buildLlmsFullText() {
-  const { site, coreServices, solutionServices } = AI_DISCOVERY_DATA;
+  const { site, coreServices, solutionServices, freeResources } = AI_DISCOVERY_DATA;
   const lines = [
     "# Zameett: services and frequently asked questions",
     "",
@@ -237,6 +259,20 @@ export function buildLlmsFullText() {
       "### Frequently asked questions",
       "",
       faqMarkdown(service.faqs),
+      "",
+    );
+  });
+
+  lines.push("## Free resources", "");
+  freeResources.forEach((resource) => {
+    lines.push(
+      `### ${resource.title}`,
+      "",
+      `Canonical URL: ${resource.url}`,
+      `Formats: ${resource.formats}`,
+      `Last updated: ${resource.updatedDate}`,
+      "",
+      resource.summary,
       "",
     );
   });

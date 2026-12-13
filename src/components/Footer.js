@@ -30,6 +30,7 @@ const GROUPS = [
   {
     title: "Resources",
     links: [
+      { label: "Free Abaya Measurement Template", href: "/resources/abaya-measurement-spec-template" },
       { label: "Free Project Checklist", href: "/resources/fashion-development-brief-checklist" },
       { label: "Blog & Guides", href: "/blog" },
       { label: "FAQ", href: "/faq" },

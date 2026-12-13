@@ -48,6 +48,12 @@ const checklistPdfHeaders = [
   { key: "Cache-Control", value: "no-store" },
   { key: "Link", value: '<https://zameett.com/resources/fashion-development-brief-checklist>; rel="canonical"' },
 ];
+const abayaTemplateDownloadHeaders = [
+  {
+    key: "Link",
+    value: '<https://zameett.com/resources/abaya-measurement-spec-template>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"',
+  },
+];
 const serviceWorkerHeaders = [
   { key: "Content-Type", value: "application/javascript; charset=utf-8" },
   { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
@@ -72,6 +78,8 @@ const nextConfig = {
       { source: "/sw.js", headers: serviceWorkerHeaders },
       { source: "/_responsive-images/:path*", headers: responsiveImageHeaders },
       { source: "/resources/fashion-development-brief-checklist.pdf", headers: checklistPdfHeaders },
+      { source: "/resources/abaya-measurement-spec-template.pdf", headers: abayaTemplateDownloadHeaders },
+      { source: "/resources/abaya-measurement-spec-template.xlsx", headers: abayaTemplateDownloadHeaders },
       ...privateRoutes.map((source) => ({ source, headers: [noIndexHeader] })),
     ];
   },

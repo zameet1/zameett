@@ -295,7 +295,7 @@ export default function Services() {
               ))}
             </div>
             <div className={styles.pricingFooter + " reveal"}>
-              <p>Planning repeated supplier handovers or a smaller initial production route? Compare a <Link href="/solutions/editable-fashion-tech-pack-template">custom editable tech-pack template</Link> and review how <Link href="/solutions/low-moq-clothing-manufacturer-pakistan">project-specific low-MOQ feasibility</Link> is assessed before quotation.</p>
+              <p>Planning repeated supplier handovers or a smaller initial production route? Compare a <Link href="/solutions/editable-fashion-tech-pack-template">custom editable tech-pack template</Link> and review how <Link href="/solutions/low-moq-clothing-manufacturer-pakistan">project-specific low-MOQ feasibility</Link> is assessed before quotation. For an abaya, start with the focused <Link href="/solutions/abaya-tech-pack-designer">abaya tech-pack service</Link> or review <Link href="/solutions/abaya-manufacturer-pakistan">abaya development and manufacturing support</Link>.</p>
             </div>
           </div>
         </section>

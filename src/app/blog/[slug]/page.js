@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import AbayaArticleEnhancements from "@/components/AbayaArticleEnhancements";
+import AbayaClusterLinks from "@/components/AbayaClusterLinks";
+import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
 import { absoluteUrl, canonicalUrl, createBreadcrumbSchema, ORGANIZATION_ID } from "@/lib/seo";
 import { ARTICLES } from "../articles";
 import { POSTS, getPost } from "../posts";
@@ -54,6 +57,14 @@ export async function generateMetadata({ params }) {
 
 function sectionId(heading) { return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
 function formatDate(value) { return new Date(value + "T12:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }); }
+function contactHrefWithSource(href, pagePath, serviceHref) {
+  if (!ABAYA_CLUSTER_PATHS.has(pagePath) || !href.startsWith("/contact")) return href;
+  const url = new URL(href, "https://zameett.com");
+  const serviceSlug = serviceHref?.match(/^\/(?:services|solutions)\/([^/?#]+)/)?.[1];
+  if (serviceSlug && !url.searchParams.has("service")) url.searchParams.set("service", serviceSlug);
+  url.searchParams.set("source_page", pagePath);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
@@ -64,7 +75,8 @@ export default async function ArticlePage({ params }) {
   const category = postCategory(post);
   const topicHub = getBlogTopicHubByCategory(category);
   if (!topicHub) notFound();
-  const pageUrl = canonicalUrl("/blog/" + post.slug);
+  const pagePath = "/blog/" + post.slug;
+  const pageUrl = canonicalUrl(pagePath);
   const relatedSlugs = post.related || [];
   const explicitRelated = relatedSlugs.map(getPost).filter(Boolean);
   const clusterRelated = POSTS.filter((item) => item.slug !== post.slug && postCategory(item) === category && !relatedSlugs.includes(item.slug));
@@ -118,6 +130,7 @@ export default async function ArticlePage({ params }) {
     href: "/contact#get-in-touch",
     label: "Get a Quote",
   };
+  const quoteHref = contactHrefWithSource(quoteCta.href, pagePath, post.serviceHref);
 
   return <>
     <JsonLd data={articleSchema} />
@@ -148,6 +161,7 @@ export default async function ArticlePage({ params }) {
       <div className="article-shell">
         <article className="article-body">
           <p className="article-intro reveal">{article.intro}</p>
+          <AbayaArticleEnhancements phase="answer" slug={post.slug} />
           <div className="article-contents reveal" role="navigation" aria-label="Table of contents">
             <details>
               <summary>Table of contents</summary>
@@ -155,6 +169,8 @@ export default async function ArticlePage({ params }) {
             </details>
           </div>
           <aside className="article-takeaway reveal"><span>Key takeaway</span><p>{article.keyTakeaway}</p></aside>
+
+          <AbayaArticleEnhancements phase="detail" slug={post.slug} />
 
           {article.comparison && <section className="article-comparison reveal" aria-labelledby="article-comparison-title">
             <div className="article-comparison-heading"><p className="s-tag">Decision comparison</p><h2 id="article-comparison-title">{article.comparison.title}</h2><p>{article.comparison.description}</p></div>
@@ -215,7 +231,7 @@ export default async function ArticlePage({ params }) {
             <h2>{quoteCta.title}</h2>
             <p>{quoteCta.description}</p>
             <div>
-              <Link href={quoteCta.href} className="btn btn-gold">{quoteCta.label} <span aria-hidden="true">&rarr;</span></Link>
+              <Link href={quoteHref} className="btn btn-gold">{quoteCta.label} <span aria-hidden="true">&rarr;</span></Link>
               <Link href="/portfolio#portfolio-gallery" className="btn btn-outline-ivory">View Portfolio</Link>
             </div>
           </div>
@@ -233,6 +249,7 @@ export default async function ArticlePage({ params }) {
           <div className="article-sidebar-card"><span>Relevant service</span><p>{post.serviceLabel || "Compare Zameett service paths."}</p><Link href={post.serviceHref || "/services"}>View service &rarr;</Link></div>
         </aside>
       </div>
+      {ABAYA_CLUSTER_PATHS.has(pagePath) && <AbayaClusterLinks currentPath={pagePath} />}
     </main>
     <Footer />
   </>;

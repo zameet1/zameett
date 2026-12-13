@@ -6,8 +6,13 @@ import JsonLd from "@/components/JsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServicePricingHighlight from "@/components/ServicePricingHighlight";
 import AbayaTechPackAuthority from "@/components/AbayaTechPackAuthority";
+import AbayaManufacturingAuthority from "@/components/AbayaManufacturingAuthority";
+import AbayaFactsBox from "@/components/AbayaFactsBox";
+import AbayaClusterLinks from "@/components/AbayaClusterLinks";
 import SamplingStageGuide from "@/components/SamplingStageGuide";
 import { getPackagesByCategory } from "@/data/pricing";
+import ABAYA_FACTS from "@/data/abayaFacts";
+import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
 import { ORGANIZATION_ID, createPageMetadata } from "@/lib/seo";
 import { SOLUTIONS, getSolution } from "../solutions";
 
@@ -97,8 +102,19 @@ export default async function SolutionPage({ params }) {
     ],
   };
 
-  const quoteHref = `/contact?service=${solution.slug}#get-in-touch`;
+  const solutionPath = `/solutions/${solution.slug}`;
+  const quoteHref = ABAYA_CLUSTER_PATHS.has(solutionPath)
+    ? `/contact?service=${solution.slug}&source_page=${encodeURIComponent(solutionPath)}#get-in-touch`
+    : `/contact?service=${solution.slug}#get-in-touch`;
   const titleLead = solution.title.slice(0, -solution.titleAccent.length);
+  const isAbayaTechPack = solution.slug === "abaya-tech-pack-designer";
+  const isAbayaManufacturer = solution.slug === "abaya-manufacturer-pakistan";
+  const techPackTurnaround = ABAYA_FACTS.techPack?.turnaroundDays;
+  const heroAnswer = isAbayaTechPack
+    ? `An abaya tech pack translates an approved modest-wear concept into technical flats, construction notes, measurement specifications, materials, colourways and artwork placement for supplier quotation or sampling. Zameett develops this documentation for abaya and modest-fashion brands, with published packages${solutionStartingPrice !== null ? ` from $${solutionStartingPrice} USD` : " available"} and the exact pages, files and revisions confirmed before payment.`
+    : `${solution.description} ${solutionStartingPrice !== null
+      ? `Published packages start at $${solutionStartingPrice} USD, with deliverables, revisions and the package-specific schedule confirmed before payment.`
+      : "Deliverables, timing, price and any physical-production MOQ are confirmed for the reviewed project before payment."}`;
   const policyLinks = solution.slug === "fashion-sampling-services"
     ? [
         ["Sample scope, feedback and approval terms", "/sampling-policy"],
@@ -139,10 +155,7 @@ export default async function SolutionPage({ params }) {
               <p className="s-tag">{solution.eyebrow}</p>
               <h1>{titleLead}<em>{solution.titleAccent}</em></h1>
               <p className="intent-lead" id="service-answer">
-                {solution.description}{" "}
-                {solutionStartingPrice !== null
-                  ? `Published packages start at $${solutionStartingPrice} USD, with deliverables, revisions and the package-specific schedule confirmed before payment.`
-                  : "Deliverables, timing, price and any physical-production MOQ are confirmed for the reviewed project before payment."}
+                {heroAnswer}
               </p>
               <div className="intent-actions">
                 <Link href={quoteHref} className="btn btn-gold">Request a Project Review &rarr;</Link>
@@ -166,17 +179,19 @@ export default async function SolutionPage({ params }) {
           <div className="inner intent-overview-grid">
             <div className="reveal">
               <p className="s-tag">Who This Service Is For</p>
-              <h2 className="s-title">Support matched to <em>your product and brief.</em></h2>
+              <h2 className="s-title">{isAbayaTechPack ? <>Is this abaya tech-pack service right for <em>your project?</em></> : isAbayaManufacturer ? <>Is this abaya manufacturing route right for <em>your brand?</em></> : <>Support matched to <em>your product and brief.</em></>}</h2>
               <p className="s-body">{solution.fit}</p>
             </div>
             <dl className="intent-facts" aria-label="Service key facts">
-              <div className="reveal"><dt>Estimated timeline</dt><dd>{solution.timeline}</dd></div>
+              <div className="reveal"><dt>Estimated timeline</dt><dd>{isAbayaTechPack ? (techPackTurnaround != null ? `Owner-confirmed guide: ${techPackTurnaround} days. The package-specific schedule is confirmed before payment.` : "The package-specific schedule is confirmed from the agreed pages, style complexity, inputs and review route before payment.") : solution.timeline}</dd></div>
               <div className="reveal"><dt>MOQ information</dt><dd>{solution.moq}</dd></div>
               <div className="reveal"><dt>Pricing approach</dt><dd>{solutionStartingPrice !== null ? `Published packages start at $${solutionStartingPrice} USD, with scope confirmed before payment.` : solution.pricing || "Custom work is priced from the approved scope, not a generic package that hides material or production variables."}<a className="intent-fact-link" href="#service-pricing">{solutionStartingPrice !== null ? "View related packages" : "Review the quote route"} →</a></dd></div>
             </dl>
           </div>
         </section>
         {solution.slug === "abaya-tech-pack-designer" && <AbayaTechPackAuthority />}
+        {isAbayaManufacturer && <div className="inner"><AbayaFactsBox include={["moq", "sampling", "bulkLeadTimeWeeks", "sizeRange", "fabrics", "shipping"]} /></div>}
+        {isAbayaManufacturer && <AbayaManufacturingAuthority />}
         {solution.slug === "fashion-sampling-services" && <SamplingStageGuide />}
 
         <ServicePricingHighlight
@@ -200,7 +215,7 @@ export default async function SolutionPage({ params }) {
             <div className="svc-head reveal">
               <div>
                 <p className="s-tag">What You Receive</p>
-                <h2 className="s-title">What is included <em>in your project.</em></h2>
+                <h2 className="s-title">{isAbayaTechPack ? <>What an abaya tech pack <em>can include.</em></> : isAbayaManufacturer ? <>What an approved abaya project <em>can include.</em></> : <>What is included <em>in your project.</em></>}</h2>
               </div>
               <p className="s-body">We agree every deliverable before work begins, so you know what is included and what you will receive.</p>
             </div>
@@ -234,7 +249,7 @@ export default async function SolutionPage({ params }) {
           <div className="inner">
             <div className="reveal">
               <p className="s-tag">The Process</p>
-              <h2 className="s-title">Four steps. <em>One agreed process.</em></h2>
+              <h2 className="s-title">{isAbayaTechPack ? <>How abaya tech-pack <em>development works.</em></> : isAbayaManufacturer ? <>How abaya development moves from <em>brief to approved handover.</em></> : <>Four steps. <em>One agreed process.</em></>}</h2>
             </div>
             <div className="intent-process-grid">
               {solution.process.map((step, index) => (
@@ -263,6 +278,8 @@ export default async function SolutionPage({ params }) {
             <div className="reveal"><FaqAccordion items={solution.faqs} /></div>
           </div>
         </section>
+
+        {(isAbayaTechPack || isAbayaManufacturer) && <AbayaClusterLinks currentPath={solutionPath} />}
 
         <section className="cta reveal">
           <p className="s-tag">{solution.ctaEyebrow || "Tell Us What You Are Building"}</p>

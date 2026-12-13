@@ -3,7 +3,7 @@ import { SHOP_ENABLED } from "../../lib/siteFlags.js";
 export const SOLUTIONS = [
   {
     slug: "abaya-manufacturer-pakistan",
-    updatedDate: "2026-10-21",
+    updatedDate: "2026-12-13",
     keyword: "Abaya manufacturer in Pakistan",
     seoTitle: "Abaya Manufacturer in Pakistan for Modest Brands",
     seoDescription: "Abaya development and manufacturing support in Pakistan for modest-fashion brands, with sampling, project-specific MOQ and written approvals.",
@@ -19,7 +19,11 @@ export const SOLUTIONS = [
     titleAccent: "for Modest Fashion Brands",
     description: "Abaya manufacturing in Pakistan for modest-fashion brands, with design-file review, fabric and embellishment decisions, sampling and controlled production scope.",
     cover: "/services/abaya-1.jpeg",
-    gallery: ["/services/abaya-1.jpeg", "/services/abaya-2.jpeg", "/services/abaya-3.jpeg"],
+    gallery: ["/images/11.jpeg", "/images/27.jpeg", "/images/20.jpeg"],
+    galleryEyebrow: "Illustrative Modest-Wear References",
+    galleryTitleLead: "Review silhouette, material and finish before ",
+    galleryTitleAccent: "a production route is approved.",
+    galleryAlt: "Illustrative abaya and modest-wear development reference",
     contactValue: "Custom Clothing Manufacturing (Private Label)",
     trustPoints: ["Scope confirmed before payment", "Sample approval before bulk", "Modest-wear specialist review"],
     fit: "Abaya brands, modest-fashion labels and boutiques developing open or closed abayas, layered pieces, kaftan-inspired silhouettes or embellished styles. Projects are reviewed for proportion, coverage, movement, fabric behaviour, construction, size requirements and the actual supplier route before a scope is offered.",
@@ -45,9 +49,11 @@ export const SOLUTIONS = [
       ["Compare modest-fashion manufacturers", "/blog/modest-fashion-manufacturer-pakistan"],
       ["Review the complete abaya manufacturing process", "/blog/complete-abaya-manufacturing-process"],
       ["Understand abaya manufacturing cost", "/blog/abaya-manufacturing-cost"],
+      ["Plan project-specific abaya MOQ", "/blog/abaya-manufacturer-moq"],
       ["Plan embroidered and beaded abayas", "/blog/embroidered-abaya-manufacturing"],
       ["Choose fabrics for abayas and modest dresses", "/blog/fabric-guide-abayas-modest-dresses"],
       ["Prepare an abaya tech pack", "/solutions/abaya-tech-pack-designer"],
+      ["Use the free abaya measurement spec template", "/resources/abaya-measurement-spec-template"],
       ["Plan the right garment sample stages", "/solutions/fashion-sampling-services"],
       ["Understand project-specific MOQ and quotations", "/pricing#production-title"],
     ],
@@ -182,10 +188,10 @@ export const SOLUTIONS = [
   },
   {
     slug: "abaya-tech-pack-designer",
-    updatedDate: "2026-10-26",
+    updatedDate: "2026-12-13",
     keyword: "Abaya tech pack designer",
     seoTitle: "Abaya Tech Pack Design Services for Fashion Brands",
-    seoDescription: "Abaya tech pack design for fashion brands, including technical flats, materials, measurements and supplier-ready documentation from $95 USD.",
+    seoDescription: "Abaya tech pack design for fashion brands, including technical flats, construction, measurements, materials, colourways and supplier-ready documentation.",
     keywords: [
       "abaya tech pack designer",
       "abaya tech pack design",
@@ -200,12 +206,16 @@ export const SOLUTIONS = [
     description:
       "Specialist abaya tech pack design covering technical flats, construction, measurement specifications, materials, colourways and embellishment placement for sampling and supplier quotation.",
     cover: "/services/abaya-2.jpeg",
-    gallery: ["/services/abaya-2.jpeg", "/services/abaya-1.jpeg", "/services/abaya-3.jpeg"],
+    gallery: ["/services/abaya-2.jpeg", "/images/techpack.jpeg", "/services/tech-pack-tablet-thumb.webp"],
+    galleryEyebrow: "Illustrative Technical References",
+    galleryTitleLead: "See how technical information becomes ",
+    galleryTitleAccent: "a controlled supplier handoff.",
+    galleryAlt: "Illustrative abaya technical-document reference",
     contactValue: "Fashion Tech Pack (Abaya / Kaftan / Modest Wear)",
-    trustPoints: ["Abaya-specific scope", "Editable files where stated", "Packages from $95"],
+    trustPoints: ["Abaya-specific scope", "Editable files where stated", "Published packages available"],
     fit: "Abaya and modest-fashion brands that need the silhouette, coverage, drape, openings, sleeves and embellishment direction translated into clear technical documentation.",
     timeline:
-      "Published one-style packages start from 3 business days for standard complexity. Layered, heavily embellished or multi-style projects receive a confirmed schedule before payment.",
+      "The package-specific schedule is confirmed from the agreed pages, style complexity, available inputs and review route before payment.",
     moq:
       "Tech-pack design is commissioned per style or collection. Any later sampling or manufacturing MOQ is separate and depends on the garment, fabric, colour, embellishment, trims and supplier requirements.",
     deliverables: [
@@ -230,12 +240,16 @@ export const SOLUTIONS = [
     ctaSecondaryHref: "/services/fashion-tech-packs",
     ctaSecondaryLabel: "Compare Tech-Pack Services",
     resources: [
+      ["Follow the abaya tech-pack guide", "/blog/how-to-create-a-tech-pack-for-abayas"],
+      ["Use the free abaya measurement spec template", "/resources/abaya-measurement-spec-template"],
       ["Prepare a manufacturer handoff brief", "/resources/fashion-development-brief-checklist#manufacturer-handoff"],
       ["Prepare a Saudi or GCC fashion development brief", "/resources/fashion-development-brief-checklist#saudi-arabia-projects"],
       ["Learn what a complete tech pack includes", "/blog/what-is-a-tech-pack"],
       ["Review a production-ready tech pack structure", "/blog/tech-pack-example"],
       ["Plan the right garment sample stages", "/solutions/fashion-sampling-services"],
       ["Compare fashion tech pack services", "/services/fashion-tech-packs"],
+      ["Review abaya development and manufacturing", "/solutions/abaya-manufacturer-pakistan"],
+      ["Compare published pricing", "/pricing"],
     ],
     faqs: [
       ["What do I need to provide?", "A sketch or visual references, the target customer, garment direction and any available size information are helpful. We clarify missing decisions before confirming the scope."],
