@@ -57,6 +57,8 @@ export default async function GigPage({ params }) {
       ["Create a clothing tech pack in 12 steps", "/blog/how-to-create-a-tech-pack"],
       ["How much does a tech pack cost?", "/blog/tech-pack-cost"],
       ["Understand the fashion BOM", "/blog/bill-of-materials-fashion"],
+      ["Avoid tech-pack mistakes that delay production", "/blog/tech-pack-mistakes-delay-production"],
+      ["Compare a reusable editable template", "/solutions/editable-fashion-tech-pack-template"],
     ],
     "custom-textile-patterns": [
       ["What is a seamless repeat pattern?", "/blog/seamless-repeat-pattern"],
@@ -71,9 +73,29 @@ export default async function GigPage({ params }) {
       ["Embroidered and beaded abaya production", "/blog/embroidered-abaya-manufacturing"],
       ["Understand the full abaya manufacturing process", "/blog/complete-abaya-manufacturing-process"],
       ["Plan the right garment sample stages", "/solutions/fashion-sampling-services"],
+      ["Review project-specific low-MOQ feasibility", "/solutions/low-moq-clothing-manufacturer-pakistan"],
+      ["Explore fashion production management", "/solutions/fashion-production-management"],
     ],
   }[gig.slug] || [];
   const visibleFaqs = gig.slug === "clothing-manufacturing" ? MODEST_WEAR_FAQS : gig.slug === "custom-textile-patterns" ? TEXTILE_PATTERN_FAQS : TECH_PACK_FAQS;
+  const policyLinks = {
+    "fashion-tech-packs": [
+      ["How included revisions and scope changes work", "/revision-policy"],
+      ["Ownership, licensing and portfolio permission", "/intellectual-property"],
+      ["Refund and cancellation terms", "/refund-cancellation"],
+    ],
+    "custom-textile-patterns": [
+      ["How included revisions and scope changes work", "/revision-policy"],
+      ["Artwork ownership and third-party material responsibilities", "/intellectual-property"],
+      ["Refund and cancellation terms", "/refund-cancellation"],
+    ],
+    "clothing-manufacturing": [
+      ["Sample scope, feedback and approval terms", "/sampling-policy"],
+      ["Project-specific manufacturing terms", "/manufacturing-terms"],
+      ["Shipping, customs and delivery responsibilities", "/shipping-delivery"],
+      ["Refund and cancellation terms", "/refund-cancellation"],
+    ],
+  }[gig.slug] || [];
   const pageUrl = siteUrl + "/services/" + gig.slug;
 
   const serviceSchema = {
@@ -208,6 +230,10 @@ export default async function GigPage({ params }) {
           <div className="inner">
             <div className="svc-head reveal"><div><p className="s-tag">Learn Before You Brief</p><h2 className="s-title" id="service-learning-title">Useful guides for a <em>clearer project.</em></h2></div><p className="s-body">Understand the decisions, files and supplier questions behind this service before requesting a scope.</p></div>
             <div className="service-learning-grid">{learningLinks.map(([label, href]) => <Link className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></Link>)}</div>
+            {policyLinks.length > 0 && <>
+              <div className="svc-head reveal"><div><p className="s-tag">Project Terms</p><h2 className="s-title">Review the policies that <em>apply to this route.</em></h2></div><p className="s-body">The written proposal confirms which terms and supplier responsibilities apply to the reviewed project.</p></div>
+              <div className="service-learning-grid">{policyLinks.map(([label, href]) => <Link className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></Link>)}</div>
+            </>}
           </div>
         </section>
         <section className="service-faq-section" aria-labelledby="service-faq-title">

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import CoverImage from "@/components/CoverImage";
 import { ORGANIZATION_ID } from "@/lib/seo";
 
 const siteUrl = "https://zameett.com";
@@ -65,7 +65,7 @@ export default function SupplyChainPage() {
         <section className="supply-intro premium-section">
           <div className="inner supply-intro-grid">
             <div className="reveal"><p className="s-tag">Our Standard</p><h2 className="s-title">Transparency before <em>production speed.</em></h2><p className="s-body">We do not publish invented factory certifications or one universal MOQ. Capabilities, minimums, material terms and relevant compliance documents are confirmed for the actual supplier and project before approval.</p></div>
-            <div className="supply-intro-image reveal"><Image src="/services/manufacturing-1.jpeg" alt="Modest fashion garment development at Zameett" fill sizes="(max-width: 800px) 100vw, 46vw" /></div>
+            <div className="supply-intro-image reveal"><CoverImage src="/services/manufacturing-1.jpeg" alt="Modest fashion garment development at Zameett" sizes="(max-width: 800px) 100vw, 46vw" /></div>
           </div>
         </section>
 

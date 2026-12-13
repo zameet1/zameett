@@ -170,18 +170,20 @@ const LEGACY_POSTS = [
   },];
 
 const BLOG_IMAGE_OVERRIDES = {
-  "tech-pack-cost": { image: "/images/01.jpeg", imageAlt: "Fashion technical documents arranged for a tech pack costing review" },
-  "tech-pack-example": { image: "/images/02.jpeg", imageAlt: "Fashion specification pages illustrating a production-ready tech pack" },
-  "fashion-technical-flat-drawings": { image: "/images/03.jpeg", imageAlt: "Detailed fashion technical drawings prepared for garment development" },
-  "what-is-a-tech-pack": { image: "/images/04.jpeg", imageAlt: "Fashion design documents introducing the structure of a clothing tech pack" },
-  "tech-pack-vs-spec-sheet-pattern": { image: "/images/05.jpeg", imageAlt: "Technical garment documentation used to compare production file types" },
-  "bill-of-materials-fashion": { image: "/images/06.jpeg", imageAlt: "Fashion materials and specifications supporting a garment bill of materials" },
+  "tech-pack-cost": { image: "/images/techpack.jpeg", imageAlt: "Fashion specification pages displayed on a tablet beside fabric swatches" },
+  "tech-pack-example": { image: "/services/abaya-3.jpeg", imageAlt: "Garment technical flats, specifications and measurement table" },
+  "fashion-technical-flat-drawings": { image: "/services/abaya-3.jpeg", imageAlt: "Front and back garment flats with detail and measurement information" },
+  "what-is-a-tech-pack": { image: "/services/abaya-1.jpeg", imageAlt: "Zameett educational graphic summarising clothing specification content" },
+  "how-to-create-a-tech-pack": { image: "/services/abaya-2.jpeg", imageAlt: "Zameett educational graphic explaining a tech-pack development workflow" },
+  "tech-pack-vs-spec-sheet-pattern": { image: "/services/manufacturing-2.jpeg", imageAlt: "Zameett development graphic combining colourways and technical documentation" },
+  "bill-of-materials-fashion": { image: "/images/14.jpeg", imageAlt: "Fashion specification pages displayed beside material swatches" },
   "private-label-vs-custom-manufacturing": { image: "/images/07.jpeg", imageAlt: "Fashion product development reference for private-label and custom production" },
   "abaya-manufacturer-moq": { image: "/images/08.jpeg", imageAlt: "Modest-wear collection planning reference for abaya order quantities" },
-  "prepare-design-for-manufacturer": { image: "/images/09.jpeg", imageAlt: "Fashion concept prepared for a professional manufacturer handoff" },
+  "prepare-design-for-manufacturer": { image: "/images/30.jpeg", imageAlt: "Fabric swatches and project references prepared for a supplier brief" },
   "fashion-collection-development": { image: "/images/10.jpeg", imageAlt: "Coordinated fashion collection development reference" },
-  "production-management-fashion-brand": { image: "/images/11.jpeg", imageAlt: "Fashion production workflow and collection coordination reference" },
-  "fabric-sourcing-checklist-fashion-brand": { image: "/images/12.jpeg", imageAlt: "Fashion fabric sourcing and material-selection reference" },
+  "production-management-fashion-brand": { image: "/images/13.jpeg", imageAlt: "Zameett fashion-development workspace with garments and workstations" },
+  "fabric-sourcing-checklist-fashion-brand": { image: "/images/31.jpeg", imageAlt: "Fabric swatches, drape references and material-selection workspace" },
+  "embroidered-abaya-manufacturing": { image: "/images/11.jpeg", imageAlt: "Black modest-wear garment with detailed surface embellishment" },
 };
 
 const ACTIVE_POSTS = [...LEGACY_POSTS.filter((post) => post.slug !== "garment-sampling-process-modest-fashion"), ...SEO_POSTS];

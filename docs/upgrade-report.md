@@ -88,3 +88,159 @@ Status meanings: **PASS** = verified in this release; **PENDING** = not yet run 
 ## Expected impact and limits
 
 The upgrade should make service scope, pricing routes, entity relationships, topic coverage and conversion actions easier for people and crawlers to understand. Topic hubs and concise discovery files can improve retrieval paths, while accessibility and hierarchy fixes can reduce avoidable friction. These are quality and discoverability improvements, not a promise of rankings, AI citations, traffic or leads. Measure Search Console visibility, qualified enquiries, referral sources and conversion actions over time before attributing impact.
+
+---
+
+## V2 follow-up: crawler rendering, consent, images and mobile flow
+
+Prepared: 2026-12-13
+
+Local implementation status: complete and release-tested. Production verification is recorded separately after the Hostinger deployment serves the new build ID.
+
+### 1. Initial HTML now contains the real page
+
+- Removed the root `src/app/loading.js`; retained local loaders only for `account`, `admin` and checkout routes.
+- Added `RouteLoading` for those genuinely dynamic route groups.
+- Extended `scripts/audit-built-seo.mjs` to fail on the legacy fallback, a hidden first H1, or a public page with anything other than one `<main>`.
+- Before: the root fallback and hidden real page appeared sitewide. After: `/`, `/services/fashion-tech-packs`, `/pricing`, `/blog/tech-pack-cost` and `/solutions/abaya-manufacturer-pakistan` each return 200 with one H1, one main, no legacy fallback, and the real copy in the initial HTML.
+- Contact was also moved from request-time page rendering to a static page shell with a local `Suspense` boundary around query-based form preselection. It is now part of the built HTML audit. Final result: 75 HTML pages, including `/contact`, with zero streaming-fallback, hidden-primary-heading or landmark issues.
+- **Files:** `src/app/loading.js` (removed), `src/app/account/loading.js`, `src/app/admin/loading.js`, `src/app/shop/[slug]/checkout/loading.js`, `src/components/RouteLoading.js`, `src/app/contact/page.js`, `src/components/ContactProjectBrief.js`, `scripts/audit-built-seo.mjs`.
+
+### 2. Images are generated for the static Hostinger runtime
+
+- Added a Sharp build-time pipeline and manifest, run before every development or production build.
+- Generated hashed AVIF and WebP variants at 480, 768, 1080, 1600 and 1920 pixels where the source supports them, plus 240, 320, 560 and 800 pixel card/LCP variants. Nothing is upscaled.
+- `CoverImage` now emits `<picture>` and responsive source sets with a JPEG fallback; call sites have display-specific `sizes`, and the old query-string cache buster is gone.
+- Measurement: 78 source images and 1,034 generated variants. Current raw homepage image total is 975.6 KiB; estimated 390 px / DPR 2 transfer is 162.2 KiB with AVIF or 210.5 KiB with WebP, both below the 250 KiB target. A second audit covers 6 non-home modules and 31 referenced public images.
+- `TODO(owner)`: replace `/images/21.jpeg` with an original at least 1920 px wide. The current 960 px image is capped at its native maximum desktop width until then.
+- **Files:** `.gitignore`, `package.json`, `package-lock.json`, `scripts/optimize-images.mjs`, `scripts/audit-responsive-images.mjs`, `scripts/audit-non-home-responsive-images.mjs`, `src/generated/image-manifest.json`, `src/generated/image-sources.json`, `src/components/CoverImage.js`, `src/components/WorkShowcase.js`, `src/components/PortfolioGallery.js`, `src/components/TalaPortfolioFeature.js`, `src/app/page.js`, `src/app/blog/page.js`, `src/app/blog/[slug]/page.js`, `src/app/portfolio/tala-mahj/page.js`, `src/app/solutions/[slug]/page.js`, `src/app/supply-chain/page.js`, `src/app/globals.css`, `next.config.mjs`.
+
+### 3. Basic consent blocks tracking before permission
+
+- Added one `CONSENT_MODE` switch, defaulting to `basic`. GTM is now the single Google measurement source; direct GA4 loading was removed to stop duplicate page-view paths.
+- In basic mode, Google, OpenAI and Whop scripts do not load before a choice. Because the current GTM container can contain both analytics and advertising tags, the mixed Google container is conservatively held until both categories are granted; advertising-only can load OpenAI and Whop without loading GTM.
+- Reject or withdrawal clears `_wuid`, `_wuid_link`, `_wuid_link_domain`, `_wsc`, `_wsc_probed_at`, `_wfp`, `_ga*`, `_gid`, `_gat*`, `_gcl*` and matching pixel/attribution keys while preserving the consent record. Moving from granted to denied consent persists the choice, clears identifiers and hard-reloads the document so already-executed SDKs are unloaded.
+- Before on live: Reject still requested Google Tag Manager, Google Analytics, Google Ads and OpenAI SDK hosts, and OpenAI/Whop identifiers remained. After in a fresh Chrome profile with seeded legacy IDs: `trackingRequests: []`, `nonEssentialStorageKeys: []`, analytics false, advertising false.
+- Added `scripts/audit-consent-tracking.mjs` for repeatable fresh-profile Reject, analytics-only, advertising-only and Accept-then-withdraw scenarios. All four pass: no pre-choice tracker requests; no mixed Google request under partial consent; no denied-category IDs; and withdrawal records `reloadObserved: true` with zero post-reload tracker requests.
+- `TODO(owner)`: confirm whether `basic` should remain the UK/EU mode. Advanced Consent Mode sends cookieless Google pings before consent and provides fuller modelling, while basic mode provides the stricter no-request-before-consent behaviour used here.
+- `TODO(owner)`: confirm that `GTM-T7NL4P3W` contains the intended GA4 configuration tag and enable per-tag Additional Consent Checks before allowing this mixed container under only one granted category.
+- **Files:** `src/lib/siteFlags.js`, `src/lib/consent.js`, `src/components/CookieConsent.js`, `src/components/GoogleTagManager.js`, `src/components/GoogleAnalytics.js` (removed), `src/components/OpenAIAdsPixel.js`, `src/app/layout.js`, `src/lib/analytics.js`, `scripts/audit-consent-tracking.mjs`.
+
+### 4. Security headers are staged safely
+
+- Added `Strict-Transport-Security: max-age=31536000; includeSubDomains` without preload and `Cross-Origin-Opener-Policy: same-origin`.
+- Added a real `Content-Security-Policy-Report-Only` policy limited to the app plus the current Google, OpenAI, Whop and Supabase integrations. It is intentionally not enforcing yet.
+- Local runtime browser console: zero CSP or application warnings/errors after Accept All on the homepage, portfolio and contact flow.
+- Local response-header dump:
+
+  ```text
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://whop.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://bzrcdn.openai.com https://t.whop.tw; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com https://bzrcdn.openai.com https://*.openai.com https://t.whop.tw https://*.whop.com https://*.whop.tw; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://pagead2.googlesyndication.com https://bzrcdn.openai.com https://*.openai.com https://t.whop.tw https://*.whop.com https://*.whop.tw https://bcczrpjprndamwzqfowd.supabase.co wss://bcczrpjprndamwzqfowd.supabase.co; frame-src 'self' https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; upgrade-insecure-requests
+  ```
+- `TODO(owner)`: keep report-only until manual production console sampling covers public pages, sign-in/account, checkout and form flows with every supported consent state; then promote the same reviewed policy to enforcing CSP. No collection endpoint is enabled, avoiding a new public log-ingestion surface. Do not add HSTS preload until every subdomain is confirmed HTTPS-only.
+- **Files:** `next.config.mjs`, `docs/upgrade-report.md`.
+
+### 5. Metadata limits are enforced
+
+- Added built-output failures for titles above 60 characters, descriptions outside 110–160 characters, and duplicate titles/descriptions.
+- The rebuilt output has zero length or duplicate issues. Examples: About 50/148, Portfolio 48/152, Contact 45/145, How It Works 48/131, Services 45/134, and Abaya Tech Pack Designer 60/140 (title/description characters).
+- All reviewed policy descriptions now fall between 135 and 153 characters.
+- **Files:** `src/app/about/page.js`, `src/app/portfolio/page.js`, `src/app/services/page.js`, `src/app/services/[slug]/page.js`, `src/app/solutions/[slug]/page.js`, `src/app/blog/posts.js`, `src/components/PolicyPage.js`, `src/app/terms/page.js`, `scripts/audit-built-seo.mjs`.
+
+### 6. Internal links now support important commercial and trust pages
+
+- Founders are linked from About, the footer and blog bylines. Services/solutions include contextual guide links; guides include relevant service and case-study paths where verified; policies are linked from the decisions they govern.
+- Distinct-page inbound links moved from: founders 1 to 71; Tala Mahj case study 2 to 5; tech-pack cost 2 to 4; tech-pack mistakes 2 to 4; editable template 1 to 4; low-MOQ solution 3 to 4. Relevant policy pages now receive at least 4 inbound pages.
+- `scripts/audit-seo-links.mjs` now fails any indexable route below four distinct inbound pages. Final result: 77 routes, 27 posts, no broken links, no missing images/articles, no duplicate search intents and no inbound-link issues.
+- **Files:** `src/app/about/page.js`, `src/app/pricing/page.js`, `src/app/services/[slug]/page.js`, `src/app/solutions/[slug]/page.js`, `src/app/blog/[slug]/page.js`, `src/components/Footer.js`, `src/components/PolicyPage.js`, `scripts/audit-seo-links.mjs`.
+
+### 7. Blog evidence audit
+
+Each of 27 articles has two real authoritative source links and its own generated social/schema image route. Sixteen have a suitable, permission-safe in-body figure from the repository; eleven carry an exact owner asset request instead of an unrelated stock image. The three textile articles link to the verified Tala Mahj case study; other clusters retain explicit evidence TODOs.
+
+| Article | Figure | Hero review | Verified case study |
+| --- | ---: | --- | --- |
+| Abaya manufacturing cost | 1 | owner asset needed | TODO |
+| Complete abaya manufacturing process | 1 | reviewed | TODO |
+| How to create a tech pack for abayas | 1 | reviewed | TODO |
+| Find a modest-fashion manufacturer | 0 | reviewed | TODO |
+| Low MOQ vs bulk manufacturing | 0 | reviewed | TODO |
+| Fabric guide for abayas | 1 | reviewed | TODO |
+| Tech-pack mistakes | 0 | reviewed | TODO |
+| Start a modest-fashion brand | 0 | reviewed | TODO |
+| Private label vs custom manufacturing | 0 | owner asset needed | TODO |
+| Fabric sourcing checklist | 1 | reviewed | TODO |
+| Fashion production management | 1 | reviewed | TODO |
+| What is a tech pack | 1 | reviewed | TODO |
+| How to create a tech pack | 1 | reviewed | TODO |
+| Tech-pack cost | 1 | reviewed | TODO |
+| Tech-pack example | 1 | reviewed | TODO |
+| Tech pack vs spec sheet vs pattern | 0 | reviewed | TODO |
+| Send a design to a manufacturer | 0 | reviewed | TODO |
+| Fashion collection development | 0 | reviewed | TODO |
+| Types of garment samples | 0 | owner asset needed | TODO |
+| Private-label abaya manufacturing | 0 | reviewed | TODO |
+| Embroidered abaya manufacturing | 1 | reviewed | TODO |
+| Abaya manufacturer MOQ | 0 | owner asset needed | TODO |
+| Seamless repeat pattern | 1 | reviewed | Tala Mahj |
+| Placement print vs all-over print | 1 | reviewed | Tala Mahj |
+| Prepare textile print for production | 1 | reviewed | Tala Mahj |
+| Bill of materials in fashion | 1 | reviewed | TODO |
+| Fashion technical flats | 1 | reviewed | TODO |
+
+- Reused hero groups remain visible as warnings rather than being hidden: `/services/manufacturing-2.jpeg`, `/images/14.jpeg`, `/images/techpack.jpeg`, `/services/abaya-1.jpeg` and `/services/abaya-3.jpeg` each serve two related posts.
+- `TODO(owner)`: supply the eleven exact in-article assets listed by `npm run audit:seo:content` and permission-cleared category case studies for tech packs, modest wear and broader collection development.
+- **Files:** `src/app/blog/posts.js`, `src/app/blog/evidence.js`, `src/app/blog/[slug]/page.js`, `src/app/blog/[slug]/article.module.css`, `src/app/blog/[slug]/opengraph-image.js`, `scripts/audit-content-seo.mjs`.
+
+### 8. Mobile journey and contact form order
+
+- At 375 × 812 the homepage moved from the measured 10,643 px (about 13 screens) to approximately 6,495 px (8 screens) without removing crawlable HTML.
+- Core services, selected work, Why, process and evidence use compact scroll-snap rows; the first step of the enquiry form remains immediately interactive and tap targets remain at least 44 px.
+- Contact-page mobile order now places the project brief panel before the contact-detail list. Browser checks found no horizontal overflow on either page.
+- Final browser measurement at 375 × 812: homepage 6,495 px / 7.999 screens, one H1, one main, zero overflow and zero broken images. Contact: form top 762 px, contact details top 2,543 px, query-selected Tech Pack service preserved, zero overflow and zero broken images.
+- **Files:** `src/app/globals.css`, `src/app/page.js`, `src/app/contact/page.js`, `src/components/ContactProjectBrief.js`.
+
+### 9. Service worker failures are visible and testable
+
+- Desktop Chrome did not reproduce the original registration failure; the worker registered successfully. The previous live response did, however, use `application/x-javascript` and a seven-day cache.
+- The runtime now serves `/sw.js` as `application/javascript; charset=utf-8` with `no-cache, no-store, must-revalidate`.
+- Registration errors are no longer swallowed; only a sanitised non-PII error name can be reported, and only after analytics consent.
+- `scripts/smoke-hostinger-runtime.mjs` verifies status, JavaScript MIME and parse validity. Local result: 200, valid parse, 1,762 bytes, active registration.
+- Desktop Chrome and the in-app browser are verified. **Android Chrome remains unverified**, so this task is not treated as fully cross-device complete.
+- `TODO(owner)`: after deployment, reproduce registration, update and cache behaviour once in Android Chrome.
+- **Files:** `src/components/PwaManager.js`, `next.config.mjs`, `scripts/smoke-hostinger-runtime.mjs`.
+
+### 10. Release safeguards and smaller items
+
+- Shop remains temporarily redirected because the owner has not confirmed whether it is permanently closed.
+- Added a build-ID marker and `scripts/verify-live-build.mjs` so post-deploy verification detects a stale Hostinger/CDN HTML response.
+- Organization `sameAs` still contains only verified Instagram and Pinterest URLs.
+- Sourced Google reviews are limited to three and retain their Google source link; without sourced review data the evidence block remains. No review/rating schema was added.
+- `TODO(owner)`: decide whether Shop is permanently closed before changing redirects to 301.
+- `TODO(owner)`: provide the real LinkedIn and Google Business Profile URLs before adding them to `sameAs`.
+- `TODO(owner)`: provide public review URLs or configure the verified Google review feed.
+- **Files:** `next.config.mjs`, `scripts/verify-live-build.mjs`, `src/components/AutoReviews.js`, `src/lib/siteFlags.js`, `docs/upgrade-report.md`.
+
+### V2 local release evidence
+
+- `npm run lint`: PASS.
+- `npm run build`: PASS; Next.js 16.2.11 generated 88 routes and prepared the Hostinger Passenger output.
+- `npm run audit:seo`: PASS; 77 routes, 27 posts, no link or inbound issues.
+- `npm run audit:seo:content`: PASS with zero hard issues; evidence gaps are warnings/TODOs.
+- `npm run audit:seo:built`: PASS; 75 HTML pages including the now-static Contact page, zero schema, social, canonical, breadcrumb, metadata, landmark or streaming issues.
+- `npm run audit:ai-discovery`: PASS.
+- `npm run audit:images`: PASS; estimated mobile image transfer remains below 250 KiB.
+- `npm run audit:images:pages`: PASS; 6 non-home modules and 31 public image references checked.
+- `npm run audit:consent` matrix: PASS for Reject, analytics-only, advertising-only and withdrawal; zero pre-choice requests, mixed GTM blocked under partial consent, denied-category identifiers cleared and withdrawal reload verified.
+- `npm run smoke:runtime`: PASS; service worker MIME/parse and a representative generated blog social image (PNG, 61,527 bytes) both render successfully. A separate runtime sweep rendered all 27 social-image routes with zero failures.
+- Local production browser QA: one H1 and one main, no horizontal overflow, no broken images, no runtime/CSP console warnings or errors, the form appears before contact details on mobile, the desktop hero is capped at its native 960 px width, and the portfolio lightbox plus Tala case-study AVIF images render.
+- Dependency reproducibility: `npm ci --ignore-scripts --dry-run --offline` passes with Sharp declared directly.
+
+### V2 live verification still required
+
+- **PENDING after merge:** run `npm run smoke:live-build -- --expected <merge-sha>` against `https://zameett.com/` and confirm both canonical and cache-busted pages expose the new build ID. This is the stale Hostinger/CDN safeguard.
+- **PENDING after merge:** dump live HSTS, COOP, CSP Report-Only, service-worker MIME/cache and responsive-image cache headers.
+- **PENDING after merge:** inspect production console/network on homepage, service, blog, portfolio, contact, sign-in/account and the available checkout path under Reject, partial and Accept All states. Shop is disabled, so unavailable commerce paths must not be represented as tested.
+- **PENDING owner/device:** Android Chrome service-worker registration, update and offline/cache behaviour.
+- **OWNER:** consent-mode choice; GTM GA4 and per-tag consent configuration; 1920 px hero; permanent/temporary Shop decision; real LinkedIn and Google Business Profile URLs; sourced public reviews; eleven article visuals and category case studies.

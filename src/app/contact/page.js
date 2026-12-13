@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import ProjectBriefPanel from "@/components/ProjectBriefPanel";
+import ContactProjectBrief from "@/components/ContactProjectBrief";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FAQS } from "@/components/faqData";
 import ScrollTopLink from "@/components/ScrollTopLink";
@@ -8,9 +10,6 @@ import SocialLinks from "@/components/SocialLinks";
 import TrackedContactLink from "@/components/TrackedContactLink";
 import JsonLd from "@/components/JsonLd";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import { GIGS } from "@/app/services/gigs";
-import { SOLUTIONS } from "@/app/solutions/solutions";
-import { getPricingPackage } from "@/data/pricing";
 import { WHATSAPP_URL } from "@/lib/contactLinks";
 
 const faqSchema = {
@@ -43,31 +42,7 @@ export const metadata = {
   },
 };
 
-function firstParam(value) {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-export default async function Contact({ searchParams }) {
-  const params = await searchParams;
-  const requestedPackage = firstParam(params?.package);
-  const requestedService = firstParam(params?.service);
-  const pricingPackage = getPricingPackage(requestedPackage);
-
-  let initialService = "";
-  let initialPackageParam = "";
-
-  if (pricingPackage) {
-    initialService = pricingPackage.name;
-    initialPackageParam = pricingPackage.contactParam;
-  } else if (requestedPackage === "production-review") {
-    initialService = "Production Review";
-    initialPackageParam = "production-review";
-  } else if (requestedService) {
-    const gig = GIGS.find((item) => item.slug === requestedService);
-    const solution = SOLUTIONS.find((item) => item.slug === requestedService);
-    initialService = gig?.serviceValue || solution?.contactValue || "";
-  }
-
+export default function Contact() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
@@ -163,7 +138,9 @@ export default async function Contact({ searchParams }) {
             </div>
           </div>
 
-          <ProjectBriefPanel initialService={initialService} initialPackageParam={initialPackageParam} />
+          <Suspense fallback={<ProjectBriefPanel />}>
+            <ContactProjectBrief />
+          </Suspense>
         </div>
       </section>
 

@@ -24,6 +24,7 @@ const GROUPS = [
       { label: "How It Works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "About Zameett", href: "/about" },
+      { label: "Meet the Co-Founders", href: "/about/founders" },
     ],
   },
   {

@@ -1,17 +1,63 @@
 import Image from "next/image";
+import imageSources from "@/generated/image-sources.json";
 
-export default function CoverImage({ src, alt, objectPosition, sizes, priority, quality }) {
-  const cacheSafeSrc = typeof src === "string" && src.startsWith("/") ? `${src}?v=20260728-2` : src;
+function srcSetFor(variants = []) {
+  return variants.map(([width, src]) => `${src} ${width}w`).join(", ");
+}
+
+export default function CoverImage({
+  src,
+  alt,
+  objectPosition,
+  objectFit = "cover",
+  sizes = "100vw",
+  priority = false,
+  preload = false,
+  fill = true,
+  width,
+  height,
+  className,
+  pictureClassName,
+  style,
+  draggable,
+}) {
+  const sourceSets = typeof src === "string" ? imageSources[src.split("?")[0]] : null;
+  const avifSrcSet = srcSetFor(sourceSets?.avif);
+  const webpSrcSet = srcSetFor(sourceSets?.webp);
+  const dimensionProps = fill ? { fill: true } : { width, height };
+  const highPriority = priority || preload;
+  // Preloading the unoptimized fallback would compete with the format selected by <picture>.
+  // High fetch priority applies to the selected AVIF/WebP candidate without a duplicate request.
+  const loadingProps = {
+    loading: highPriority ? "eager" : "lazy",
+    fetchPriority: highPriority ? "high" : "auto",
+  };
+  const imageStyle = fill
+    ? { objectFit, objectPosition: objectPosition || "center", ...style }
+    : {
+        width: "100%",
+        height: "auto",
+        objectFit,
+        objectPosition: objectPosition || "center",
+        ...style,
+      };
 
   return (
-    <Image
-      src={cacheSafeSrc}
-      alt={alt}
-      fill
-      sizes={sizes || "100vw"}
-      priority={priority}
-      quality={quality || 75}
-      style={{ objectFit: "cover", objectPosition: objectPosition || "center" }}
-    />
+    <picture className={pictureClassName}>
+      {avifSrcSet && <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />}
+      {webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
+      <Image
+        src={src}
+        alt={alt}
+        {...dimensionProps}
+        sizes={sizes}
+        unoptimized
+        {...loadingProps}
+        decoding="async"
+        className={className}
+        draggable={draggable}
+        style={imageStyle}
+      />
+    </picture>
   );
 }

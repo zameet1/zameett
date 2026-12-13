@@ -23,7 +23,7 @@ export default function FeaturedGigs() {
           {GIGS.map((gig) => (
             <Link key={gig.slug} href={`/services/${gig.slug}#service-details`} className="gig-card">
               <div className="gig-card-img">
-                <CoverImage src={gig.cover} alt={gig.title} sizes="(max-width: 900px) 100vw, 50vw" />
+                <CoverImage src={gig.cover} alt={gig.title} sizes="(max-width: 640px) 84vw, (max-width: 900px) 100vw, 50vw" />
               </div>
               <div className="gig-card-body">
                 <h3>{gig.title}</h3>

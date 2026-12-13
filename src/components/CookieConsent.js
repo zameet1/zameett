@@ -3,27 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CONSENT_STORAGE_KEY, setBrowserConsent } from "@/lib/attribution";
-
-function updateGoogleConsent(preferences) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
-    function gtag() {
-      window.dataLayer.push(arguments);
-    };
-
-  window.gtag("consent", "update", {
-    analytics_storage: preferences.analytics ? "granted" : "denied",
-    ad_storage: preferences.advertising ? "granted" : "denied",
-    ad_user_data: preferences.advertising ? "granted" : "denied",
-    ad_personalization: preferences.advertising ? "granted" : "denied",
-  });
-  window.dataLayer.push({
-    event: "zameett_consent_update",
-    consent_analytics: preferences.analytics,
-    consent_advertising: preferences.advertising,
-  });
-}
+import { clearDisallowedTrackingIdentifiers, updateGoogleConsent } from "@/lib/consent";
 
 export default function CookieConsent() {
   const dialogRef = useRef(null);
@@ -49,6 +29,7 @@ export default function CookieConsent() {
         };
         savedPreferencesRef.current = saved;
         setBrowserConsent(saved);
+        clearDisallowedTrackingIdentifiers(saved);
         updateGoogleConsent(saved);
         queueMicrotask(() => {
           setPreferences(saved);
@@ -137,6 +118,10 @@ export default function CookieConsent() {
   }, [ready, visible]);
 
   function save(nextPreferences) {
+    const previousPreferences = savedPreferencesRef.current;
+    const requiresPrivacyReload =
+      (previousPreferences.analytics && !nextPreferences.analytics) ||
+      (previousPreferences.advertising && !nextPreferences.advertising);
     restoreFocusRef.current = true;
     savedPreferencesRef.current = nextPreferences;
     setBrowserConsent(nextPreferences);
@@ -152,8 +137,19 @@ export default function CookieConsent() {
     } catch {
       // Apply consent for this page even when preferences cannot be persisted.
     }
+    clearDisallowedTrackingIdentifiers(nextPreferences);
+    if (requiresPrivacyReload) {
+      // A full reload reliably unloads already-executed GTM, OpenAI and Whop
+      // runtimes. The denied choice is persisted before the next document can
+      // consider loading any optional script.
+      window.location.reload();
+      return;
+    }
     updateGoogleConsent(nextPreferences);
     window.dispatchEvent(new CustomEvent("zameett:consent", { detail: nextPreferences }));
+    if (!nextPreferences.analytics || !nextPreferences.advertising) {
+      window.setTimeout(() => clearDisallowedTrackingIdentifiers(nextPreferences), 500);
+    }
   }
 
   function openSettings() {
