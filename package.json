@@ -9,7 +9,12 @@
     "dev": "next dev",
     "build": "next build --webpack && node scripts/prepare-hostinger-output.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "audit:seo": "node scripts/audit-seo-links.mjs",
+    "audit:seo:content": "node scripts/audit-content-seo.mjs",
+    "audit:seo:built": "node scripts/audit-built-seo.mjs",
+    "audit:ai-discovery": "node scripts/audit-ai-discovery.mjs",
+    "submit:indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

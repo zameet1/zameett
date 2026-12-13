@@ -5,11 +5,12 @@ import { GIGS } from "../src/app/services/gigs.js";
 import { SOLUTIONS } from "../src/app/solutions/solutions.js";
 import { PRODUCTS } from "../src/app/shop/products.js";
 import { ARTICLES } from "../src/app/blog/articles.js";
+import { BLOG_TOPIC_HUBS } from "../src/app/blog/category.js";
 import { POLICIES } from "../src/lib/policyContent.js";
 import { PUBLIC_STATIC_ROUTES } from "../src/lib/seo.js";
 
 const base=[...PUBLIC_STATIC_ROUTES.map((route)=>route||"/"),...Object.keys(POLICIES).map((slug)=>`/${slug}`),"/sign-in","/account","/admin","/reset-password","/resources/fashion-development-brief-checklist.pdf"];
-const routes=new Set([...base,...POSTS.map(p=>"/blog/"+p.slug),...GIGS.map(p=>"/services/"+p.slug),...SOLUTIONS.map(p=>"/solutions/"+p.slug),...PRODUCTS.map(p=>"/shop/"+p.slug)]);
+const routes=new Set([...base,...POSTS.map(p=>"/blog/"+p.slug),...BLOG_TOPIC_HUBS.map((hub)=>"/blog/topics/"+hub.slug),...GIGS.map(p=>"/services/"+p.slug),...SOLUTIONS.map(p=>"/solutions/"+p.slug),...PRODUCTS.map(p=>"/shop/"+p.slug)]);
 const broken=[],missingImages=[],missingArticles=[],invalidRelatedLinks=[],invalidCommercialUpdatedDates=[];
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())walk(f);else if(/\.(js|jsx)$/.test(e.name)){const s=fs.readFileSync(f,"utf8");for(const m of s.matchAll(/(?:href|serviceHref)\s*[:=]\s*"([^"]+)"/g)){const raw=m[1];if(!raw.startsWith("/")||raw.includes("$"+"{")||raw.startsWith("/api/"))continue;const clean=raw.split(/[?#]/)[0]||"/";if(!routes.has(clean)&&!clean.startsWith("/shop/")&&!clean.startsWith("/resources/"))broken.push([f,raw]);}}}}
 walk("src");
