@@ -12,7 +12,7 @@ const manifestTempPath = `${manifestPath}.tmp`;
 const sourceSetManifestPath = path.join(projectRoot, "src", "generated", "image-sources.json");
 const sourceSetManifestTempPath = `${sourceSetManifestPath}.tmp`;
 
-const pipelineVersion = 2;
+const pipelineVersion = 3;
 const requestedWidths = [480, 768, 1080, 1600, 1920];
 // Card and thumbnail widths prevent a 480px minimum from being downloaded into
 // roughly 120-270px mobile slots, while 800px keeps the 390px hero near DPR 2.
@@ -20,7 +20,7 @@ const requestedWidths = [480, 768, 1080, 1600, 1920];
 const supportingWidths = [240, 320, 560, 800];
 const targetWidths = [...supportingWidths, ...requestedWidths];
 const formats = {
-  avif: { quality: 52, effort: 4 },
+  avif: { quality: 52, effort: 3 },
   webp: { quality: 72, effort: 4, smartSubsample: true },
 };
 const supportedExtensions = new Set([".avif", ".jpeg", ".jpg", ".png", ".webp"]);
