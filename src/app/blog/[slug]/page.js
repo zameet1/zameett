@@ -1,12 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, canonicalUrl, createBreadcrumbSchema, ORGANIZATION_ID } from "@/lib/seo";
 import { ARTICLES } from "../articles";
 import { POSTS, getPost } from "../posts";
 import { getBlogTopicHubByCategory, postCategory } from "../category";
+import { getBlogEvidence } from "../evidence";
+import styles from "./article.module.css";
 
 const BLOG_META_TITLES = {
   "abaya-manufacturer-moq": "Abaya MOQ: What New Brands Should Know",
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }) {
   const post = getPost(slug);
   if (!post) return {};
   const canonical = canonicalUrl("/blog/" + post.slug);
-  const image = absoluteUrl(post.image);
+  const socialImage = absoluteUrl(`/blog/${post.slug}/opengraph-image`);
   const metadataTitle = BLOG_META_TITLES[post.slug] || post.title;
   const metadataDescription = BLOG_META_DESCRIPTIONS[post.slug] || post.description;
   const socialTitle = metadataTitle + " | Zameett";
@@ -39,14 +41,14 @@ export async function generateMetadata({ params }) {
     title: metadataTitle,
     description: metadataDescription,
     alternates: { canonical },
-    authors: [{ name: "Zameett Editorial Team", url: "/about" }],
+    authors: [{ name: "Zameett Editorial Team", url: "/about/founders" }],
     openGraph: {
       title: socialTitle, description: metadataDescription, url: canonical, type: "article",
       publishedTime: post.date, modifiedTime: post.updatedDate || post.date,
       authors: ["Zameett Editorial Team"],
-      images: [{ url: image, alt: post.imageAlt || post.title }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: `${post.title} — Zameett journal guide` }],
     },
-    twitter: { card: "summary_large_image", title: socialTitle, description: metadataDescription, images: [{ url: image, alt: post.imageAlt || post.title }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description: metadataDescription, images: [{ url: socialImage, alt: `${post.title} — Zameett journal guide` }] },
   };
 }
 
@@ -68,13 +70,15 @@ export default async function ArticlePage({ params }) {
   const clusterRelated = POSTS.filter((item) => item.slug !== post.slug && postCategory(item) === category && !relatedSlugs.includes(item.slug));
   const related = [...explicitRelated, ...clusterRelated].slice(0, 3);
   const updatedDate = post.updatedDate || post.date;
+  const evidence = getBlogEvidence(post, category);
+  const socialImage = absoluteUrl(`/blog/${post.slug}/opengraph-image`);
 
   const articleSchema = {
     "@context": "https://schema.org", "@type": "BlogPosting", "@id": pageUrl + "#article",
-    headline: post.title, description: post.description, image: absoluteUrl(post.image),
+    headline: post.title, description: post.description, image: socialImage,
     datePublished: post.date, dateModified: updatedDate, mainEntityOfPage: pageUrl, inLanguage: "en-GB",
     articleSection: category, keywords: [post.primaryKeyword, ...(post.keywords || [])].filter(Boolean).join(", "),
-    author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about") },
+    author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about/founders") },
     publisher: { "@id": ORGANIZATION_ID },
   };
   const breadcrumbSchema = createBreadcrumbSchema([
@@ -89,10 +93,10 @@ export default async function ArticlePage({ params }) {
   } : null;
   const howToSchema = post.schemaType === "HowTo" ? {
     "@context": "https://schema.org", "@type": "HowTo", "@id": pageUrl + "#how-to",
-    name: post.title, description: post.description, url: pageUrl, image: absoluteUrl(post.image),
+    name: post.title, description: post.description, url: pageUrl, image: socialImage,
     inLanguage: "en-GB", datePublished: post.date, dateModified: updatedDate,
     mainEntityOfPage: pageUrl,
-    author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about") },
+    author: { "@type": "Organization", name: "Zameett Editorial Team", url: canonicalUrl("/about/founders") },
     publisher: { "@id": ORGANIZATION_ID },
     step: article.sections.map((section, index) => ({
       "@type": "HowToStep",
@@ -129,14 +133,14 @@ export default async function ArticlePage({ params }) {
             <h1>{post.title}</h1>
             <p className="intent-lead">{post.description}</p>
             <div className="intent-trust" aria-label="Article details">
-              <span>By Zameett Editorial Team</span>
+              <span>By <Link href="/about/founders">Zameett Editorial Team</Link></span>
               <span>Published {formatDate(post.date)}</span>
               {updatedDate !== post.date && <span>Updated {formatDate(updatedDate)}</span>}
               <span>{post.readTime}</span>
             </div>
           </div>
           <div className="intent-hero-image">
-            <Image src={post.image} alt={post.imageAlt || post.title} fill priority sizes="(max-width: 960px) 100vw, 38vw" />
+            <CoverImage src={post.image} alt={post.imageAlt || post.title} priority sizes="(max-width: 960px) 100vw, 38vw" />
           </div>
         </div>
       </header>
@@ -166,17 +170,39 @@ export default async function ArticlePage({ params }) {
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+            {index === 1 && evidence.figure && <figure className={styles.evidenceFigure}>
+              {evidence.figure.href ? <Link href={evidence.figure.href} className={styles.evidenceMedia} aria-label={`${evidence.figure.alt}. Open the related portfolio feature.`}><CoverImage src={evidence.figure.src} alt={evidence.figure.alt} sizes="(max-width: 760px) 100vw, 720px" /></Link> : <div className={styles.evidenceMedia}><CoverImage src={evidence.figure.src} alt={evidence.figure.alt} sizes="(max-width: 760px) 100vw, 720px" /></div>}
+              <figcaption>{evidence.figure.caption}</figcaption>
+            </figure>}
             {index === 2 && post.serviceHref && <aside className="article-context-cta"><strong>{post.serviceLabel}</strong><p>See the relevant Zameett service scope, current positioning and next steps.</p><Link href={post.serviceHref}>Explore the service <span aria-hidden="true">&rarr;</span></Link></aside>}
           </section>)}
+
+          <aside className="article-resources reveal" aria-label="Relevant service and evidence">
+            <p className="s-tag">Service &amp; Evidence</p><h2>Apply the guide to a real project</h2>
+            <ul>
+              <li><Link href={post.serviceHref || topicHub.serviceHref}>{post.serviceLabel || topicHub.serviceLabel} <span aria-hidden="true">&rarr;</span></Link></li>
+              {evidence.practice
+                ? <li><Link href={evidence.practice.href}>{evidence.practice.label} <span aria-hidden="true">&rarr;</span></Link></li>
+                : <li><Link href="/portfolio">Review selected Zameett work and evidence boundaries <span aria-hidden="true">&rarr;</span></Link></li>}
+              {evidence.extraContextLink && <li><Link href={evidence.extraContextLink.href}>{evidence.extraContextLink.label} <span aria-hidden="true">&rarr;</span></Link></li>}
+            </ul>
+          </aside>
+
+          {evidence.sources.length > 0 && <aside className={`${styles.sourcePanel} reveal`} aria-label="Authoritative references">
+            <p className="s-tag">Authoritative References</p>
+            <h2>Check current standards and market rules</h2>
+            <p>These external sources support the measurement, labelling or artwork topics noted in this guide. Requirements can vary by product and destination.</p>
+            <ul>{evidence.sources.map((source) => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer"><strong>{source.label}</strong><span>{source.note}</span></a></li>)}</ul>
+          </aside>}
 
           {article.resourceLinks?.length > 0 && <aside className="article-resources reveal" aria-label="Related project resources">
             <p className="s-tag">Useful Next Steps</p><h2>Continue with the right resource</h2>
             <ul>{article.resourceLinks.map(([label, href]) => <li key={href}><Link href={href}>{label} <span aria-hidden="true">&rarr;</span></Link></li>)}</ul>
           </aside>}
 
-<section className="article-author reveal">
+          <section className="article-author reveal">
             <div className="article-author-mark" aria-hidden="true">Z</div>
-            <div><span>About the author</span><h2>Zameett Editorial Team</h2><p>Practical guidance based on documented fashion-design, technical-development, sampling and reviewed production workflows. Project specifications and supplier requirements must be confirmed individually.</p></div>
+            <div><span>About the author</span><h2><Link href="/about/founders">Zameett Editorial Team</Link></h2><p>Practical guidance based on documented fashion-design, technical-development, sampling and reviewed production workflows. <Link href="/about/founders">Meet the co-founders responsible for Zameett&apos;s strategy and fashion direction.</Link> Project specifications and supplier requirements must be confirmed individually.</p></div>
           </section>
 
           {article.faq?.length > 0 && <section className="article-faq reveal">

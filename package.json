@@ -7,13 +7,20 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack && node scripts/prepare-hostinger-output.mjs",
+    "predev": "npm run optimize:images",
+    "build": "npm run optimize:images && next build --webpack && node scripts/prepare-hostinger-output.mjs",
     "start": "next start",
     "lint": "eslint",
     "audit:seo": "node scripts/audit-seo-links.mjs",
     "audit:seo:content": "node scripts/audit-content-seo.mjs",
     "audit:seo:built": "node scripts/audit-built-seo.mjs",
     "audit:ai-discovery": "node scripts/audit-ai-discovery.mjs",
+    "audit:images": "node scripts/audit-responsive-images.mjs",
+    "audit:images:pages": "node scripts/audit-non-home-responsive-images.mjs",
+    "audit:consent": "node scripts/audit-consent-tracking.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "smoke:runtime": "node scripts/smoke-hostinger-runtime.mjs",
+    "smoke:live-build": "node scripts/verify-live-build.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
@@ -26,6 +33,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-icons": "^5.6.0",
+    "sharp": "0.35.3",
     "web-push": "^3.6.7"
   },
   "devDependencies": {

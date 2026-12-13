@@ -294,11 +294,14 @@ export default function Services() {
                 </article>
               ))}
             </div>
+            <div className={styles.pricingFooter + " reveal"}>
+              <p>Planning repeated supplier handovers or a smaller initial production route? Compare a <Link href="/solutions/editable-fashion-tech-pack-template">custom editable tech-pack template</Link> and review how <Link href="/solutions/low-moq-clothing-manufacturer-pakistan">project-specific low-MOQ feasibility</Link> is assessed before quotation.</p>
+            </div>
           </div>
         </section>
 
         <div className={styles.photoBreak + " photo-break"}>
-          <CoverImage src="/images/techpack.jpeg" objectPosition="center 40%" alt="Zameett fashion technical package development" />
+          <CoverImage src="/images/techpack.jpeg" objectPosition="center 40%" alt="Zameett fashion technical package development" sizes="100vw" />
           <div className="pb-overlay"><div className="pb-content reveal"><p className="pb-tag">Controlled Development</p><h2 className="pb-h">One approved reference at every stage.</h2><p className="pb-p">Brief, technical documents, materials, samples and production decisions are recorded so the next step stays clear.</p><Link href="/how-it-works#workflow" className="btn btn-outline-gold">View How It Works <span aria-hidden="true">&rarr;</span></Link></div></div>
         </div>
 

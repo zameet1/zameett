@@ -22,7 +22,7 @@ export default function AutoReviews() {
   const [canScrollForward, setCanScrollForward] = useState(false);
   const trackRef = useRef(null);
   const liveReviews = useMemo(
-    () => googleData?.configured && googleData.reviews?.length ? googleData.reviews : [],
+    () => googleData?.configured && googleData.reviews?.length ? googleData.reviews.slice(0, 3) : [],
     [googleData],
   );
 

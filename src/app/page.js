@@ -46,7 +46,8 @@ export default function HomePage() {
     <>
       <main className="home">
         <section className="hero">
-          <div className="hero-bg"><CoverImage src="/images/21.jpeg" alt="Zameett fashion design and modest-wear development" priority /></div>
+          {/* TODO(owner): replace this 960px source with an original at least 1920px wide. */}
+          <div className="hero-bg"><CoverImage src="/images/21.jpeg" alt="Zameett fashion design and modest-wear development" priority sizes="(max-width: 960px) 100vw, 960px" /></div>
           {CHRISTMAS_DECOR_ENABLED && <ChristmasHeroDecor />}
           <div className="hero-inner"><div className="hero-content">
             {CHRISTMAS_DECOR_ENABLED && <p className="christmas-season-label"><span aria-hidden="true" /> Season&apos;s Greetings <b>December 2026</b></p>}

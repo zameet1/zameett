@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import CoverImage from "@/components/CoverImage";
 import { TALA_MAHJ_REFERENCE } from "@/data/caseStudies";
 import styles from "./TalaPortfolioFeature.module.css";
 
@@ -10,10 +10,9 @@ export default function TalaPortfolioFeature() {
     <section className={styles.section} aria-labelledby="tala-portfolio-feature">
       <div className={`inner ${styles.inner}`}>
         <div className={styles.media}>
-          <Image
+          <CoverImage
             src={reference.heroImage.src}
             alt={reference.heroImage.alt}
-            fill
             sizes="(max-width: 900px) 100vw, 48vw"
             draggable={false}
           />

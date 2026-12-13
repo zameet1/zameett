@@ -3,7 +3,7 @@ import { readBrowserConsent } from "@/lib/attribution";
 const ALLOWED_PARAMETER_TYPES = new Set(["string", "number", "boolean"]);
 
 export function trackAnalyticsEvent(eventName, parameters = {}) {
-  if (typeof window === "undefined" || !eventName) return;
+  if (typeof window === "undefined" || !eventName || !readBrowserConsent().analytics) return;
 
   const safeParameters = Object.fromEntries(
     Object.entries(parameters).filter(([, value]) => ALLOWED_PARAMETER_TYPES.has(typeof value)),
@@ -23,6 +23,7 @@ export function trackOpenAIAdsCustomEvent(customEventName) {
   if (
     typeof window === "undefined" ||
     typeof window.oaiq !== "function" ||
+    !readBrowserConsent().advertising ||
     !/^[a-z0-9](?:[a-z0-9_-]{0,62}[a-z0-9])?$/.test(customEventName)
   ) return;
 

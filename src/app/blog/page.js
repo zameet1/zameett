@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import BlogExplorer from "@/components/BlogExplorer";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import CoverImage from "@/components/CoverImage";
 import { createPageMetadata } from "@/lib/seo";
 import { POSTS } from "./posts";
 import { BLOG_TOPIC_HUBS } from "./category";
@@ -49,7 +49,7 @@ export default function Blog() {
           <div className="blog-journal-proof"><span>{POSTS.length} practical guides</span><span>4 specialist topics</span><span>Free to read</span></div>
         </div>
         <div className="blog-journal-visual">
-          <Image src={HERO_IMAGE.url} alt={HERO_IMAGE.alt} fill priority sizes="(max-width: 900px) 100vw, 52vw" />
+          <CoverImage src={HERO_IMAGE.url} alt={HERO_IMAGE.alt} priority sizes="(max-width: 900px) 100vw, 52vw" />
           <div className="blog-visual-caption"><span>Design</span><span>Develop</span><span>Prepare</span></div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import CoverImage from "@/components/CoverImage";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 
 const FILTERS = [
@@ -12,8 +12,6 @@ const FILTERS = [
   { cat: "embroidery", label: "Embroidery & Prints" },
   { cat: "archive", label: "Studio Archive" },
 ];
-const PORTFOLIO_BLUR_DATA_URL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Crect width='8' height='10' fill='%23E7DDD5'/%3E%3C/svg%3E";
-
 export default function PortfolioGallery() {
   const [active, setActive] = useState("all");
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -99,12 +97,12 @@ export default function PortfolioGallery() {
 
   return <>
     <div className="pf-bar"><div className="pf-filters reveal" role="group" aria-label="Filter portfolio projects">{FILTERS.map((filter) => <button type="button" key={filter.cat} className={`pf-filter${active === filter.cat ? " active" : ""}`} aria-pressed={active === filter.cat} aria-controls="portfolio-grid" onClick={() => { setActive(filter.cat); closeLightbox(); }}>{filter.label}</button>)}</div><div className="pf-count"><b>{shown.length}</b> selected references</div></div>
-    <div className="pf-grid" id="portfolio-grid">{shown.map((item, index) => <article className="pf-item" id={item.slug} key={item.src}><button type="button" className="pf-item-button" onClick={(event) => openLightbox(index, event.currentTarget)} aria-label={`Open ${item.alt}`} aria-haspopup="dialog"><div className="pf-shot"><span className="pf-num">{String(index + 1).padStart(2, "0")}</span><span className="pf-view">View</span><Image src={item.src} alt={item.alt} fill quality={75} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" placeholder="blur" blurDataURL={PORTFOLIO_BLUR_DATA_URL} /></div><div className="pf-cap"><div className="pf-cat">{item.evidence} · {item.role}</div><h3>{item.titleLead} <em>{item.titleEmphasis}</em></h3><p>{item.desc}</p></div></button></article>)}</div>
+    <div className="pf-grid" id="portfolio-grid">{shown.map((item, index) => <article className="pf-item" id={item.slug} key={item.src}><button type="button" className="pf-item-button" onClick={(event) => openLightbox(index, event.currentTarget)} aria-label={`Open ${item.alt}`} aria-haspopup="dialog"><div className="pf-shot"><span className="pf-num">{String(index + 1).padStart(2, "0")}</span><span className="pf-view">View</span><CoverImage src={item.src} alt={item.alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div><div className="pf-cap"><div className="pf-cat">{item.evidence} · {item.role}</div><h3>{item.titleLead} <em>{item.titleEmphasis}</em></h3><p>{item.desc}</p></div></button></article>)}</div>
     {currentItem && <div ref={lightboxRef} id="lightbox" className="open" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-role" onClick={(event) => event.target.id === "lightbox" && closeLightbox()}>
       <button ref={closeButtonRef} type="button" className="lb-close" aria-label="Close portfolio preview" onClick={closeLightbox}>×</button>
       {shown.length > 1 && <button type="button" className="lb-nav lb-prev" aria-label="Previous project" onClick={(event) => { event.stopPropagation(); showPrevious(); }}>‹</button>}
       <figure className="lb-figure">
-        <Image src={currentItem.src} alt={currentItem.alt} width={1200} height={1600} sizes="100vw" priority placeholder="blur" blurDataURL={PORTFOLIO_BLUR_DATA_URL} />
+        <CoverImage src={currentItem.src} alt={currentItem.alt} width={1200} height={1600} fill={false} sizes="100vw" priority pictureClassName="lb-picture" />
         <figcaption className="lb-caption">
           <div className="lb-caption-topline">
             <span className="lb-category">{FILTERS.find((filter) => filter.cat === currentItem.cat)?.label || currentItem.cat}</span>

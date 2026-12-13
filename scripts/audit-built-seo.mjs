@@ -13,6 +13,37 @@ const breadcrumbIssues = [];
 const entityProviderMismatches = [];
 const serviceIdentityIssues = [];
 const structuredDataNodes = [];
+const streamingFallbackIssues = [];
+const hiddenPrimaryHeadingIssues = [];
+const ROOT_FALLBACK_TEXT = "Preparing your Zameett experience...";
+
+function attributeHidesElement(attributes = "") {
+  return /(?:^|\s)hidden(?:\s|=|$)/i.test(attributes) ||
+    /aria-hidden\s*=\s*["']?true/i.test(attributes) ||
+    /style\s*=\s*["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden)/i.test(attributes);
+}
+
+function firstHeadingHasHiddenAncestor(source) {
+  const headingOffset = source.search(/<h1(?:\s|>)/i);
+  if (headingOffset < 0) return false;
+
+  const stack = [];
+  const tagPattern = /<\/?([a-z][a-z0-9:-]*)(\s[^<>]*?)?\/?\s*>/gi;
+  let match;
+  while ((match = tagPattern.exec(source)) && match.index < headingOffset) {
+    const token = match[0];
+    const name = match[1].toLowerCase();
+    const isClosing = token.startsWith("</");
+    const isVoid = /^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i.test(name) || /\/\s*>$/.test(token);
+    if (isClosing) {
+      const index = stack.map((item) => item.name).lastIndexOf(name);
+      if (index >= 0) stack.splice(index);
+    } else if (!isVoid) {
+      stack.push({ name, hidden: attributeHidesElement(match[2] || "") });
+    }
+  }
+  return stack.some((item) => item.hidden);
+}
 
 function inspectStructuredData(value, file) {
   if (Array.isArray(value)) {
@@ -99,8 +130,10 @@ function walk(dir) {
 
     const source = fs.readFileSync(file, "utf8");
     const normalizedFile = file.replaceAll("\\", "/");
-    const title = source.match(/<title>(.*?)<\/title>/)?.[1] || "";
-    const desc = source.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
+    // Length and duplicate checks must use the text a search result displays,
+    // not the longer HTML-escaped serialization (for example, "&amp;").
+    const title = cleanBreadcrumbText(source.match(/<title>(.*?)<\/title>/)?.[1] || "");
+    const desc = cleanBreadcrumbText(source.match(/<meta name="description" content="([^"]*)"/)?.[1] || "");
     const canonical = source.match(/<link rel="canonical" href="([^"]*)"/)?.[1] || "";
     const ogUrl = source.match(/<meta property="og:url" content="([^"]*)"/)?.[1] || "";
     const twitterTitle = source.match(/<meta name="twitter:title" content="([^"]*)"/)?.[1] || "";
@@ -121,6 +154,13 @@ function walk(dir) {
     }
     const systemPage = normalizedFile.includes("_not-found") || normalizedFile.includes("_global-error");
     const indexable = !systemPage && !/noindex/i.test(robots);
+    const disabledShopPage = !SHOP_ENABLED && canonical.includes("https://zameett.com/shop");
+    if (indexable && !disabledShopPage && source.includes(ROOT_FALLBACK_TEXT)) {
+      streamingFallbackIssues.push({ file: normalizedFile, canonical, fallback: ROOT_FALLBACK_TEXT });
+    }
+    if (indexable && !disabledShopPage && firstHeadingHasHiddenAncestor(source)) {
+      hiddenPrimaryHeadingIssues.push({ file: normalizedFile, canonical });
+    }
     const hasVisibleBreadcrumb = /class="[^"]*\bcrumb\b[^"]*"/.test(source);
     const breadcrumbs = parsedJsonLd.flatMap((value) => findStructuredDataByType(value, "BreadcrumbList"));
 
@@ -199,7 +239,7 @@ const landmarkIssues = publicRows
   .filter((row) => row.main !== 1)
   .map(({ file, canonical, main }) => ({ file, canonical, main }));
 const metadataLengthIssues = publicRows
-  .filter((row) => row.title.length < 30 || row.title.length > 65 || row.desc.length < 110 || row.desc.length > 165)
+  .filter((row) => row.title.length < 30 || row.title.length > 60 || row.desc.length < 110 || row.desc.length > 160)
   .map(({ file, canonical, title, desc }) => ({
     file,
     canonical,
@@ -237,6 +277,8 @@ console.log(JSON.stringify({
   serviceIdentityIssues,
   missingFounderEntities,
   landmarkIssues,
+  streamingFallbackIssues,
+  hiddenPrimaryHeadingIssues,
   metadataLengthIssues,
   duplicateTitles,
   duplicateDescriptions,
@@ -253,6 +295,8 @@ if (
   serviceIdentityIssues.length ||
   missingFounderEntities.length ||
   landmarkIssues.length ||
+  streamingFallbackIssues.length ||
+  hiddenPrimaryHeadingIssues.length ||
   metadataLengthIssues.length ||
   duplicateTitles.length ||
   duplicateDescriptions.length ||

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { TALA_MAHJ_REFERENCE } from "@/data/caseStudies";
@@ -117,11 +117,12 @@ export default function TalaMahjPortfolioPage() {
             </div>
 
             <figure className={styles.heroMedia}>
-              <Image
+              <CoverImage
                 src={reference.heroImage.src}
                 alt={reference.heroImage.alt}
                 width={reference.heroImage.width}
                 height={reference.heroImage.height}
+                fill={false}
                 sizes="(max-width: 900px) 100vw, 48vw"
                 preload
                 draggable={false}
@@ -192,12 +193,14 @@ export default function TalaMahjPortfolioPage() {
               {reference.gallery.map((image) => (
                 <figure className={styles.visualCard} key={image.src}>
                   <div className={styles.visualImage}>
-                    <Image
+                    <CoverImage
                       src={image.src}
                       alt={image.alt}
                       width={image.width}
                       height={image.height}
+                      fill={false}
                       sizes="(max-width: 700px) 100vw, 42vw"
+                      style={{ height: "100%" }}
                       draggable={false}
                     />
                   </div>

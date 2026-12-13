@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackAnalyticsEvent } from "@/lib/analytics";
+import { readBrowserConsent } from "@/lib/attribution";
 
 function isStandalone() {
   if (typeof window === "undefined") return false;
@@ -27,6 +29,7 @@ export function requestAppInstall() {
 
 export default function PwaManager() {
   const promptRef = useRef(null);
+  const registrationErrorRef = useRef(null);
   const [dialog, setDialog] = useState(null);
 
   const launchNativePrompt = async () => {
@@ -94,7 +97,21 @@ export default function PwaManager() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => undefined);
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch((error) => {
+        const errorName = String(error?.name || "ServiceWorkerError").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+        console.warn("[PWA] Service worker registration failed.", { errorName });
+        if (readBrowserConsent().analytics) {
+          trackAnalyticsEvent("service_worker_registration_failed", { error_name: errorName });
+        } else {
+          registrationErrorRef.current = errorName;
+        }
+      });
+    }
+
+    function reportPendingRegistrationError(event) {
+      if (!event.detail?.analytics || !registrationErrorRef.current) return;
+      trackAnalyticsEvent("service_worker_registration_failed", { error_name: registrationErrorRef.current });
+      registrationErrorRef.current = null;
     }
 
     function onBeforeInstall(event) {
@@ -125,11 +142,13 @@ export default function PwaManager() {
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
     window.addEventListener("zameett:install-app", onInstallRequest);
+    window.addEventListener("zameett:consent", reportPendingRegistrationError);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
       window.removeEventListener("zameett:install-app", onInstallRequest);
+      window.removeEventListener("zameett:consent", reportPendingRegistrationError);
     };
   }, []);
 

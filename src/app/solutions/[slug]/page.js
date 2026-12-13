@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -99,6 +99,31 @@ export default async function SolutionPage({ params }) {
 
   const quoteHref = `/contact?service=${solution.slug}#get-in-touch`;
   const titleLead = solution.title.slice(0, -solution.titleAccent.length);
+  const policyLinks = solution.slug === "fashion-sampling-services"
+    ? [
+        ["Sample scope, feedback and approval terms", "/sampling-policy"],
+        ["Revision and scope-change terms", "/revision-policy"],
+        ["Shipping and delivery responsibilities", "/shipping-delivery"],
+      ]
+    : solution.slug === "editable-fashion-tech-pack-template"
+      ? [
+          ["Digital product licence", "/digital-product-licence"],
+          ["Digital product refund terms", "/digital-product-refund"],
+          ["Intellectual-property and permitted-use terms", "/intellectual-property"],
+        ]
+      : solution.slug.includes("manufacturer") || solution.slug === "fashion-production-management"
+        ? [
+            ["Project-specific manufacturing terms", "/manufacturing-terms"],
+            ["Sample approval terms", "/sampling-policy"],
+            ["Shipping and delivery responsibilities", "/shipping-delivery"],
+          ]
+        : solution.slug === "abaya-tech-pack-designer"
+          ? [
+              ["Revision and scope-change terms", "/revision-policy"],
+              ["Intellectual-property and file-ownership terms", "/intellectual-property"],
+              ["Refund and cancellation terms", "/refund-cancellation"],
+            ]
+          : [];
 
   return (
     <>
@@ -128,10 +153,9 @@ export default async function SolutionPage({ params }) {
               </div>
             </div>
             <div className="intent-hero-image">
-              <Image
+              <CoverImage
                 src={solution.cover}
                 alt={`${solution.keyword} by Zameett`}
-                fill
                 priority
                 sizes="(max-width: 960px) 100vw, 38vw"
               />
@@ -199,7 +223,7 @@ export default async function SolutionPage({ params }) {
             <div className="intent-gallery">
               {solution.gallery.map((image, index) => (
                 <div className="intent-gallery-item reveal" key={image}>
-                  <Image src={image} alt={`${solution.galleryAlt || `${solution.keyword} portfolio example`} ${index + 1}`} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                  <CoverImage src={image} alt={`${solution.galleryAlt || `${solution.keyword} portfolio example`} ${index + 1}`} sizes="(max-width: 700px) 100vw, 33vw" />
                 </div>
               ))}
             </div>
@@ -225,6 +249,10 @@ export default async function SolutionPage({ params }) {
             <div className="inner">
               <div className="svc-head reveal"><div><p className="s-tag">{solution.resourceEyebrow || "Prepare Before You Sample"}</p><h2 className="s-title" id="solution-learning-title">{solution.resourceTitleLead || "Useful guides for a "}<em>{solution.resourceTitleAccent || "clearer handoff."}</em></h2></div><p className="s-body">{solution.resourceDescription || "Review the files, sample stages and production decisions that help make physical development more controlled."}</p></div>
               <div className="service-learning-grid">{solution.resources.map(([label, href]) => <Link className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></Link>)}</div>
+              {policyLinks.length > 0 && <>
+                <div className="svc-head reveal"><div><p className="s-tag">Project Terms</p><h2 className="s-title">Policies relevant to <em>this service route.</em></h2></div><p className="s-body">Review the general policy, then rely on the written project scope for the terms that apply to your product.</p></div>
+                <div className="service-learning-grid">{policyLinks.map(([label, href]) => <Link className="reveal" key={href} href={href}>{label}<span aria-hidden="true">&rarr;</span></Link>)}</div>
+              </>}
             </div>
           </section>
         ) : null}

@@ -30,7 +30,7 @@ export default function WorkShowcase({ compact = false }) {
               <CoverImage
                 src={item.image}
                 alt={`Zameett ${item.label.toLowerCase()} portfolio work`}
-                sizes="(max-width: 640px) 50vw, (max-width: 960px) 33vw, 25vw"
+                sizes="(max-width: 380px) 72vw, (max-width: 640px) 270px, (max-width: 960px) calc((100vw - 60px) / 2), 25vw"
               />
               <span className="work-showcase-index">{String(index + 1).padStart(2, "0")}</span>
               <div><small>{item.label}</small><h3>{item.title}</h3></div>

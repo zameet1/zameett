@@ -255,6 +255,7 @@ export default function PricingPage() {
               <p className={styles.eyebrow}>Important Information</p>
               <h2 id="important-title">Clear terms before work begins.</h2>
               <p>Review the practical details behind every package. Your written proposal confirms the final scope, formats, payment schedule and timing.</p>
+              <p>For more context, read <Link href="/blog/tech-pack-cost">what affects a tech-pack quote</Link>, compare a <Link href="/solutions/editable-fashion-tech-pack-template">custom editable team template</Link>, and review the <Link href="/revision-policy">revision policy</Link> and <Link href="/refund-cancellation">refund and cancellation terms</Link>.</p>
             </div>
             <details className={styles.informationDisclosure + " reveal"}>
               <summary><span>Review package terms</span><strong>{IMPORTANT_INFORMATION.length} essential points</strong><i aria-hidden="true">+</i></summary>
