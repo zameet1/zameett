@@ -229,14 +229,14 @@ const LEGACY_ARTICLES = {
     ],
   },
   "fabric-guide-abayas-modest-dresses": {
-    intro: "The best fabric for an abaya is the material that delivers the intended coverage, drape, comfort, appearance, care and construction performance for that specific product. Nida, crepe, chiffon, georgette, satin, jersey and linen are useful commercial categories, but their names do not guarantee composition, weight, opacity or quality. A brand needs a physical reference and an approval route, not only a fabric name.",
-    keyTakeaway: "Define what the garment must do, compare actual fabric qualities in the intended colour and construction, then approve the supplier reference through measured tests and a representative full-length sample before bulk production.",
+    intro: "Start with nida or soft crepe for a fluid everyday abaya. Compare cotton or linen blends for warm weather. For an occasion abaya, use chiffon or georgette for sheer sleeves or an overlay, with an opaque layer where you need coverage. Compare swatches in the colours you plan to use.",
+    keyTakeaway: "Hold each swatch over a contrasting layer in daylight to check opacity. Then review how the fabric and any lining hang and move on a full-length sample before approving bulk fabric.",
     comparison: {
-      title: "Abaya fabrics compared by product decision",
-      description: "These are common tendencies, not guaranteed properties. Approve the actual supplier quality, colour and construction for the project.",
-      columns: ["Fabric family", "Useful product direction", "Controls to confirm"],
+      title: "Compare abaya fabrics by use",
+      description: "Use this comparison to shortlist swatches. Check the supplier’s fabric in your chosen colour and review it with the intended lining.",
+      columns: ["Fabric", "Where to start", "What to check"],
       rows: [
-        ["Nida and soft woven qualities", "Fluid everyday abayas and clean modest silhouettes", "Composition, weight, opacity, snagging and lot consistency"],
+        ["Nida", "Fluid everyday abayas", "Composition, weight, opacity, snagging and consistency between rolls"],
         ["Crepe", "Controlled drape from soft dresses to more defined panels", "Exact quality, texture, bias growth, seam behaviour and pressing"],
         ["Chiffon and georgette", "Overlays, sleeves, capes and layered occasion pieces", "Sheerness, lining, cutting stability, seam and hem finish"],
         ["Satin and lustrous fabrics", "Evening, formal and statement products", "Cling, shine, needle marks, pressing and water spotting"],
@@ -258,7 +258,7 @@ const LEGACY_ARTICLES = {
       { heading: "11. Confirm sourcing, cost and Zameett scope", paragraphs: ["Fabric cost must be reviewed with usable width, garment consumption, cutting allowance, defect or shade risk, lining, care, freight and the supplier's order conditions. A lower price per metre may not reduce garment cost if the fabric is narrow, unstable, difficult to cut or requires an additional layer. MOQ can also depend on fabric, colour, finish and the selected supplier.", "Zameett provides design and technical-development services across apparel categories, with sampling and manufacturing specialisation mainly in modest wear and abayas. The proposal confirms fabric-sourcing responsibilities, approved references, garment samples, testing or supplier evidence, deliverables, revisions, fees, assumptions, exclusions, project-specific timeline and MOQ basis before payment."], bullets: ["Garment, use and target price", "Fabric and colour direction", "Proposed quantity and size range", "Lining, artwork and embellishment", "Care and testing expectations", "Destination and target timing"] },
     ],
     faq: [
-      ["What is the best fabric for an abaya?", "There is no universal best fabric. The suitable choice depends on the intended silhouette, coverage, climate, colour, care, construction, price and supplier quality. Compare physical samples and approve the chosen fabric through a representative garment."],
+      ["What is the best fabric for an abaya?", "Nida or a soft crepe is a good starting point for an everyday abaya with a fluid drape. Compare cotton or linen blends for warm weather. Check opacity in the colour you will use and review the fabric on a full-length sample."],
       ["Is nida better than crepe for abayas?", "Neither name guarantees a better result. Nida and crepe cover varied qualities, so compare the exact options for drape, opacity, surface, weight, seam behaviour, care and the product direction."],
       ["Which abaya fabrics need lining?", "The decision depends on the actual fabric, colour, stretch, garment construction and required coverage. Chiffon and other sheer qualities commonly need a lining or inner layer, but every proposed colour and material should be assessed as part of the finished garment."],
       ["How should fabric opacity be tested for modest wear?", "Review the intended colour and layer combination under daylight and relevant indoor light, both relaxed and under garment-level tension. Confirm the result on a representative full-length sample rather than relying only on a folded swatch."],
