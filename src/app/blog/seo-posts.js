@@ -20,7 +20,36 @@ const SEARCH_INTENTS={
 };
 const SEO_POST_DATA=[
 {...base,slug:"what-is-a-tech-pack",title:"What Is a Tech Pack? Complete Guide for Clothing Brands",description:"Learn what a clothing tech pack is, which pages it may include, how teams use and update it, and what it cannot replace during garment development.",image:"/images/techpack.jpeg",imageAlt:"Fashion tech pack pages with technical flats and garment specifications",readTime:"16 min read",category:T,primaryKeyword:"what is a tech pack",keywords:["fashion tech pack","clothing tech pack","garment tech pack","tech pack for clothing","production ready tech pack","apparel tech pack"],updatedDate:"2026-10-01",serviceHref:"/services/fashion-tech-packs",serviceLabel:"Professional fashion tech pack services",related:["how-to-create-a-tech-pack","tech-pack-example","bill-of-materials-fashion"]},
-{...base,slug:"how-to-create-a-tech-pack",title:"How to Create a Tech Pack for Clothing: 12 Steps",description:"Learn how to create a clothing tech pack in 12 steps, covering technical flats, measurements, BOM, artwork, sampling updates and factory handoff.",image:"/images/14.jpeg",imageAlt:"Clothing tech pack workflow with technical flats, measurements and material specifications",readTime:"16 min read",category:T,primaryKeyword:"how to create a tech pack",keywords:["how to create a clothing tech pack","how to create a fashion tech pack","how to make a tech pack","create a tech pack for apparel","clothing tech pack process"],date:"2026-10-08",updatedDate:"2026-11-29",schemaType:"HowTo",resourcePromo:{title:"Free manufacturer handoff checklist",description:"Use the 4-page checklist to review project inputs, release files, open decisions and supplier acknowledgement before sharing the pack.",href:"/resources/fashion-development-brief-checklist#manufacturer-handoff",label:"Open the free checklist"},serviceHref:"/services/fashion-tech-packs",serviceLabel:"Professional fashion tech pack development",related:["what-is-a-tech-pack","tech-pack-example","bill-of-materials-fashion"]},
+{
+  ...base,
+  slug: "how-to-create-a-tech-pack",
+  title: "How to Create a Tech Pack for Clothing: 12 Steps",
+  description: "Learn how to make a tech pack in 12 steps, from flats and a bill of materials to measurements, sample corrections and the final supplier handoff.",
+  image: "/images/14.jpeg",
+  imageAlt: "Clothing tech pack workflow with technical flats, measurements and material specifications",
+  readTime: "16 min read",
+  category: T,
+  primaryKeyword: "how to create a tech pack",
+  keywords: ["how to create a clothing tech pack", "how to create a fashion tech pack", "how to make a tech pack", "create a tech pack for apparel", "clothing tech pack process"],
+  date: "2026-10-08",
+  updatedDate: "2026-12-15",
+  schemaType: "HowTo",
+  resourcePromo: {
+    title: "Free manufacturer handoff checklist",
+    description: "Use the 4-page checklist to review project inputs, release files, open decisions and supplier acknowledgement before sharing the pack.",
+    href: "/resources/fashion-development-brief-checklist#manufacturer-handoff",
+    label: "Open the free checklist",
+  },
+  serviceHref: "/services/fashion-tech-packs",
+  serviceLabel: "Professional fashion tech pack development",
+  quoteCta: {
+    title: "Need help preparing your clothing tech pack?",
+    description: "Share the garment type, any design references and the drawings or measurements you have. We confirm the files, revisions and project scope before payment.",
+    href: "/contact?service=fashion-tech-packs#get-in-touch",
+    label: "Start a tech pack brief",
+  },
+  related: ["what-is-a-tech-pack", "tech-pack-example", "bill-of-materials-fashion"],
+},
 {...base,slug:"tech-pack-cost",title:"Fashion Tech Pack Cost: Pricing & Quote Checklist",description:"Learn what changes fashion tech pack cost and compare design, measurements, BOM, artwork, revisions, source files and quotation scope fairly.",image:"/images/14.jpeg",imageAlt:"Designer reviewing garment technical drawings and specifications",readTime:"14 min read",category:T,primaryKeyword:"tech pack cost",keywords:["fashion tech pack cost","tech pack price","clothing tech pack cost","tech pack designer cost"],updatedDate:"2026-09-17",serviceHref:"/pricing",serviceLabel:"View Zameett tech pack pricing",related:["what-is-a-tech-pack","tech-pack-example","prepare-design-for-manufacturer"]},
 {
   ...base,
