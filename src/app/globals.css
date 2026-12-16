@@ -3058,18 +3058,23 @@ body:not(.christmas-season) .christmas-hero-decor,body:not(.christmas-season) .c
 
 /* Mobile project contact shortcuts */
 .mobile-contact-bar{display:none}
-body.cookie-consent-open .mobile-contact-bar{display:none}
 @media(max-width:720px){
-  body.mobile-contact-bar-active{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
-  .mobile-contact-bar{
+  html{
+    --mobile-contact-clearance:calc(80px + env(safe-area-inset-bottom,0px));
+  }
+  html:has(body.mobile-contact-bar-active:not(.cookie-consent-open)){
+    scroll-padding-bottom:var(--mobile-contact-clearance);
+  }
+  body.mobile-contact-bar-active{padding-bottom:var(--mobile-contact-clearance)}
+  body.mobile-contact-bar-active:not(.cookie-consent-open) .mobile-site-actions{
     position:fixed;
     z-index:370;
     right:12px;
     bottom:calc(10px + env(safe-area-inset-bottom,0px));
     left:12px;
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);
-    gap:8px;
+    display:flex;
+    align-items:stretch;
+    gap:7px;
     padding:8px;
     border:1px solid rgba(201,169,110,.34);
     border-radius:15px;
@@ -3077,6 +3082,13 @@ body.cookie-consent-open .mobile-contact-bar{display:none}
     box-shadow:0 18px 46px rgba(35,5,20,.22);
     -webkit-backdrop-filter:blur(14px);
     backdrop-filter:blur(14px);
+  }
+  body.mobile-contact-bar-active:not(.cookie-consent-open) .mobile-contact-bar{
+    display:grid;
+    flex:1;
+    min-width:0;
+    grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+    gap:7px;
   }
   .mobile-contact-bar>a{
     display:inline-flex;
@@ -3093,7 +3105,20 @@ body.cookie-consent-open .mobile-contact-bar{display:none}
   .mobile-contact-primary{background:var(--burg);color:var(--gold-lt)}
   .mobile-contact-whatsapp{border:1px solid rgba(74,14,43,.2);background:var(--surface);color:var(--burg)}
   .mobile-contact-whatsapp svg{width:16px;height:16px;flex:0 0 auto}
-  .mobile-contact-bar ~ .cookie-settings-trigger{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .mobile-contact-bar ~ .cookie-settings-trigger{
+    position:static;
+    z-index:auto;
+    flex:0 0 clamp(70px,24%,112px);
+    padding:5px 6px;
+    border-radius:10px;
+    box-shadow:none;
+    font-size:10px;
+    letter-spacing:.045em;
+  }
+}
+@media(max-width:360px){
+  .mobile-contact-bar>a{gap:4px;letter-spacing:.045em}
+  .mobile-contact-whatsapp svg{width:14px;height:14px}
 }
 
 /* V2 mobile journey: keep every section crawlable while reducing vertical fatigue. */
