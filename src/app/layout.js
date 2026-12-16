@@ -67,8 +67,10 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Nav />
         <div id="main-content" tabIndex={-1}>{children}</div>
-        <MobileContactBar />
-        <CookieConsent />
+        <div className="mobile-site-actions">
+          <MobileContactBar />
+          <CookieConsent />
+        </div>
         <SiteChrome />
       </body>
     </html>
