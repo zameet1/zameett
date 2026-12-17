@@ -34,9 +34,14 @@ export default function MobileContactBar() {
 
   if (excluded) return null;
 
+  const serviceSlug = pathname.match(/^\/(?:services|solutions)\/([a-z0-9-]+)\/?$/)?.[1];
+  const briefHref = serviceSlug
+    ? `/contact?service=${serviceSlug}#get-in-touch`
+    : "/contact#get-in-touch";
+
   return (
     <aside className="mobile-contact-bar" aria-label="Quick project contact">
-      <Link className="mobile-contact-primary" href="/contact#get-in-touch">
+      <Link className="mobile-contact-primary" href={briefHref}>
         Start Your Brief <span aria-hidden="true">→</span>
       </Link>
       <TrackedContactLink
