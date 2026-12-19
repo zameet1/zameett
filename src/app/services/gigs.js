@@ -2,11 +2,11 @@
 export const GIGS = [
   {
     slug: "fashion-tech-packs",
-    updatedDate: "2026-12-12",
+    updatedDate: "2026-12-19",
     title: "Fashion Tech Pack Services & Technical Design",
     short: "Fashion Tech Packs",
-    tagline: "Fashion design and tech packs for UK and international brands. Give your manufacturer drawings, material lists and measurements for a quote or sample.",
-    metaDescription: "Fashion tech pack services for UK and international brands. Technical flats, measurements and a bill of materials for supplier review. Send your brief.",
+    tagline: "We create fashion tech packs for UK and international brands from sketches or reference images. Share the final PDF with your own manufacturer for quotes or sampling.",
+    metaDescription: "Custom tech pack design for clothing brands. Start with a sketch and get a PDF with technical drawings and measurements for your own manufacturer.",
     serviceValue: "Fashion Tech Pack & Technical Design",
     cover: "/services/abaya-3.jpeg",
     gallery: ["/services/abaya-3.webp", "/images/techpack.jpeg"],
