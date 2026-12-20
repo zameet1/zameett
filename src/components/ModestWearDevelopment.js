@@ -93,10 +93,27 @@ export default function ModestWearDevelopment() {
           <div className={`${styles.responsibilityActions} reveal`}><Link href="/supply-chain">Review supply chain & quality</Link><Link href="/how-it-works#workflow">See approval stages</Link></div>
         </div>
 
-        <div className={`${styles.quote} reveal`}>
-          <div><span>Project-specific quotation</span><h2>Your timeline and MOQ follow the approved scope.</h2></div>
-          <div><p>Send your styles, intended quantities, size and colour split, materials, embellishment, packaging, target date and destination. For UK projects, include the target city or region and intended delivery destination so sample, freight and import assumptions can be reviewed. We will confirm the scope before payment.</p><div><Link href="/services/fashion-tech-packs">Explore technical development</Link><Link href="/solutions/fashion-sampling-services">Explore sampling support</Link><Link href="/pricing">Review design pricing</Link><Link href="/portfolio">View selected work</Link><Link href="/contact?service=clothing-manufacturing#get-in-touch">Request a project review <span aria-hidden="true">&rarr;</span></Link></div></div>
-        </div>
+        <section className={`${styles.quote} reveal`} id="manufacturing-quote-brief" aria-labelledby="manufacturing-quote-title" tabIndex={-1}>
+          <div>
+            <span>Project-specific quotation</span>
+            <h2 id="manufacturing-quote-title">What to include in a manufacturing enquiry</h2>
+          </div>
+          <div>
+            <ul className={styles.quoteList}>
+              <li><strong>Product and stage.</strong> Send a sketch, reference or tech pack. Tell us where you are in development and list any fabric, trim or embellishment choices.</li>
+              <li><strong>Order details.</strong> Share estimated quantities per style and the size and colour split if known. Include any labelling and packaging requirements.</li>
+              <li><strong>Timing and destination.</strong> Include your target date and delivery country. For UK orders, add the city or region so we can review freight and import assumptions.</li>
+            </ul>
+            <p>Share the details you have. We confirm scope, timing and any production MOQ before payment.</p>
+            <div>
+              <Link className={styles.quotePrimary} href="/contact?service=clothing-manufacturing#get-in-touch">Request a project review <span aria-hidden="true">&rarr;</span></Link>
+              <Link href="/services/fashion-tech-packs">Explore technical development</Link>
+              <Link href="/solutions/fashion-sampling-services">Explore sampling support</Link>
+              <Link href="/pricing">Review design pricing</Link>
+              <Link href="/portfolio">View selected work</Link>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );

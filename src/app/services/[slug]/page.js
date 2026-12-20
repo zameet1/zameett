@@ -174,6 +174,12 @@ export default async function GigPage({ params }) {
       )}
       <ul className="gig-highlights">{gig.list.slice(0, 4).map((item) => <li key={item}>{item}</li>)}</ul>
       {gig.slug !== "fashion-tech-packs" && serviceActions}
+      {gig.slug === "clothing-manufacturing" && (
+        <p className={styles.detailExample}>
+          Start with your styles, estimated quantities and delivery destination.{" "}
+          <a href="#manufacturing-quote-brief">See what to include for a quote</a>.
+        </p>
+      )}
       {gig.pdf && <a className="gig-pdf-dl" href={gig.pdf} download>&#8681; Download portfolio (PDF)</a>}
     </div>
   );
