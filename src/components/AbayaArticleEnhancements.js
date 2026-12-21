@@ -92,7 +92,7 @@ function CostAnswer() {
   const maximum = Math.max(...examples.map((item) => item.exFactoryUsdTo));
   return (
     <AnswerPanel title="How much does abaya manufacturing cost?">
-      The owner-confirmed Zameett guide examples below range from {money(minimum)} to {money(maximum)} ex-factory, but they are not a universal rate. Each row has a different garment, material, embellishment and quantity assumption, so a current project still needs its own written quotation.
+      The examples below range from {money(minimum)} to {money(maximum)} ex-factory. Each uses a different garment, fabric, embellishment and quantity. Ask for a written quote based on your own brief.
     </AnswerPanel>
   );
 }
@@ -102,7 +102,7 @@ function MoqAnswer() {
   if (perStyle == null && perColour == null) {
     return (
       <AnswerPanel title="What is the minimum order for an abaya?">
-        Zameett does not advertise one unverified minimum. The applicable MOQ is confirmed for the garment, fabric, colour, embellishment, trims, packaging, size mix and suppliers after the actual brief is reviewed.
+        Send the quantity you want for each style and colour, including the size split. We check the garment, fabric, colour, embellishment, trims and packaging with the relevant suppliers and confirm the project-specific MOQ before payment.
       </AnswerPanel>
     );
   }
@@ -113,7 +113,7 @@ function MoqAnswer() {
   ].filter(Boolean);
   return (
     <AnswerPanel title="What is the minimum order for an abaya?">
-      The owner-confirmed guide minimum is {parts.join(" and ")}. This remains subject to the exact fabric, colour, embellishment, trims, packaging, size mix and supplier route stated in the quotation.
+      The guide minimum is {parts.join(" and ")}. Your garment, fabric, colour, embellishment, trims, packaging, size mix and suppliers determine the MOQ in your quotation.
     </AnswerPanel>
   );
 }
@@ -137,18 +137,18 @@ function MeasurementDetail() {
         <Link className="btn btn-gold" href="/resources/abaya-measurement-spec-template">Open the free template &rarr;</Link>
       </div>
       <div className={styles.assetEvidence}>
-        <h3>{publishableAssets.length ? "Permission-cleared abaya technical references" : "Real project pages are waiting for publication permission"}</h3>
+        <h3>{publishableAssets.length ? "Abaya tech pack details shared with permission" : "How to fill in A06 for an adjustable cuff"}</h3>
         {publishableAssets.length ? (
           <div className={styles.assetGrid}>
             {publishableAssets.map((asset, index) => (
               <figure key={asset}>
                 <div><CoverImage src={asset} alt={`Permission-cleared abaya technical-document reference ${index + 1}`} sizes="(max-width: 760px) 100vw, 33vw" /></div>
-                <figcaption>Owner-confirmed abaya technical-document reference {index + 1}; private project information is not expanded.</figcaption>
+                <figcaption>Abaya technical detail {index + 1}</figcaption>
               </figure>
             ))}
           </div>
         ) : (
-          <p>The guide uses a schematic measurement method and general practice. A real annotated flat, measurement-spec page, bill-of-materials page and embellishment-placement page will be added only after the owner supplies files cleared for publication.</p>
+          <p>For a cuff with two snap settings, fasten the inner snap and lay the sleeve flat. Measure straight across the finished opening without stretching it. Repeat with the outer snap. Record each width on its own row and name the snap setting so the sample maker can repeat the check. <Link href="/solutions/abaya-tech-pack-designer#abaya-cuff-example">See the cuff measurement drawing →</Link></p>
         )}
         {/* TODO(owner): supply a permission-cleared annotated abaya flat, measurement-spec page, BOM page and embellishment-placement page. */}
       </div>
@@ -174,8 +174,8 @@ function CostDetail() {
       </ResponsiveTable>
       {examples.length > 0 && <>
         <h3 className={styles.subheading}>Recent guide figures from Zameett projects</h3>
-        <p>Owner-confirmed guide figures as of {ABAYA_FACTS.asOf}. They show the stated assumptions only and are not a current quotation.</p>
-        <ResponsiveTable ariaLabel="Owner-confirmed Zameett abaya manufacturing guide figures">
+        <p>These figures reflect the specifications shown as of {ABAYA_FACTS.asOf}. Request a current quote for your own design.</p>
+        <ResponsiveTable ariaLabel="Zameett abaya manufacturing cost examples">
           <thead><tr><th scope="col">Garment</th><th scope="col">Fabric</th><th scope="col">Embellishment</th><th scope="col">Quantity</th><th scope="col">Ex-factory guide range</th></tr></thead>
           <tbody>{examples.map((item) => <tr key={`${item.description}-${item.quantity}`}><th scope="row">{item.description}</th><td>{item.fabric || "Not stated"}</td><td>{item.embellishment || "Not stated"}</td><td>{item.quantity}</td><td>{money(item.exFactoryUsdFrom)}–{money(item.exFactoryUsdTo)}</td></tr>)}</tbody>
         </ResponsiveTable>

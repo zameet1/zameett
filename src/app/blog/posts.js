@@ -46,7 +46,7 @@ const LEGACY_POSTS = [
     image: "/services/abaya-3.jpeg",
     imageAlt: "Illustrative abaya technical flats, specifications and measurement table",
     readTime: "15 min read",
-    updatedDate: "2026-12-13",
+    updatedDate: "2026-12-21",
     serviceHref: "/solutions/abaya-tech-pack-designer",
     serviceLabel: "Abaya tech pack design services",
     related: ["tech-pack-example", "bill-of-materials-fashion", "types-of-garment-samples"],

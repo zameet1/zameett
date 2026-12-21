@@ -1,5 +1,5 @@
 import { sendHostingerMail } from "@/lib/hostingerMail";
-import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
+import { briefSourceGroup } from "@/lib/briefLinks";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -62,7 +62,7 @@ export async function POST(request) {
   if (clean(formData.get("Website"))) return Response.json({ success: true, accepted: false });
 
   const fields = Object.fromEntries(FIELD_NAMES.map((name) => [name, clean(formData.get(name))]));
-  if (fields["Enquiry Source Page"] && !ABAYA_CLUSTER_PATHS.has(fields["Enquiry Source Page"])) {
+  if (fields["Enquiry Source Page"] && !briefSourceGroup(fields["Enquiry Source Page"])) {
     fields["Enquiry Source Page"] = "";
   }
   const missing = REQUIRED_FIELDS.filter((name) => !fields[name]);

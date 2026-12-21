@@ -12,7 +12,7 @@ import AbayaClusterLinks from "@/components/AbayaClusterLinks";
 import SamplingStageGuide from "@/components/SamplingStageGuide";
 import { getPackagesByCategory } from "@/data/pricing";
 import ABAYA_FACTS from "@/data/abayaFacts";
-import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
+import { briefHref } from "@/lib/briefLinks";
 import { ORGANIZATION_ID, createPageMetadata } from "@/lib/seo";
 import { SOLUTIONS, getSolution } from "../solutions";
 
@@ -103,15 +103,13 @@ export default async function SolutionPage({ params }) {
   };
 
   const solutionPath = `/solutions/${solution.slug}`;
-  const quoteHref = ABAYA_CLUSTER_PATHS.has(solutionPath)
-    ? `/contact?service=${solution.slug}&source_page=${encodeURIComponent(solutionPath)}#get-in-touch`
-    : `/contact?service=${solution.slug}#get-in-touch`;
+  const quoteHref = briefHref(solutionPath);
   const titleLead = solution.title.slice(0, -solution.titleAccent.length);
   const isAbayaTechPack = solution.slug === "abaya-tech-pack-designer";
   const isAbayaManufacturer = solution.slug === "abaya-manufacturer-pakistan";
   const techPackTurnaround = ABAYA_FACTS.techPack?.turnaroundDays;
   const heroAnswer = isAbayaTechPack
-    ? `An abaya tech pack translates an approved modest-wear concept into technical flats, construction notes, measurement specifications, materials, colourways and artwork placement for supplier quotation or sampling. Zameett develops this documentation for abaya and modest-fashion brands, with published packages${solutionStartingPrice !== null ? ` from $${solutionStartingPrice} USD` : " available"} and the exact pages, files and revisions confirmed before payment.`
+    ? `Send a sketch or reference photo. We turn your abaya design into technical drawings, measurements and construction notes your supplier can use to quote or sample the style. Packages${solutionStartingPrice !== null ? ` start at $${solutionStartingPrice} USD` : " are available"}. We confirm the pages, files, revisions and price before payment.`
     : `${solution.description} ${solutionStartingPrice !== null
       ? `Published packages start at $${solutionStartingPrice} USD, with deliverables, revisions and the package-specific schedule confirmed before payment.`
       : "Deliverables, timing, price and any physical-production MOQ are confirmed for the reviewed project before payment."}`;
@@ -159,7 +157,9 @@ export default async function SolutionPage({ params }) {
               </p>
               <div className="intent-actions">
                 <Link href={quoteHref} className="btn btn-gold">Request a Project Review &rarr;</Link>
-                <a href="#solution-overview" className="btn btn-outline-ivory">Explore the Service</a>
+                <a href={isAbayaTechPack ? "#abaya-cuff-example" : "#solution-overview"} className="btn btn-outline-ivory">
+                  {isAbayaTechPack ? "See a cuff example" : "Explore the Service"}
+                </a>
               </div>
               <div className="intent-trust" aria-label="Service commitments">
                 {(solution.trustPoints || ["Project-specific scope", "Documented approvals", "Worldwide enquiries"]).map((item) => <span key={item}>{item}</span>)}
@@ -183,13 +183,13 @@ export default async function SolutionPage({ params }) {
               <p className="s-body">{solution.fit}</p>
             </div>
             <dl className="intent-facts" aria-label="Service key facts">
-              <div className="reveal"><dt>Estimated timeline</dt><dd>{isAbayaTechPack ? (techPackTurnaround != null ? `Owner-confirmed guide: ${techPackTurnaround} days. The package-specific schedule is confirmed before payment.` : "The package-specific schedule is confirmed from the agreed pages, style complexity, inputs and review route before payment.") : solution.timeline}</dd></div>
+              <div className="reveal"><dt>Estimated timeline</dt><dd>{isAbayaTechPack ? (techPackTurnaround != null ? `Allow around ${techPackTurnaround} days. We confirm your schedule before payment.` : "We confirm timing before payment based on your design, available references, required pages and review rounds.") : solution.timeline}</dd></div>
               <div className="reveal"><dt>MOQ information</dt><dd>{solution.moq}</dd></div>
               <div className="reveal"><dt>Pricing approach</dt><dd>{solutionStartingPrice !== null ? `Published packages start at $${solutionStartingPrice} USD, with scope confirmed before payment.` : solution.pricing || "Custom work is priced from the approved scope, not a generic package that hides material or production variables."}<a className="intent-fact-link" href="#service-pricing">{solutionStartingPrice !== null ? "View related packages" : "Review the quote route"} →</a></dd></div>
             </dl>
           </div>
         </section>
-        {solution.slug === "abaya-tech-pack-designer" && <AbayaTechPackAuthority />}
+        {isAbayaTechPack && <AbayaTechPackAuthority quoteHref={quoteHref} />}
         {isAbayaManufacturer && <div className="inner"><AbayaFactsBox include={["moq", "sampling", "bulkLeadTimeWeeks", "sizeRange", "fabrics", "shipping"]} /></div>}
         {isAbayaManufacturer && <AbayaManufacturingAuthority />}
         {solution.slug === "fashion-sampling-services" && <SamplingStageGuide />}

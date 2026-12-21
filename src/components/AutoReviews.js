@@ -5,14 +5,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 const EVIDENCE_LINKS = [
-  { label: "Published work", title: "Portfolio references", text: "Review 14 selected references with a stated work type, Zameett role and evidence standard.", href: "/portfolio#portfolio-gallery", cta: "Inspect the portfolio" },
-  { label: "Commercial scope", title: "Pricing and deliverables", text: "Compare published starting prices, files, revision rounds, timing assumptions and exclusions.", href: "/pricing", cta: "Compare the scope" },
-  { label: "Approval route", title: "Development workflow", text: "Follow the documented route from brief and proposal through development, approval and handover.", href: "/how-it-works#workflow", cta: "Review the workflow" },
-  { label: "Production controls", title: "Supply chain and quality", text: "See how supplier responsibilities, checkpoints and project-specific production decisions are recorded.", href: "/supply-chain", cta: "View the controls" },
+  { label: "People", title: "Who leads the studio?", text: "Zameet Mubashir leads fashion design. Ahad Mubashir oversees operations and project coordination.", href: "/about/founders", cta: "Meet the co-founders" },
+  { label: "Pricing", title: "What’s included?", text: "Compare prices, file formats and revisions. We confirm the scope and fee before you pay.", href: "/pricing", cta: "Compare packages" },
+  { label: "Process", title: "What do I approve?", text: "See when you can review designs, request changes and approve the final files or sample.", href: "/how-it-works#workflow", cta: "See the steps" },
+  { label: "Production", title: "Who checks quality?", text: "See what Zameett and suppliers check before bulk production and dispatch.", href: "/supply-chain", cta: "View quality checks" },
 ];
 
+function hasRating(value) {
+  return Number.isFinite(value) && value >= 1 && value <= 5;
+}
+
 function stars(rating) {
-  const filled = Math.max(1, Math.min(5, Math.round(rating || 5)));
+  const filled = Math.round(rating);
   return `${"★".repeat(filled)}${"☆".repeat(5 - filled)}`;
 }
 
@@ -65,8 +69,7 @@ export default function AutoReviews() {
     track.scrollBy({ left: direction * distance, behavior: "smooth" });
   }
 
-  if (!liveReviews.length) return <>
-    <p className="t-rating">Review the work, scope, workflow and production controls before you decide.</p>
+  if (!liveReviews.length) return (
     <div className="trust-evidence-grid reveal">
       {EVIDENCE_LINKS.map((item, index) => <Link className="trust-evidence-card" href={item.href} key={item.title}>
         <span>{String(index + 1).padStart(2, "0")} · {item.label}</span>
@@ -75,10 +78,13 @@ export default function AutoReviews() {
         <b>{item.cta} →</b>
       </Link>)}
     </div>
-  </>;
+  );
 
   return <>
-    <p className="t-rating">★ {googleData.rating?.toFixed(1) || "5.0"} Google rating · {liveReviews.length} sourced reviews</p>
+    <p className="t-rating">
+      {hasRating(googleData.rating) && <>★ {googleData.rating.toFixed(1)} out of 5 · </>}
+      Reviews from Google
+    </p>
     <div className="review-carousel">
       <div className="review-carousel-toolbar">
         <span>Swipe or use the arrows</span>
@@ -91,7 +97,7 @@ export default function AutoReviews() {
         {liveReviews.map((review) => {
           return <article className="t-card" key={review.id}>
             {review.photoUri && <img className="google-review-avatar" src={review.photoUri} alt="" referrerPolicy="no-referrer" />}
-            <div className="t-stars" aria-label={`${review.rating} out of 5 stars`}>{stars(review.rating)}</div>
+            {hasRating(review.rating) && <div className="t-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>{stars(review.rating)}</div>}
             <p>“{review.text}”</p>
             <div className="t-name">{review.name}</div>
             <div className="t-role">{review.relativeTime || "Google review"}</div>

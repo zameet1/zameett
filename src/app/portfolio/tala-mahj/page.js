@@ -4,6 +4,7 @@ import CoverImage from "@/components/CoverImage";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { TALA_MAHJ_REFERENCE } from "@/data/caseStudies";
+import { briefHref } from "@/lib/briefLinks";
 import {
   ORGANIZATION_ID,
   SITE_URL,
@@ -16,9 +17,8 @@ const reference = TALA_MAHJ_REFERENCE;
 const displayedImages = [reference.heroImage, ...reference.gallery];
 
 export const metadata = createPageMetadata({
-  title: "Tala Luxury Mahjong Textile Portfolio Reference",
-  description:
-    "Explore a client-approved Tala luxury mahjong textile portfolio feature with five protected, watermarked visuals and clear evidence boundaries.",
+  title: reference.title,
+  description: reference.description,
   path: reference.path,
   image: {
     url: reference.heroImage.src,
@@ -36,7 +36,7 @@ const referenceSchema = {
   name: reference.title,
   description: reference.description,
   inLanguage: "en-GB",
-  dateModified: "2026-10-29",
+  dateModified: "2026-12-21",
   isPartOf: {
     "@type": "CollectionPage",
     "@id": `${SITE_URL}/portfolio#webpage`,
@@ -95,21 +95,16 @@ export default function TalaMahjPortfolioPage() {
               </p>
               <p className={styles.eyebrow}>{reference.eyebrow}</p>
               <h1>
-                Tala—luxury mahjong <em>textile reference.</em>
+                Tala’s mahjong <em>mat prints.</em>
               </h1>
               <p className={styles.intro}>{reference.description}</p>
-              <div className={styles.heroMeta} aria-label="Portfolio evidence">
-                <span>Client permission</span>
-                <span>Five approved visuals</span>
-                <span>Protected imagery</span>
-              </div>
               <div className={styles.heroActions}>
                 <a className="btn btn-gold" href="#published-visuals">
-                  View published visuals <span aria-hidden="true">↓</span>
+                  View the gallery <span aria-hidden="true">↓</span>
                 </a>
                 <Link
                   className="btn btn-outline-ivory"
-                  href="/contact?service=custom-textile-patterns#get-in-touch"
+                  href={briefHref(reference.path)}
                 >
                   Discuss a textile project
                 </Link>
@@ -129,46 +124,11 @@ export default function TalaMahjPortfolioPage() {
               />
               <figcaption>
                 <span>{reference.heroImage.title}</span>
-                <strong>Client-approved display</strong>
+                <strong>Shared with permission</strong>
               </figcaption>
             </figure>
           </div>
         </header>
-
-        <section className={styles.evidenceSection} aria-labelledby="verified-evidence">
-          <div className={`inner ${styles.evidenceGrid}`}>
-            <div className="reveal">
-              <p className="s-tag">Verified Evidence</p>
-              <h2 className="s-title" id="verified-evidence">
-                Clear proof, <em>careful claims.</em>
-              </h2>
-              <p className={styles.sectionIntro}>
-                This feature records a real, permission-cleared client reference while
-                keeping private commercial details out of the public page.
-              </p>
-            </div>
-            <div className={styles.factGrid}>
-              <article className="reveal">
-                <span>01</span>
-                <h3>Named client</h3>
-                <p>
-                  Tala is identified by name with client approval. Direct profile,
-                  post and contact links are intentionally not published.
-                </p>
-              </article>
-              <article className="reveal">
-                <span>02</span>
-                <h3>Client permission</h3>
-                <p>{reference.permissionNote}</p>
-              </article>
-              <article className="reveal">
-                <span>03</span>
-                <h3>Evidence boundary</h3>
-                <p>{reference.scopeNote}</p>
-              </article>
-            </div>
-          </div>
-        </section>
 
         <section
           className={styles.visualSection}
@@ -178,14 +138,13 @@ export default function TalaMahjPortfolioPage() {
           <div className="inner">
             <div className={styles.sectionHeader}>
               <div>
-                <p className="s-tag">Published Visual Set</p>
+                <p className="s-tag">Tala gallery</p>
                 <h2 className="s-title" id="published-visuals-heading">
-                  Pattern direction <em>in use.</em>
+                  Patterns <em>in play.</em>
                 </h2>
               </div>
-              <p>
-                Only lower-resolution, permanently watermarked web derivatives are
-                stored on Zameett. Original files are not offered for download.
+              <p id="verified-evidence">
+                {reference.permissionNote} {reference.scopeNote}
               </p>
             </div>
 
@@ -199,18 +158,14 @@ export default function TalaMahjPortfolioPage() {
                       width={image.width}
                       height={image.height}
                       fill={false}
-                      sizes="(max-width: 700px) 100vw, 42vw"
-                      style={{ height: "100%" }}
+                      sizes="(max-width: 800px) 100vw, 42vw"
                       draggable={false}
                     />
                   </div>
                   <figcaption>
-                    <span>{image.publishedDate}</span>
+                    <span>{image.videoStill && "Video still · "}{image.publishedDate}</span>
                     <h3>{image.title}</h3>
                     <p>{image.caption}</p>
-                    <strong className={styles.displayNote}>
-                      Client-approved portfolio display
-                    </strong>
                   </figcaption>
                 </figure>
               ))}
@@ -222,39 +177,40 @@ export default function TalaMahjPortfolioPage() {
           <div className="inner">
             <div className={styles.sectionHeader}>
               <div>
-                <p className="s-tag">Portfolio Record</p>
+                <p className="s-tag">Your print brief</p>
                 <h2 className="s-title" id="portfolio-record-heading">
-                  Client proof, <em>protected carefully.</em>
+                  What should your <em>print do?</em>
                 </h2>
               </div>
               <p>
-                The visual evidence remains inspectable on this page while direct client
-                contact routes and private commercial details stay unpublished.
+                A sketch or a few notes can explain how a pattern should work on
+                your product. Start with these three decisions.
               </p>
             </div>
             <div className={styles.sourceGrid}>
-              <article>
-                <span>Permission</span>
-                <h3>Client-approved display</h3>
+              <article className="reveal">
+                <span>01 · Scale</span>
+                <h3>How big is the motif?</h3>
                 <p>
-                  Zameett recorded the client&apos;s approval to include this named
-                  project reference in the portfolio.
+                  Share the product dimensions. Mark the size of one flower or
+                  the space between two lines, even roughly.
                 </p>
               </article>
-              <article>
-                <span>Evidence</span>
-                <h3>Five supplied visuals</h3>
+              <article className="reveal">
+                <span>02 · Placement</span>
+                <h3>Where does it sit?</h3>
                 <p>
-                  All five supplied visual references are represented as protected,
-                  permanently watermarked web derivatives.
+                  Mark any borders, seams or areas to leave clear. A border
+                  that turns a corner needs a different layout from a repeat
+                  that runs across the fabric.
                 </p>
               </article>
-              <article>
-                <span>Protection</span>
-                <h3>Direct links withheld</h3>
+              <article className="reveal">
+                <span>03 · Colour</span>
+                <h3>What sits beside it?</h3>
                 <p>
-                  Client account, post and contact links are intentionally omitted
-                  while the Tala name remains visible as approved proof.
+                  Show us the trims, accessories or other pieces in the range.
+                  Tell us which colours should match and which should stand out.
                 </p>
               </article>
             </div>
@@ -264,24 +220,23 @@ export default function TalaMahjPortfolioPage() {
         <section className={styles.nextSection} aria-labelledby="related-textile-support">
           <div className={`inner ${styles.nextGrid}`}>
             <div>
-              <p className="s-tag">Relevant Zameett Support</p>
+              <p className="s-tag">Textile print design</p>
               <h2 className="s-title" id="related-textile-support">
-                Building a print-led <em>product collection?</em>
+                Planning your <em>own print?</em>
               </h2>
               <p className={styles.nextCopy}>
-                Explore Zameett&apos;s current textile artwork scope, production-preparation
-                guidance and project process. These links describe Zameett&apos;s published
-                services; they do not expand the private Tala project scope.
+                Send what you have so far. We’ll confirm the artwork, file formats,
+                revisions, timing and price with you before payment.
               </p>
               <div className={styles.nextActions}>
-                <Link className="btn btn-burg" href="/services/custom-textile-patterns">
-                  Explore textile print design
-                </Link>
                 <Link
-                  className="btn btn-outline"
-                  href="/contact?service=custom-textile-patterns#get-in-touch"
+                  className="btn btn-burg"
+                  href={briefHref(reference.path)}
                 >
-                  Send your brief
+                  Send a print brief
+                </Link>
+                <Link className="btn btn-outline" href="/services/custom-textile-patterns">
+                  Explore textile print design
                 </Link>
               </div>
             </div>
@@ -298,12 +253,12 @@ export default function TalaMahjPortfolioPage() {
               </Link>
               <Link href="/how-it-works">
                 <span>Process</span>
-                <strong>Review the Zameett development workflow</strong>
+                <strong>How we work from brief to handover</strong>
                 <b aria-hidden="true">→</b>
               </Link>
               <Link href="/portfolio">
                 <span>Portfolio</span>
-                <strong>Return to all selected development work</strong>
+                <strong>See more projects</strong>
                 <b aria-hidden="true">→</b>
               </Link>
             </nav>

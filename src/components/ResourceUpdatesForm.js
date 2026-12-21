@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { trackAnalyticsEvent } from "@/lib/analytics";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function ResourceUpdatesForm({ resource = "abaya_measurement_spec_template" }) {
   const [status, setStatus] = useState("idle");
@@ -10,26 +11,23 @@ export default function ResourceUpdatesForm({ resource = "abaya_measurement_spec
 
   async function submit(event) {
     event.preventDefault();
+    const form = event.currentTarget;
     setStatus("submitting");
     setMessage("");
+    let accepted;
     try {
-      const formData = new FormData(event.currentTarget);
+      const formData = new FormData(form);
       formData.set("Resource", resource);
-      const response = await fetch("/api/resource-updates", {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Your request could not be saved.");
-      event.currentTarget.reset();
-      setStatus("success");
-      setMessage("Thank you. Your resource-update request has been recorded.");
-      trackAnalyticsEvent("sign_up", { method: "resource_updates", resource });
+      accepted = await submitEnquiry("/api/resource-updates", formData);
     } catch (error) {
       setStatus("error");
       setMessage(error.message || "Please email hello@zameett.com to request updates.");
+      return;
     }
+    form.reset();
+    setStatus("success");
+    setMessage("Thank you. Your resource-update request has been recorded.");
+    if (accepted) trackAnalyticsEvent("sign_up", { method: "resource_updates", resource });
   }
 
   return (

@@ -59,3 +59,28 @@
 @media(max-width:760px){.briefGrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.section{padding:62px 20px}.heading h2{max-width:100%;font-size:clamp(37px,10.5vw,46px)}.heading>p,.briefHeading>p{font-size:13px;line-height:1.75}.decisionGrid,.guideGrid,.assetGrid{grid-template-columns:minmax(0,1fr)}.decisionCard{min-height:0;padding:25px 22px}.decisionCard h3{margin-top:20px}.pageGuideHeading h2{max-width:100%;font-size:35px}.tableScroll th,.tableScroll td{padding:13px}.handoff{gap:25px;padding:29px 22px;border-radius:15px}.handoff h2{max-width:100%;font-size:36px}.handoffCopy>div{gap:9px}.brief{margin-top:60px}.briefHeading h2{max-width:100%;font-size:35px}.briefCard{padding:23px 21px}.nextRoutes{display:grid}.nextRoutes a{justify-content:center;text-align:center}.guides{margin-top:60px;padding-top:44px}.guideCard{min-height:170px;padding:23px 21px}}
 @media(prefers-reduced-motion:reduce){.decisionCard,.decisionCard::after,.handoffCopy a,.nextRoutes a,.guideCard{transition:none!important;transform:none!important}}
+.example {
+  display: grid;
+  grid-template-columns: minmax(260px, .9fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 74px);
+  padding: clamp(20px, 4vw, 48px);
+  margin-bottom: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  color: var(--burg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.example figure { margin: 0; text-align: center; }
+.example svg { display: block; width: min(100%, 440px); margin: 0 auto; }
+.example figcaption { font-size: 13px; color: var(--muted); }
+.example h2 { margin: 0; font: 600 clamp(32px, 3.5vw, 46px)/1.04 var(--font-cormorant), serif; text-wrap: balance; }
+.example dl { margin: 22px 0 8px; font-size: 15px; line-height: 1.55; }
+.example dt { margin-top: 14px; font-weight: 600; }
+.example dd { margin: 2px 0 0; color: var(--ink); }
+.example a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--burg); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .example { grid-template-columns: minmax(0, 1fr); }
+  .example svg { max-width: 320px; }
+}

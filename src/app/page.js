@@ -6,8 +6,10 @@ import WorkShowcase from "@/components/WorkShowcase";
 import ProjectBriefPanel from "@/components/ProjectBriefPanel";
 import HomePricingHighlight from "@/components/HomePricingHighlight";
 import ChristmasHeroDecor from "@/components/ChristmasHeroDecor";
+import { TALA_MAHJ_REFERENCE } from "@/data/caseStudies";
 import { CHRISTMAS_DECOR_ENABLED } from "@/lib/siteFlags";
 import { createPageMetadata } from "@/lib/seo";
+import trust from "./homeTrust.module.css";
 
 const homeTitle = "Fashion Design, Tech Packs & Modest Wear | Zameett";
 const homeDescription = "Fashion design, technical drawings, tech packs, textile print design and specialist modest-wear support for UK and international clothing brands.";
@@ -42,6 +44,7 @@ const CLIENT_ROUTES = [
 
 
 export default function HomePage() {
+  const talaPreview = TALA_MAHJ_REFERENCE.gallery[0];
   return (
     <>
       <main className="home">
@@ -108,9 +111,47 @@ export default function HomePage() {
           </div><div className="sig-foot reveal"><Link href="/how-it-works#workflow" className="btn btn-outline">View the complete workflow →</Link></div>
         </div></section>
 
-        <section className="testimonials home-testimonials"><div className="inner"><div className="t-head reveal"><p className="s-tag">Trust & Evidence</p><h2 className="s-title">Start with proof <em>you can inspect.</em></h2></div><AutoReviews /></div></section>
+        <section className="testimonials home-testimonials" aria-labelledby="home-trust-title">
+          <div className="inner">
+            <div className={`${trust.header} reveal`}>
+              <div>
+                <p className="s-tag">Before you enquire</p>
+                <h2 className="s-title" id="home-trust-title">Get to know <em>Zameett.</em></h2>
+              </div>
+              <Link href={TALA_MAHJ_REFERENCE.path} className={trust.feature}>
+                <CoverImage
+                  src={talaPreview.src}
+                  alt={talaPreview.alt}
+                  width={talaPreview.width}
+                  height={talaPreview.height}
+                  sizes="96px"
+                  fill={false}
+                  draggable={false}
+                />
+                <span>
+                  Client portfolio · Textile prints
+                  <strong>Tala’s mahjong mats</strong>
+                  View the gallery <b aria-hidden="true">→</b>
+                </span>
+              </Link>
+            </div>
+            <AutoReviews />
+          </div>
+        </section>
 
-        <section className="contact-section home-quote" id="get-a-quote"><div className="inner"><div className="home-quote-intro reveal"><p className="s-tag">Start Your Project</p><h2 className="s-title">Send a clear brief.<br /><em>Receive a scoped next step.</em></h2><p className="s-body">Use the same secure three-step brief as our Get a Quote page. We aim to respond within one business day; MOQ, delivery and production options are confirmed for the product and destination.</p><div className="home-quote-assurances" aria-label="Project enquiry assurances"><span>No first-call commitment</span><span>Files stay private</span><span>Worldwide enquiries</span></div></div><ProjectBriefPanel /></div></section>
+        <section className="contact-section home-quote" id="get-a-quote">
+          <div className="inner">
+            <div className="home-quote-intro reveal">
+              <p className="s-tag">Start your project</p>
+              <h2 className="s-title">What would you like <em>to make?</em></h2>
+              <p className="s-body">A sketch, a reference photo or a few notes are enough to start. We aim to reply within one business day and confirm your scope, fee and timing in writing before payment.</p>
+              <div className="home-quote-assurances" aria-label="Project enquiry assurances">
+                <span>No first-call commitment</span><span>Files stay private</span><span>Worldwide enquiries</span>
+              </div>
+            </div>
+            <ProjectBriefPanel />
+          </div>
+        </section>
       </main>
       <Footer />
     </>

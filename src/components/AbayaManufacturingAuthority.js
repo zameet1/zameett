@@ -7,7 +7,7 @@ const processSections = [
   ["MOQ and quantity structure", "The quotation should identify whether a minimum applies to the order, style, fabric, colour, motif, trim, label or packaging component. The accepted size-colour matrix is recorded rather than inferred from one headline total."],
   ["Sampling before bulk", "A relevant physical sample and current written specification should be approved before any separate bulk route. The approval records the garment, materials, measurements, workmanship and any open conditions it actually proves."],
   ["Quality checkpoints", "Checks are matched to the product risk and approved reference. They can cover incoming materials, measurements, construction, embellishment, finishing, labelling, packing and the written disposition of a non-conformance."],
-  ["Shipping and handover", "The proposal states the delivery basis, packing route, dispatch evidence and the responsibilities of the brand, supplier, freight parties and importer. Transit is not published until a route is owner-confirmed."],
+  ["Shipping and handover", "Share the destination and the date you need the garments in hand. Ask which costs the quote covers, who books freight and who handles the import. Check the dispatch date separately from the estimated arrival date."],
 ];
 
 const responsibilities = [
@@ -43,13 +43,13 @@ export default function AbayaManufacturingAuthority() {
             <p className={styles.eyebrow}>Abaya manufacturing questions answered</p>
             <h2 id="abaya-manufacturing-specifics-title">What is reviewed before an abaya production quote?</h2>
           </div>
-          <p>Product, materials, quantity, sampling, approvals and supplier responsibilities are reviewed together. Zameett does not claim one universal MOQ, price, lead time or in-house route for every garment.</p>
+          <p>Send your design and quantities by style and colour. We check fabric, embellishment, trims and packaging with the relevant suppliers, then confirm the project-specific MOQ, sample scope, price and timing before payment.</p>
         </div>
 
         <div className={styles.scopeGrid}>
-          <article className="reveal"><span>Garment types developed</span><h3>{displayList(ABAYA_FACTS.garmentTypes, "Abaya and modest-wear project scope is confirmed from the actual brief.")}</h3><p>Only owner-confirmed adjacent garment types will be published here.</p></article>
-          <article className="reveal"><span>Fabrics and embellishment</span><h3>{displayList(ABAYA_FACTS.fabrics, "Fabric and lining are selected for the approved silhouette, coverage, drape and finish.")}</h3><p>Embroidery, beadwork, print or another specialist process is sampled and assigned to the stated supplier route.</p></article>
-          <article className="reveal"><span>Location</span><h3>{ABAYA_FACTS.location || "Pakistan-based project review"}</h3><p>{ABAYA_FACTS.location ? `The owner has confirmed ${ABAYA_FACTS.location} for publication.` : "A city will not be claimed on this page until the owner confirms it for the manufacturing route."}</p></article>
+          <article className="reveal"><span>Garment</span><h3>{displayList(ABAYA_FACTS.garmentTypes, "Abaya style and fit")}</h3><p>Show the front opening, sleeve shape and hem length. Tell us what the wearer will layer underneath so we can review ease and coverage.</p></article>
+          <article className="reveal"><span>Materials</span><h3>{displayList(ABAYA_FACTS.fabrics, "Fabric, lining and finish")}</h3><p>A fabric reference helps us assess drape and opacity. For embroidery or beadwork, mark the placement and approximate size on your sketch.</p></article>
+          <article className="reveal"><span>Project coordination</span><h3>{ABAYA_FACTS.location || "Based in Pakistan"}</h3><p>Your proposal identifies the work Zameett will handle and any tasks assigned to suppliers. You can review those responsibilities before payment.</p></article>
         </div>
 
         <div className={styles.processGrid}>
@@ -57,14 +57,14 @@ export default function AbayaManufacturingAuthority() {
         </div>
 
         {shipping.length > 0 && <div className={styles.shipping} aria-labelledby="shipping-routes-title">
-          <div className="reveal"><p className={styles.eyebrow}>Owner-confirmed shipping guides</p><h2 id="shipping-routes-title">Shipping to the UK, GCC and US.</h2><p>Guide transit information is tied to the named method and confirmation date. Freight cost, customs, duties, tax, importer and final delivery remain project-specific.</p></div>
+          <div className="reveal"><p className={styles.eyebrow}>Delivery planning</p><h2 id="shipping-routes-title">Shipping by destination</h2><p>Transit estimates depend on the shipping method. Confirm freight costs, customs, duties, tax and delivery responsibilities for your order.</p></div>
           <dl>{shipping.map((item) => <div className="reveal" key={`${item.region}-${item.method}`}><dt>{item.region}</dt><dd>{[item.method, item.typicalDays != null ? `${item.typicalDays} days` : null].filter(Boolean).join(" · ")}</dd></div>)}</dl>
         </div>}
 
         {ukRoute && <aside className={`${styles.ukBlock} reveal`}>
           <p className={styles.eyebrow}>For UK brands</p>
           <h2>Confirm sizing, approved files and the shipping basis before bulk.</h2>
-          <p>The owner-confirmed guide route is {ukRoute.method}{ukRoute.typicalDays != null ? ` with a typical transit guide of ${ukRoute.typicalDays} days` : ""}. {ABAYA_FACTS.sizeRange ? `The published size range is ${ABAYA_FACTS.sizeRange}.` : "The required size range is confirmed from the brand's brief and sample route."} The brand and importer remain responsible for current UK labelling, customs, duties, tax and sale requirements.</p>
+          <p>For {ukRoute.method}, {ukRoute.typicalDays != null ? `estimated transit is ${ukRoute.typicalDays} days` : "ask for a transit estimate for your destination"}. {ABAYA_FACTS.sizeRange ? `The published size range is ${ABAYA_FACTS.sizeRange}.` : "The required size range is confirmed from the brand's brief and sample route."} The brand and importer remain responsible for current UK labelling, customs, duties, tax and sale requirements.</p>
         </aside>}
 
         <div className={styles.responsibility} aria-labelledby="responsibility-title">
@@ -73,8 +73,8 @@ export default function AbayaManufacturingAuthority() {
         </div>
 
         {assets.length > 0 && <div className={styles.assetSection} aria-labelledby="abaya-process-assets-title">
-          <div className="reveal"><p className={styles.eyebrow}>Permission-cleared evidence</p><h2 id="abaya-process-assets-title">Abaya development and sample references.</h2></div>
-          <div>{assets.slice(0, 5).map((asset, index) => <figure className="reveal" key={asset}><div><CoverImage src={asset} alt={`Permission-cleared abaya development reference ${index + 1}`} sizes="(max-width: 760px) 100vw, 33vw" /></div><figcaption>Owner-confirmed publication asset {index + 1}; the private project scope is not expanded.</figcaption></figure>)}</div>
+          <div className="reveal"><p className={styles.eyebrow}>Shared with permission</p><h2 id="abaya-process-assets-title">Abaya development and sample references.</h2></div>
+          <div>{assets.slice(0, 5).map((asset, index) => <figure className="reveal" key={asset}><div><CoverImage src={asset} alt={`Abaya development reference ${index + 1}`} sizes="(max-width: 760px) 100vw, 33vw" /></div><figcaption>Abaya development detail {index + 1}</figcaption></figure>)}</div>
         </div>}
         {/* TODO(owner): supply permission-cleared development, sample and process photographs for this page. */}
 

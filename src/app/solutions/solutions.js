@@ -3,7 +3,7 @@ import { SHOP_ENABLED } from "../../lib/siteFlags.js";
 export const SOLUTIONS = [
   {
     slug: "abaya-manufacturer-pakistan",
-    updatedDate: "2026-12-13",
+    updatedDate: "2026-12-21",
     keyword: "Abaya manufacturer in Pakistan",
     seoTitle: "Abaya Manufacturer in Pakistan for Modest Brands",
     seoDescription: "Abaya development and manufacturing support in Pakistan for modest-fashion brands, with sampling, project-specific MOQ and written approvals.",
@@ -188,7 +188,7 @@ export const SOLUTIONS = [
   },
   {
     slug: "abaya-tech-pack-designer",
-    updatedDate: "2026-12-13",
+    updatedDate: "2026-12-21",
     keyword: "Abaya tech pack designer",
     seoTitle: "Abaya Tech Pack Design Services for Fashion Brands",
     seoDescription: "Abaya tech pack design for fashion brands, including technical flats, construction, measurements, materials, colourways and supplier-ready documentation.",

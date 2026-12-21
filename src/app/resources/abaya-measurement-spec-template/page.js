@@ -4,10 +4,11 @@ import JsonLd from "@/components/JsonLd";
 import TrackedDownloadLink from "@/components/TrackedDownloadLink";
 import ResourceUpdatesForm from "@/components/ResourceUpdatesForm";
 import AbayaClusterLinks from "@/components/AbayaClusterLinks";
+import { ABAYA_TEMPLATE_PATH as pagePath } from "@/data/abayaCluster";
+import { briefHref } from "@/lib/briefLinks";
 import { ORGANIZATION_ID, absoluteUrl, createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
-const pagePath = "/resources/abaya-measurement-spec-template";
 const xlsxPath = "/resources/abaya-measurement-spec-template.xlsx?v=20261213";
 const pdfPath = "/resources/abaya-measurement-spec-template.pdf?v=20261213";
 const title = "Free Abaya Measurement Spec Template (XLSX & PDF)";
@@ -141,14 +142,14 @@ export default function AbayaMeasurementSpecTemplatePage() {
           <div className={`inner ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
               <p className={styles.crumb}><Link href="/">Home</Link><span>/</span><Link href="/blog">Resources</Link><span>/</span>Abaya Measurement Spec Template</p>
-              <p className={styles.eyebrow}>Free · editable · ungated</p>
+              <p className={styles.eyebrow}>Free download · No email required</p>
               <h1>Abaya Measurement Spec Template <em>for a clearer sample handoff.</em></h1>
-              <p className={styles.lede}>Download a blank XLSX or print PDF with common abaya points of measure, size columns, tolerance and notes fields, garment details and revision status. No measurement value, grading increment or tolerance is prefilled: every project must use its own approved garment information.</p>
+              <p className={styles.lede}>Record your abaya’s measurements, sizes, tolerances and sample revisions in one place. Start with the blank Excel workbook or print the PDF to mark up a sample by hand.</p>
               <div className={styles.actions}>
                 <TrackedDownloadLink className="btn btn-gold" href={xlsxPath} fileName="Zameett-Abaya-Measurement-Spec-Template.xlsx" linkLocation="resource_hero" resourceName="abaya_measurement_spec_template_xlsx">Download Editable XLSX</TrackedDownloadLink>
                 <TrackedDownloadLink className="btn btn-outline-ivory" href={pdfPath} fileName="Zameett-Abaya-Measurement-Spec-Template.pdf" linkLocation="resource_hero" resourceName="abaya_measurement_spec_template_pdf">Download Print PDF</TrackedDownloadLink>
               </div>
-              <div className={styles.heroNotes}><span>No email wall</span><span>Blank project fields</span><span>Revision log included</span></div>
+              <Link className={styles.quoteLink} href={briefHref(pagePath)}>Request an abaya tech pack quote <span aria-hidden="true">→</span></Link>
             </div>
             <MeasurementDiagram />
           </div>
@@ -171,7 +172,7 @@ export default function AbayaMeasurementSpecTemplatePage() {
 
         <section className={styles.grading} aria-labelledby="grading-title">
           <div className="inner">
-            <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Grading in principle</p><h2 id="grading-title">A size range is a controlled system, <em>not copied increments.</em></h2></div><p>The workbook includes blank size columns so a qualified project team can add the approved scope. It does not advertise sewing patterns or grading as a standalone Zameett service.</p></div>
+            <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Planning a size range</p><h2 id="grading-title">Start with <em>one approved fit.</em></h2></div><p>Use the blank size columns to record the finished measurements for each size. Agree how each point changes with your technical team before filling in the next column.</p></div>
             <div className={styles.cardGrid}>{gradingPrinciples.map(([name, text], index) => <article key={name}><span>0{index + 1}</span><h3>{name}</h3><p>{text}</p></article>)}</div>
           </div>
         </section>
@@ -190,7 +191,17 @@ export default function AbayaMeasurementSpecTemplatePage() {
           </div>
         </section>
 
-        <section className={styles.updates} aria-labelledby="updates-title"><div className="inner"><div><p className={styles.eyebrow}>Optional updates</p><h2 id="updates-title">Get notified when this resource is improved.</h2><p>The downloads never require an email. Use this separate optional field only if you want occasional Zameett resource updates.</p></div><ResourceUpdatesForm /></div></section>
+        <section className={styles.quote} aria-labelledby="abaya-quote-title">
+          <div className="inner">
+            <div>
+              <h2 id="abaya-quote-title">Need a tech pack for your abaya?</h2>
+              <p>Start with a sketch or a reference photo. If you’ve started the sheet, attach a PDF or share a link to the workbook. We’ll confirm the scope, fee and timing in writing before payment.</p>
+            </div>
+            <Link className="btn btn-burg" href={briefHref(pagePath)}>Request a tech pack quote <span aria-hidden="true">→</span></Link>
+          </div>
+        </section>
+
+        <section className={styles.updates} aria-labelledby="updates-title"><div className="inner"><div><p className={styles.eyebrow}>Optional updates</p><h2 id="updates-title">Get notified when this resource is improved.</h2><p>Leave your email only if you’d like to hear about updates to the template.</p></div><ResourceUpdatesForm /></div></section>
 
         <section className={styles.faq} aria-labelledby="resource-faq-title"><div className="inner"><p className={styles.eyebrow}>Frequently asked questions</p><h2 id="resource-faq-title">Using the abaya measurement template</h2><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
 

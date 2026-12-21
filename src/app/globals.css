@@ -3118,7 +3118,7 @@ body:not(.christmas-season) .christmas-hero-decor,body:not(.christmas-season) .c
 }
 @media(max-width:360px){
   .mobile-contact-bar>a{gap:4px;letter-spacing:.045em}
-  .mobile-contact-whatsapp svg{width:14px;height:14px}
+  .mobile-contact-primary span,.mobile-contact-whatsapp svg{display:none}
 }
 
 /* V2 mobile journey: keep every section crawlable while reducing vertical fatigue. */
@@ -3257,7 +3257,6 @@ body:not(.christmas-season) .christmas-hero-decor,body:not(.christmas-season) .c
   .home-quote{padding:44px 20px}
   .home-quote>.inner{gap:18px}
   .home-quote-intro .s-title{font-size:clamp(31px,9vw,38px)}
-  .home-quote-intro .s-title br{display:none}
   .home-quote-intro .s-body{font-size:12.5px;line-height:1.65}
   .home-quote-assurances{display:flex;gap:8px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
   .home-quote-assurances span{flex:0 0 auto;font-size:8px}
