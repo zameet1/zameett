@@ -2,11 +2,11 @@
 export const GIGS = [
   {
     slug: "fashion-tech-packs",
-    updatedDate: "2026-12-19",
-    title: "Fashion Tech Pack Services & Technical Design",
+    updatedDate: "2026-12-21",
+    title: "Fashion Tech Pack Design for UK Brands",
     short: "Fashion Tech Packs",
-    tagline: "We create fashion tech packs for UK and international brands from sketches or reference images. Share the final PDF with your own manufacturer for quotes or sampling.",
-    metaDescription: "Custom tech pack design for clothing brands. Start with a sketch and get a PDF with technical drawings and measurements for your own manufacturer.",
+    tagline: "Turn sketches or reference images into a tech pack for supplier quotes and first samples. We work remotely from Pakistan and prepare the PDF for the UK or overseas manufacturer you choose.",
+    metaDescription: "Tech pack design for UK clothing brands. Get a PDF with technical flats, measurement specifications and a bill of materials for your manufacturer.",
     serviceValue: "Fashion Tech Pack & Technical Design",
     cover: "/services/abaya-3.jpeg",
     gallery: ["/services/abaya-3.webp", "/images/techpack.jpeg"],
@@ -18,7 +18,7 @@ export const GIGS = [
     intro: [
       "For abayas and other modest garments, we document coverage, drape and layers. We show where trims, embroidery or print sit on the garment.",
       "We also support technical design for womenswear, menswear, childrenswear, streetwear, activewear, dresses and outerwear. Your proposal lists the files and formats for each style.",
-      "You can take the approved files to your own manufacturer. Share their template, measurement method and file requirements before we export the pack.",
+      "Tell us if the pack is for a supplier quote, a first sample or a revision to an existing style. Any sample comments you already have help us carry the approved decisions into the updated pack.",
     ],
     listTitle: "A project may include",
     list: [
