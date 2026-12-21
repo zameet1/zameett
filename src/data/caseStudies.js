@@ -2,22 +2,22 @@ export const TALA_MAHJ_REFERENCE = {
   slug: "tala-mahj",
   path: "/portfolio/tala-mahj",
   clientName: "Tala",
-  eyebrow: "Client-approved portfolio feature",
-  title: "Tala — Luxury Mahjong Textile Portfolio",
+  eyebrow: "Textile print portfolio",
+  title: "Tala Mahjong Mats — Textile Prints",
   description:
-    "A client-approved selection of five pattern-led mahjong mat presentations, shown as protected web imagery without direct client contact links.",
+    "Explore five views of Tala’s mahjong mats. Compare the open lattice, fine floral details and seasonal borders alongside the tiles used in play.",
   permissionNote:
-    "Included in Zameett's portfolio with client permission. Source evidence was reviewed privately and direct account links are intentionally not published.",
+    "Tala approved these five watermarked images for Zameett’s portfolio.",
   scopeNote:
-    "The commercial brief, file deliverables, production scope and outcomes remain private and are not inferred from social posts.",
+    "The original files, project brief and commercial details stay private.",
   heroImage: {
     src: "/portfolio/tala-mahj/tala-christmas-mahjong-mat.webp",
     width: 640,
     height: 639,
     alt: "Tala seasonal mahjong mat with evergreen and snowflake textile motifs",
-    title: "Seasonal textile direction",
+    title: "Evergreens and snowflakes",
     caption:
-      "A seasonal presentation built around evergreen, snowflake and border motifs with pale-blue fringe.",
+      "A narrow zigzag border follows the pale blue fringe above the evergreen motif.",
     publishedDate: "30 July 2026",
   },
   gallery: [
@@ -26,19 +26,30 @@ export const TALA_MAHJ_REFERENCE = {
       width: 640,
       height: 640,
       alt: "Tala lattice-patterned mahjong mat with jade-coloured tiles",
-      title: "Lattice table setting",
+      title: "An open lattice",
       caption:
-        "A lattice-patterned mahjong mat presented with jade-coloured tiles and woven trays.",
+        "The spaces in the lattice are wider than the jade tiles, leaving a pale background around each piece.",
       publishedDate: "2 October 2026",
+    },
+    {
+      src: "/portfolio/tala-mahj/tala-botanical-mahjong-mat.webp",
+      width: 640,
+      height: 640,
+      alt: "Tala botanical mahjong mat with white tiles and rust-coloured racks",
+      title: "Botanical details",
+      caption:
+        "Fine stems run between the white tiles. The rust colour of the flowers picks up the colour of the rack.",
+      publishedDate: "25 October 2026",
     },
     {
       src: "/portfolio/tala-mahj/tala-jade-tiles-seasonal-mat.webp",
       width: 361,
       height: 640,
       alt: "Tala jade mahjong tiles shown on a seasonal patterned mat",
-      title: "Product-in-use presentation",
+      title: "Jade on evergreen",
+      videoStill: true,
       caption:
-        "A product-in-use frame showing jade-coloured tiles on a seasonal patterned mat.",
+        "The dark green tiles echo the trees in the print and stand out against the light ground.",
       publishedDate: "18 September 2026",
     },
     {
@@ -46,20 +57,11 @@ export const TALA_MAHJ_REFERENCE = {
       width: 360,
       height: 640,
       alt: "Tala mahjong setting with blue floral patterned mat and dark tiles",
-      title: "Floral lifestyle presentation",
+      title: "A floral border",
+      videoStill: true,
       caption:
-        "An ornate floral mat shown in a coordinated social mahjong setting.",
+        "Blue flowers repeat along the edge and turn the corner just inside the deep blue fringe.",
       publishedDate: "5 October 2026",
-    },
-    {
-      src: "/portfolio/tala-mahj/tala-botanical-mahjong-mat.webp",
-      width: 640,
-      height: 640,
-      alt: "Tala botanical mahjong mat with white tiles and rust-coloured racks",
-      title: "Botanical table presentation",
-      caption:
-        "A warm botanical mat presentation with white mahjong tiles and coordinated rust-toned racks.",
-      publishedDate: "25 October 2026",
     },
   ],
 };

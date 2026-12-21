@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { FiMessageCircle } from "react-icons/fi";
 import { WHATSAPP_URL } from "@/lib/contactLinks";
+import { briefHref } from "@/lib/briefLinks";
 import TrackedContactLink from "@/components/TrackedContactLink";
 
 const EXCLUDED_ROUTE_PREFIXES = [
@@ -34,14 +35,9 @@ export default function MobileContactBar() {
 
   if (excluded) return null;
 
-  const serviceSlug = pathname.match(/^\/(?:services|solutions)\/([a-z0-9-]+)\/?$/)?.[1];
-  const briefHref = serviceSlug
-    ? `/contact?service=${serviceSlug}#get-in-touch`
-    : "/contact#get-in-touch";
-
   return (
     <aside className="mobile-contact-bar" aria-label="Quick project contact">
-      <Link className="mobile-contact-primary" href={briefHref}>
+      <Link className="mobile-contact-primary" href={briefHref(pathname)}>
         Start Your Brief <span aria-hidden="true">→</span>
       </Link>
       <TrackedContactLink

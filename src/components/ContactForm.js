@@ -5,6 +5,8 @@ import Link from "next/link";
 import { PRICING_PACKAGES } from "@/data/pricing";
 import { trackAnalyticsEvent, trackOpenAIAdsCustomEvent, trackWhopEvent } from "@/lib/analytics";
 import { attributionToContactFields, readBrowserAttribution } from "@/lib/attribution";
+import { submitEnquiry } from "@/lib/submitEnquiry";
+import { briefSourceGroup } from "@/lib/briefLinks";
 import TrackedContactLink from "./TrackedContactLink";
 import styles from "./ContactForm.module.css";
 
@@ -201,7 +203,7 @@ export default function ContactForm({ initialService = "", initialPackageParam =
     if (window.location.hash !== "#get-in-touch") return undefined;
     const scrollTimer = window.setTimeout(() => {
       document.getElementById("project-brief")?.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start",
       });
     }, 140);
@@ -235,10 +237,18 @@ export default function ContactForm({ initialService = "", initialPackageParam =
     applyRequestPrefill(nextService, nextPackage?.contactParam || "");
   }
 
+  function formContext() {
+    return {
+      form_location: window.location.pathname,
+      source_page: initialSourcePage || window.location.pathname,
+      content_group: briefSourceGroup(initialSourcePage) || "general",
+    };
+  }
+
   function markStarted() {
     if (started) return;
     setStarted(true);
-    trackAnalyticsEvent("contact_form_start", { form_location: window.location.pathname });
+    trackAnalyticsEvent("contact_form_start", formContext());
   }
 
   function goToStep(nextStep) {
@@ -246,7 +256,7 @@ export default function ContactForm({ initialService = "", initialPackageParam =
     if (nextStep > step && form && !validCurrentStep(form, step)) return;
     setStep(nextStep);
     setSubmitError("");
-    trackAnalyticsEvent("contact_form_step", { form_step: nextStep, form_location: window.location.pathname });
+    trackAnalyticsEvent("contact_form_step", { form_step: nextStep, ...formContext() });
     requestAnimationFrame(() => {
       formRef.current?.querySelector('[data-form-step="' + nextStep + '"] input, [data-form-step="' + nextStep + '"] select, [data-form-step="' + nextStep + '"] textarea')?.focus();
     });
@@ -283,17 +293,12 @@ export default function ContactForm({ initialService = "", initialPackageParam =
       Object.entries(attributionToContactFields(readBrowserAttribution())).forEach(([name, value]) => {
         formData.set(name, value);
       });
-      const response = await fetch("/api/contact", { method: "POST", body: formData, headers: { Accept: "application/json" } });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Your enquiry could not be sent.");
-
-      if (result.accepted !== false) {
+      const accepted = await submitEnquiry("/api/contact", formData);
+      if (accepted) {
         const leadParameters = {
           package_slug: packageParam || "custom",
           service_name: service || "not_selected",
-          form_location: window.location.pathname,
-          source_page: initialSourcePage || window.location.pathname,
-          content_group: initialSourcePage ? "abaya_cluster" : "general",
+          ...formContext(),
           project_route: projectRouteEvent,
           target_market_segment: targetMarketSegment,
           target_city_provided: targetCityProvided,
@@ -319,8 +324,8 @@ export default function ContactForm({ initialService = "", initialPackageParam =
       setSent(true);
       setStarted(false);
     } catch (error) {
-      setSubmitError(error.message || "Your enquiry could not be sent. Please email hello@zameett.com.");
-      trackAnalyticsEvent("lead_submit_error", { form_location: window.location.pathname });
+      setSubmitError(error.message || "Your enquiry could not be sent.");
+      trackAnalyticsEvent("lead_submit_error", formContext());
     } finally {
       setSubmitting(false);
     }
@@ -463,7 +468,7 @@ export default function ContactForm({ initialService = "", initialPackageParam =
         {step > 1 && <button type="button" className="btn btn-outline" onClick={() => goToStep(step - 1)}>← Back</button>}
         {step < 3 ? <button type="button" className="btn btn-burg" onClick={() => goToStep(step + 1)}>Continue →</button> : <button type="submit" className="btn btn-burg contact-submit" disabled={submitting}>{submitting ? "Sending…" : "Send Enquiry →"}</button>}
       </div>
-      {submitError && <p className="form-error" role="alert">{submitError} You can also email <TrackedContactLink href="mailto:hello@zameett.com" channel="email" eventLocation="contact_form_error">hello@zameett.com</TrackedContactLink>.</p>}
+      {submitError && <p className="form-error" role="alert">{submitError} {!submitError.includes("hello@zameett.com") && <>You can also email <TrackedContactLink href="mailto:hello@zameett.com" channel="email" eventLocation="contact_form_error">hello@zameett.com</TrackedContactLink>.</>}</p>}
       {sent && <p className="form-success" role="status">✓ Thank you. Your enquiry has been sent. We aim to respond within one business day.</p>}
     </form>
   );

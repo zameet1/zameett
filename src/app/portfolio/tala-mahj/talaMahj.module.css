@@ -90,25 +90,8 @@
   line-height: 1.85;
 }
 
-.heroMeta {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin: 30px 0;
-}
-
-.heroMeta span {
-  padding: 9px 12px;
-  border: 1px solid rgba(232, 213, 176, 0.22);
-  border-radius: 999px;
-  color: rgba(250, 247, 242, 0.72);
-  background: rgba(255, 255, 255, 0.035);
-  font: 600 9px/1 var(--font-jost), sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .heroActions {
+  margin-top: 30px;
   display: flex;
   gap: 22px;
   align-items: center;
@@ -150,63 +133,10 @@
   font-weight: 600;
 }
 
-.evidenceSection,
 .visualSection,
 .sourcesSection,
 .nextSection {
   padding: var(--section-y) 48px;
-}
-
-.evidenceSection {
-  background: var(--surface);
-}
-
-.evidenceGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(44px, 7vw, 96px);
-  align-items: start;
-}
-
-.sectionIntro {
-  max-width: 58ch;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.85;
-}
-
-.factGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.factGrid article {
-  min-height: 250px;
-  padding: 28px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--ivory);
-  box-shadow: var(--shadow-sm);
-}
-
-.factGrid span {
-  color: var(--gold-deep);
-  font: 700 10px/1 var(--font-jost), sans-serif;
-  letter-spacing: 0.14em;
-}
-
-.factGrid h3 {
-  margin: 30px 0 12px;
-  color: var(--burg);
-  font-size: 27px;
-  line-height: 1.05;
-}
-
-.factGrid p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
 }
 
 .visualSection {
@@ -247,7 +177,6 @@
 }
 
 .visualImage {
-  aspect-ratio: 0.8;
   overflow: hidden;
   background: #dcd4ca;
   user-select: none;
@@ -256,7 +185,7 @@
 }
 
 .visualImage img {
-  object-fit: cover;
+  display: block;
 }
 
 .visualCard figcaption {
@@ -283,15 +212,6 @@
   color: var(--muted);
   font-size: 13px;
   line-height: 1.75;
-}
-
-.displayNote {
-  display: inline-flex;
-  margin-top: 18px;
-  color: var(--gold-deep);
-  font: 700 9px/1.4 var(--font-jost), sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .sourcesSection {
@@ -324,7 +244,7 @@
 
 .sourceGrid p {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -392,14 +312,6 @@
     gap: 44px;
   }
 
-  .factGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .factGrid article {
-    min-height: 0;
-  }
-
   .sourceGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -411,7 +323,6 @@
   }
 
   .heroInner,
-  .evidenceGrid,
   .sectionHeader,
   .nextGrid {
     grid-template-columns: 1fr;
@@ -425,7 +336,6 @@
     max-width: 620px;
   }
 
-  .evidenceSection,
   .visualSection,
   .sourcesSection,
   .nextSection {

@@ -16,31 +16,31 @@ export default function TalaPortfolioFeature() {
             sizes="(max-width: 900px) 100vw, 48vw"
             draggable={false}
           />
-          <span className={styles.badge}>Client-approved reference</span>
+          <span className={styles.badge}>Shared with permission</span>
         </div>
         <div className={styles.copy}>
           <p className="s-tag">{reference.eyebrow}</p>
           <h2 id="tala-portfolio-feature">
-            Tala <em>luxury mahjong textiles.</em>
+            Tala’s <em>mahjong mats.</em>
           </h2>
           <p className={styles.description}>{reference.description}</p>
           <dl className={styles.proof}>
             <div>
-              <dt>Permission</dt>
-              <dd>Confirmed for portfolio display</dd>
+              <dt>Scale</dt>
+              <dd>Open lattice and fine stems</dd>
             </div>
             <div>
-              <dt>Evidence</dt>
-              <dd>Five client-approved visual references</dd>
+              <dt>Colour</dt>
+              <dd>Jade tiles against pale fabric</dd>
             </div>
             <div>
-              <dt>Protection</dt>
-              <dd>Permanent watermarked derivatives</dd>
+              <dt>Placement</dt>
+              <dd>Flowers along the fringed edge</dd>
             </div>
           </dl>
           <div className={styles.actions}>
             <Link className="btn btn-gold" href={reference.path}>
-              View the portfolio feature <span aria-hidden="true">→</span>
+              View Tala’s gallery <span aria-hidden="true">→</span>
             </Link>
             <Link
               className="btn btn-outline-ivory"

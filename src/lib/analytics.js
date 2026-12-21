@@ -2,6 +2,15 @@ import { readBrowserConsent } from "@/lib/attribution";
 
 const ALLOWED_PARAMETER_TYPES = new Set(["string", "number", "boolean"]);
 
+// A blocked or broken vendor script must never interrupt a brief or prompt a second send.
+function deliverEvent(send) {
+  try {
+    send();
+  } catch {
+    // Tracking is optional. Never log payloads or retry a conversion.
+  }
+}
+
 export function trackAnalyticsEvent(eventName, parameters = {}) {
   if (typeof window === "undefined" || !eventName || !readBrowserConsent().analytics) return;
 
@@ -10,12 +19,12 @@ export function trackAnalyticsEvent(eventName, parameters = {}) {
   );
 
   if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, safeParameters);
+    deliverEvent(() => window.gtag("event", eventName, safeParameters));
     return;
   }
 
   if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push({ event: eventName, ...safeParameters });
+    deliverEvent(() => window.dataLayer.push({ event: eventName, ...safeParameters }));
   }
 }
 
@@ -27,12 +36,12 @@ export function trackOpenAIAdsCustomEvent(customEventName) {
     !/^[a-z0-9](?:[a-z0-9_-]{0,62}[a-z0-9])?$/.test(customEventName)
   ) return;
 
-  window.oaiq(
+  deliverEvent(() => window.oaiq(
     "measure",
     "custom",
     { type: "custom" },
     { custom_event_name: customEventName },
-  );
+  ));
 }
 
 export function trackWhopEvent(eventName, parameters = {}) {
@@ -48,9 +57,9 @@ export function trackWhopEvent(eventName, parameters = {}) {
   );
 
   if (Object.keys(safeParameters).length) {
-    window.whop.track(eventName, safeParameters);
+    deliverEvent(() => window.whop.track(eventName, safeParameters));
     return;
   }
 
-  window.whop.track(eventName);
+  deliverEvent(() => window.whop.track(eventName));
 }
