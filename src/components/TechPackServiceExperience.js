@@ -46,7 +46,11 @@ export default function TechPackServiceExperience() {
           <span className={styles.cardLabel}>Your project brief</span>
           <h3>What to send for a quote</h3>
           <ul>{inputs.map((item) => <li key={item}>{item}</li>)}</ul>
-          <p>Send what you have. We will flag what needs a decision when we review your brief.</p>
+          <p>
+            If your UK sample maker uses a measurement template, send it with their preferred units.
+            For a base size labelled UK 10, share any target garment measurements or fit references
+            you have. We will flag open decisions when we review your brief.
+          </p>
           <Link href="/contact?service=fashion-tech-packs#project-brief-form">
             Send your brief <span aria-hidden="true">&rarr;</span>
           </Link>
