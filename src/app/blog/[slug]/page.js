@@ -25,7 +25,6 @@ const BLOG_META_TITLES = {
 
 const BLOG_META_DESCRIPTIONS = {
   "modest-fashion-manufacturer-pakistan": "Use this checklist to compare modest-fashion manufacturers by product fit, samples, materials, MOQ, quality controls, responsibilities and terms.",
-  "placement-print-vs-all-over-print": "A placement print sits in a garment area; an all-over print repeats across fabric. Compare coverage, seams, sizing, sampling and supplier questions.",
 };
 
 export const dynamicParams = false;
