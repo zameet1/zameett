@@ -5,9 +5,9 @@ import styles from "./TechPackServiceExperience.module.css";
 export { TECH_PACK_FAQS };
 
 const inputs = [
-  "A sketch, reference images or an existing tech pack",
-  "The garment type, intended customer and size range",
-  "Any fabric, artwork or supplier details you already have",
+  ["Starting with a sketch?", "Send your sketches or references and describe the garment and fit you want."],
+  ["Working from a garment sample?", "Share front, back and detail photos. Include any measurements or fitting notes you want us to work from."],
+  ["Updating a tech pack?", "Send the latest version and mark what should stay and what you want to change."],
 ];
 
 const deliverables = [
@@ -44,9 +44,12 @@ export default function TechPackServiceExperience() {
       <div className={styles.exchange}>
         <article className={`${styles.briefCard} reveal`}>
           <span className={styles.cardLabel}>Your project brief</span>
-          <h3>What to send for a quote</h3>
-          <ul>{inputs.map((item) => <li key={item}>{item}</li>)}</ul>
+          <h3 id="tech-pack-quote-brief" tabIndex={-1}>What to send for a tech pack quote</h3>
+          <ul>
+            {inputs.map(([label, detail]) => <li key={label}><strong>{label}</strong> {detail}</li>)}
+          </ul>
           <p>
+            Include the intended size range and any fabric or artwork details you already have.
             If your UK sample maker uses a measurement template, send it with their preferred units.
             For a base size labelled UK 10, share any target garment measurements or fit references
             you have. We will flag open decisions when we review your brief.

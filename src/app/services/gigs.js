@@ -2,7 +2,7 @@
 export const GIGS = [
   {
     slug: "fashion-tech-packs",
-    updatedDate: "2026-12-21",
+    updatedDate: "2026-12-23",
     title: "Fashion Tech Pack Design for UK Brands",
     short: "Fashion Tech Packs",
     tagline: "Turn sketches or reference images into a tech pack for supplier quotes and first samples. We work remotely from Pakistan and prepare the PDF for the UK or overseas manufacturer you choose.",

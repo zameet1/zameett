@@ -108,7 +108,7 @@ export default async function GigPage({ params }) {
     mainEntityOfPage: pageUrl,
     provider: { "@id": ORGANIZATION_ID },
     areaServed: "Worldwide",
-    serviceType: gig.slug === "clothing-manufacturing" ? "Modest wear product development, sampling and manufacturing support" : gig.slug === "custom-textile-patterns" ? "Custom textile pattern design, seamless repeats and placement artwork" : "Fashion design and product development",
+    serviceType: gig.slug === "clothing-manufacturing" ? "Modest wear product development, sampling and manufacturing support" : gig.slug === "custom-textile-patterns" ? "Custom textile pattern design, seamless repeats and placement artwork" : "Fashion tech pack design and apparel technical development",
     image: siteUrl + gig.cover,
     ...(packages.length ? {
       offers: packages.map((item) => ({
@@ -167,8 +167,9 @@ export default async function GigPage({ params }) {
         <>
           {serviceActions}
           <p className={styles.detailExample}>
-            <Link href="/blog/tech-pack-example" prefetch={false}>See a worked tech pack example</Link>
-            {" "}that follows one pocket from drawing to fit review on a fictional overshirt.
+            <a href="#tech-pack-quote-brief">See what to send for a quote</a>. You can also{" "}
+            <Link href="/blog/tech-pack-example" prefetch={false}>see a worked tech pack example</Link>{" "}
+            based on a fictional overshirt.
           </p>
         </>
       )}

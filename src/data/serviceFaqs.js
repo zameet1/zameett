@@ -9,7 +9,7 @@ export const TECH_PACK_FAQS = [
   },
   {
     question: "What should I send before requesting a tech-pack quotation?",
-    answer: "Send the garment type, a sketch or references, and the customer and size range you have in mind. Include any known fabrics, branding and artwork. Tell us where you plan to sell and share any supplier requirements you have. We will flag the open decisions when we review your brief.",
+    answer: "Send a sketch or reference images if you are starting from an idea. If you have a garment sample, send photos and any fitting notes. For an update, share the latest tech pack and mark the changes you want. Include your garment type, intended size range and any file or measurement requirements from your manufacturer.",
   },
   {
     question: "Does a tech-pack package include sampling or manufacturing?",
