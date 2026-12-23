@@ -57,12 +57,12 @@ export const SEO_TECH_ARTICLES={
 ["Does a completed tech pack replace a garment sample?","No. The pack records the product specification, while a representative sample tests fit, proportion, drape, construction and material behaviour. Accepted sample changes should be written back into the controlled pack."],
 ["Does a tech pack include patterns and grading?","Not automatically. Sewing patterns and grading are separate specialist assets unless the written project scope states otherwise. Zameett does not advertise pattern development or grading as standalone services."]
 ],[
+["See what to send for a tech pack quote","/services/fashion-tech-packs#tech-pack-quote-brief"],
 ["Understand what a complete tech pack controls","/blog/what-is-a-tech-pack"],
 ["Review a page-by-page tech pack example","/blog/tech-pack-example"],
 ["Build the garment bill of materials","/blog/bill-of-materials-fashion"],
 ["Prepare a design for manufacturer handoff","/blog/prepare-design-for-manufacturer"],
 ["Use the free manufacturer handoff checklist","/resources/fashion-development-brief-checklist#manufacturer-handoff"],
-["Explore professional tech-pack services","/services/fashion-tech-packs"],
 ["Compare tech-pack pricing and scope","/pricing"],
 ["Send your clothing project brief","/contact?service=fashion-tech-packs#get-in-touch"]
 ],{title:"Twelve-step clothing tech-pack workflow",description:"Each step creates a controlled input for the next one. Reopen affected sections whenever an approved sample or supplier decision changes the product.",columns:["Stage","Create or confirm","Release check"],rows:[
