@@ -30,7 +30,7 @@ function displayList(value, fallback) {
   return Array.isArray(value) && value.filter(Boolean).length ? value.filter(Boolean).join(", ") : fallback;
 }
 
-export default function AbayaManufacturingAuthority() {
+export default function AbayaManufacturingAuthority({ quoteHref }) {
   const shipping = Array.isArray(ABAYA_FACTS.shipping) ? ABAYA_FACTS.shipping.filter(Boolean) : [];
   const ukRoute = shipping.find((item) => /^(uk|united kingdom)$/i.test(String(item?.region || "").trim()));
   const assets = Array.isArray(ABAYA_FACTS.publishableAssets) ? ABAYA_FACTS.publishableAssets.filter(Boolean) : [];
@@ -61,11 +61,23 @@ export default function AbayaManufacturingAuthority() {
           <dl>{shipping.map((item) => <div className="reveal" key={`${item.region}-${item.method}`}><dt>{item.region}</dt><dd>{[item.method, item.typicalDays != null ? `${item.typicalDays} days` : null].filter(Boolean).join(" · ")}</dd></div>)}</dl>
         </div>}
 
-        {ukRoute && <aside className={`${styles.ukBlock} reveal`}>
-          <p className={styles.eyebrow}>For UK brands</p>
-          <h2>Confirm sizing, approved files and the shipping basis before bulk.</h2>
-          <p>For {ukRoute.method}, {ukRoute.typicalDays != null ? `estimated transit is ${ukRoute.typicalDays} days` : "ask for a transit estimate for your destination"}. {ABAYA_FACTS.sizeRange ? `The published size range is ${ABAYA_FACTS.sizeRange}.` : "The required size range is confirmed from the brand's brief and sample route."} The brand and importer remain responsible for current UK labelling, customs, duties, tax and sale requirements.</p>
-        </aside>}
+        <aside className={`${styles.ukBlock} reveal`} aria-labelledby="uk-abaya-delivery">
+          <h2 id="uk-abaya-delivery" tabIndex={-1}>Plan sample and bulk delivery to the UK</h2>
+          <div className={styles.ukCopy}>
+            <p>
+              For the sample, share the UK city or postcode and the date you need it for a fitting.
+              For finished stock, include the date you need it in hand and any separate delivery
+              destination. We review delivery costs and estimated dispatch and arrival dates for
+              each stage included in your quote.
+            </p>
+            {ukRoute && (
+              <p>For {ukRoute.method}, {ukRoute.typicalDays != null ? `estimated transit is ${ukRoute.typicalDays} days` : "ask for a transit estimate for your destination"}. {ABAYA_FACTS.sizeRange ? `The published size range is ${ABAYA_FACTS.sizeRange}.` : "The required size range is confirmed from the brand's brief and sample route."} The brand and importer remain responsible for current UK labelling, customs, duties, tax and sale requirements.</p>
+            )}
+            <Link href={quoteHref} className={`${styles.ukAction} btn btn-burg`}>
+              Start an abaya brief <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </aside>
 
         <div className={styles.responsibility} aria-labelledby="responsibility-title">
           <div className="reveal"><p className={styles.eyebrow}>Who does what</p><h2 id="responsibility-title">Responsibilities are named before payment.</h2></div>
@@ -89,7 +101,7 @@ export default function AbayaManufacturingAuthority() {
           <Link href="/blog/complete-abaya-manufacturing-process">Follow the complete abaya manufacturing process</Link>
           <Link href="/solutions/abaya-tech-pack-designer">Prepare an abaya tech pack</Link>
           <Link href="/resources/abaya-measurement-spec-template">Use the free abaya measurement template</Link>
-          <Link href="/contact?service=abaya-manufacturer-pakistan&source_page=%2Fsolutions%2Fabaya-manufacturer-pakistan#get-in-touch">Send an abaya project brief</Link>
+          <Link href={quoteHref}>Send an abaya project brief</Link>
         </nav>
       </div>
     </section>
