@@ -206,7 +206,7 @@ export default function CookieConsent() {
           <label>
             <span>
               <strong>Analytics</strong>
-              <small>Helps us understand how visitors use the website.</small>
+              <small>Helps us understand site visits with Google Analytics and Metricool.</small>
             </span>
             <input
               type="checkbox"

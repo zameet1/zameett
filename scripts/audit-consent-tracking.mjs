@@ -16,7 +16,9 @@ const scenarioConsent = {
   "advertising-only": { analytics: false, advertising: true },
   withdraw: { analytics: false, advertising: false },
 };
+const metricoolHost = "tracker.metricool.com";
 const trackingHosts = [
+  metricoolHost,
   "google-analytics.com",
   "googlesyndication.com",
   "googletagmanager.com",
@@ -371,6 +373,18 @@ async function runAudit() {
       }
       if ((scenario === "analytics-only" || scenario === "advertising-only") && mixedGoogleRequests.length) {
         throw new Error(`${scenario} loaded the mixed Google/GTM container: ${mixedGoogleRequests.join(", ")}`);
+      }
+      const metricoolRequests = requests.filter((request) => matchesHost(request, [metricoolHost]));
+      if (!expectedConsent.analytics && metricoolRequests.length) {
+        throw new Error(`${scenario} sent a Metricool request without analytics consent.`);
+      }
+      if (metricoolRequests.length > 1) throw new Error("Duplicate Metricool page views.");
+      for (const request of metricoolRequests) {
+        const page = new URL(new URL(request).searchParams.get("u"));
+        const target = new URL(targetUrl);
+        if (page.href !== target.origin + target.pathname) {
+          throw new Error("Metricool must receive only the public page origin and path.");
+        }
       }
       if (deniedCategoryStorageKeys.length) {
         throw new Error(`${scenario} retained denied-category tracking identifiers: ${deniedCategoryStorageKeys.join(", ")}`);

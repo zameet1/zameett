@@ -6,6 +6,7 @@ import CookieConsent from "@/components/CookieConsent";
 import JsonLd from "@/components/JsonLd";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import OpenAIAdsPixel from "@/components/OpenAIAdsPixel";
+import MetricoolAnalytics from "@/components/MetricoolAnalytics";
 import WhopPixel from "@/components/WhopPixel";
 import AttributionTracker from "@/components/AttributionTracker";
 import PwaManager from "@/components/PwaManager";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }) {
       >
         <JsonLd data={createSiteIdentitySchema()} />
         <GoogleTagManager />
+        <MetricoolAnalytics />
         <OpenAIAdsPixel />
         <WhopPixel />
         <AttributionTracker />
