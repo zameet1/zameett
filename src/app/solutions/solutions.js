@@ -3,7 +3,7 @@ import { SHOP_ENABLED } from "../../lib/siteFlags.js";
 export const SOLUTIONS = [
   {
     slug: "abaya-manufacturer-pakistan",
-    updatedDate: "2026-12-21",
+    updatedDate: "2026-12-24",
     keyword: "Abaya manufacturer in Pakistan",
     seoTitle: "Abaya Manufacturer in Pakistan for Modest Brands",
     seoDescription: "Abaya development and manufacturing support in Pakistan for modest-fashion brands, with sampling, project-specific MOQ and written approvals.",

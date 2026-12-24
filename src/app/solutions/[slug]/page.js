@@ -7,6 +7,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import ServicePricingHighlight from "@/components/ServicePricingHighlight";
 import AbayaTechPackAuthority from "@/components/AbayaTechPackAuthority";
 import AbayaManufacturingAuthority from "@/components/AbayaManufacturingAuthority";
+import manufacturingStyles from "@/components/AbayaManufacturingAuthority.module.css";
 import AbayaFactsBox from "@/components/AbayaFactsBox";
 import AbayaClusterLinks from "@/components/AbayaClusterLinks";
 import SamplingStageGuide from "@/components/SamplingStageGuide";
@@ -154,6 +155,9 @@ export default async function SolutionPage({ params }) {
               <h1>{titleLead}<em>{solution.titleAccent}</em></h1>
               <p className="intent-lead" id="service-answer">
                 {heroAnswer}
+                {isAbayaManufacturer && (
+                  <>{" "}<a className={manufacturingStyles.deliveryLink} href="#uk-abaya-delivery">See what to share for UK delivery</a>.</>
+                )}
               </p>
               <div className="intent-actions">
                 <Link href={quoteHref} className="btn btn-gold">Request a Project Review &rarr;</Link>
@@ -191,7 +195,7 @@ export default async function SolutionPage({ params }) {
         </section>
         {isAbayaTechPack && <AbayaTechPackAuthority quoteHref={quoteHref} />}
         {isAbayaManufacturer && <div className="inner"><AbayaFactsBox include={["moq", "sampling", "bulkLeadTimeWeeks", "sizeRange", "fabrics", "shipping"]} /></div>}
-        {isAbayaManufacturer && <AbayaManufacturingAuthority />}
+        {isAbayaManufacturer && <AbayaManufacturingAuthority quoteHref={quoteHref} />}
         {solution.slug === "fashion-sampling-services" && <SamplingStageGuide />}
 
         <ServicePricingHighlight
