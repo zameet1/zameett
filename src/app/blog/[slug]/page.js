@@ -48,6 +48,7 @@ export async function generateMetadata({ params }) {
       title: socialTitle, description: metadataDescription, url: canonical, type: "article",
       publishedTime: post.date, modifiedTime: post.updatedDate || post.date,
       authors: ["Zameett Editorial Team"],
+      tags: post.tags,
       images: [{ url: socialImage, width: 1200, height: 630, alt: `${post.title} — Zameett journal guide` }],
     },
     twitter: { card: "summary_large_image", title: socialTitle, description: metadataDescription, images: [{ url: socialImage, alt: `${post.title} — Zameett journal guide` }] },
@@ -172,9 +173,9 @@ export default async function ArticlePage({ params }) {
           <AbayaArticleEnhancements phase="detail" slug={post.slug} />
 
           {article.comparison && <section className="article-comparison reveal" aria-labelledby="article-comparison-title">
-            <div className="article-comparison-heading"><p className="s-tag">Decision comparison</p><h2 id="article-comparison-title">{article.comparison.title}</h2><p>{article.comparison.description}</p></div>
+            <div className="article-comparison-heading"><p className="s-tag">{article.comparison.label || "Decision comparison"}</p><h2 id="article-comparison-title">{article.comparison.title}</h2><p>{article.comparison.description}</p></div>
             <div className="article-comparison-scroll" tabIndex="0" role="region" aria-label={article.comparison.title}>
-              <table>
+              <table className={article.comparison.compact ? styles.compactTable : undefined}>
                 <thead><tr>{article.comparison.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
                 <tbody>{article.comparison.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={cell}>{cell}</td>)}</tr>)}</tbody>
               </table>

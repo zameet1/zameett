@@ -1,5 +1,75 @@
+import { getPricingPackage } from "../../data/pricing.js";
+
+const starter = getPricingPackage("design-techpack-starter");
+
 const A=(intro,keyTakeaway,sections,faq=[],resourceLinks=[],comparison)=>({intro,keyTakeaway,sections:sections.map(([heading,p1,p2,bullets])=>({heading,paragraphs:[p1,p2],...(bullets?{bullets}: {})})),faq,resourceLinks,...(comparison?{comparison}: {})});
 export const SEO_ABAYA_ARTICLES={
+  "abaya-size-guide": A(
+    "If a brand uses length in inches for its abaya sizes, a size 56 measures 56 inches, or 142.24 cm, from the stated starting point to the hem. That number alone cannot tell you whether the chest fits like a medium or a large. Check which length the label describes, then compare the width and sleeves with an abaya you already wear.",
+    "A useful size chart answers two questions separately. Where will the hem fall in my usual shoes? Will the abaya close comfortably over the clothes I plan to wear underneath?",
+    [
+      [
+        "1. What does abaya size 56 mean in the UK?",
+        "A customer asks whether to order a 54 or a 56. If those labels describe the finished length in inches, the difference is 5.08 cm. Look along the chest row of the same chart. If both sizes have the same width, choosing the 56 will lower the hem without giving the customer any extra room across the bust.",
+        "For a UK collection, name the dimension in the size selector. “Length 56 in” tells the customer much more than “56”. If you also offer different fits, show both choices together, for example “Relaxed fit, 56 in length”. Only show combinations you actually offer.",
+      ],
+      [
+        "2. How to measure abaya length at home",
+        "Start with a similar abaya that falls where you like it. Lay it flat on a clean surface, smooth out the folds without pulling the fabric and fasten any closures as you would wear them. Check the brand’s diagram before placing the tape.",
+        "For a high shoulder measurement, start where the shoulder seam meets the neckline and run the tape straight down to the finished hem. Keep the tape parallel to the centre front. If the back dips lower, turn the garment over and repeat from the same shoulder point on the back.",
+        [
+          "Use the same start point on both garments. A centre-back measurement begins at a different place.",
+          "Record the front and back separately for a curved or stepped hem. Note whether the length includes lace or fringe.",
+          "Try it on with the shoes you expect to wear. Walk, sit and take a step up to check where the front edge falls.",
+        ],
+      ],
+      [
+        "3. Check chest width, sleeves and the opening",
+        "A flat chest measurement runs across the garment at a stated level. Imagine a straight, closed abaya measuring 60 cm across the front with an equally wide back. That gives a finished circumference of about 120 cm. On a 108 cm bust, the difference is 12 cm. This extra room is called ease. The example shows the calculation, and the wearer decides whether it feels comfortable.",
+        "An open abaya needs another check. If you pull the front edges together to measure the chest, you may lose the intended overlap. Record where the edges sit when worn, then reach forwards with the usual layer underneath. Check for pulling at the upper arm and see whether the cuffs still cover the wrists as intended.",
+      ],
+      [
+        "4. Build an abaya size chart from a sample",
+        "Suppose a sample is labelled 56 and the designer intended a longer back. The back measures 56 inches and the front measures 55 inches. Publishing just “Length 56” would leave the customer guessing which edge will sit above her shoes.",
+        "A clearer product note would read “Open abaya, length 56. Back 142.2 cm, front 139.7 cm, measured from the high shoulder to the hem. Designed to sit open over a dress.” These figures describe the example only. For your own style, add the actual sleeve and width measurements after checking the sample.",
+        [
+          "Identify the style, fabric, lining and fastening. Give the inner dress its own measurements if it is part of a set.",
+          "Label each column as a body or finished garment measurement. Mark widths as flat or all the way round.",
+          "Ask someone who did not prepare the chart to measure the sample using only your instructions. Resolve any difference before publishing.",
+        ],
+      ],
+      [
+        "5. What to send your abaya designer",
+        "Take one photo with the tape visible at the shoulder and another at the hem. Send the pair with the sample reference, the intended layer and a short description of the problem. “The back sits correctly, but the front catches on my trainers” gives the designer a reason to review the front edge before shortening the whole garment.",
+        "Keep the original and revised measurements in the same unit. Mark which sample you approved and carry those figures through to the customer chart. If you change the fabric or add heavier embroidery near the hem, check the way the new sample hangs before reusing the old chart.",
+      ],
+    ],
+    [
+      ["What abaya length should I choose if I am 5 ft 4 in?", "Start with the shoulder-to-hem length of a garment you like. Two people of the same height can have different shoulder heights and prefer different hem positions. Compare that measurement with the specific style and check the shoes you will wear."],
+      ["Is abaya size 56 a medium or a large?", "A length label cannot establish a UK dress size. Compare the finished chest, upper arm and hip measurements with a garment that fits you, allowing for the layers you plan to wear."],
+      ["How do I convert abaya length from inches to cm?", "Multiply the stated inches by 2.54. For example, 54 inches equals 137.16 cm. Keep the original value in your sample record and round only the displayed conversion."],
+      ["Can I use one chart for open and closed abayas?", "Only if the measurements and fit instructions apply to both cuts. A closed dress needs room to move at the hip, while an open style may have an overlap, ties or a separate inner dress. Give each cut its own notes where those details differ."],
+      ["How much does an abaya tech pack with measurements cost?", `Zameett’s ${starter.name} starts at USD ${starter.price} for one fashion design and one tech pack, including a measurement chart within the agreed size scope. Sampling and manufacturing are quoted separately. We confirm the scope and price before payment.`],
+    ],
+    [
+      ["Download the free abaya measurement sheet", "/resources/abaya-measurement-spec-template"],
+      ["See how the measurements fit into an abaya tech pack", "/blog/how-to-create-a-tech-pack-for-abayas"],
+      ["Check the Starter Package inclusions and price", "/pricing#package-design-techpack-starter"],
+      ["Explore abaya design and development at Zameett", "/"],
+    ],
+    {
+      title: "Abaya length chart in inches and cm",
+      description: "Use these conversions when a label gives the garment length in inches. The table shows lengths only. Check the style’s own size chart for width and fit.",
+      compact: true,
+      label: "Length conversion",
+      columns: ["Inches", "cm", "Compared with 56 in"],
+      rows: [50, 52, 54, 56, 58, 60, 62].map((inches) => [
+        String(inches),
+        (inches * 2.54).toFixed(2),
+        inches === 56 ? "Reference" : `${(Math.abs(inches - 56) * 2.54).toFixed(2)} cm ${inches < 56 ? "shorter" : "longer"}`,
+      ]),
+    },
+  ),
 "private-label-abaya-manufacturing":A(
 "Private-label abaya manufacturing lets a brand sell garments under its own identity, but the phrase does not describe one standard service. A project might rebrand an available supplier style, adapt a proven base or develop an original abaya from a brand brief. The commercial risk changes with the route, so confirm what is being designed, sourced, sampled, manufactured and approved before payment.",
 "Define the private-label model first. Then control the product brief, technical information, materials, sample approvals, branding, MOQ basis, quality checkpoints and delivery responsibilities in one project-specific scope.",[

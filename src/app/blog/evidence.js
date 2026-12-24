@@ -36,6 +36,11 @@ export const BLOG_SOURCE_SETS = {
 };
 
 const FIGURES = {
+  "abaya-size-guide": {
+    src: "/services/abaya-3.jpeg",
+    alt: "Open abaya illustration beside technical drawings and a measurement sheet",
+    caption: "Mark the shoulder and hem on the drawing so the person measuring the sample can follow the same line. Show a second view if the back falls lower.",
+  },
   "abaya-manufacturing-cost": {
     src: "/services/manufacturing-3.jpeg",
     alt: "Zameett product-development graphic showing fashion sketches and a studio workflow",
@@ -122,6 +127,13 @@ const FIGURES = {
 const POST_SOURCE_OVERRIDES = {
   // Do not inherit care-labelling links for commercial-planning claims they do
   // not substantiate. Add a source only when it directly supports the article.
+  "abaya-size-guide": [
+    {
+      label: "NIST Guide to the SI — length conversions",
+      href: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+      note: "The inch-to-centimetre conversion used in the length table. Each brand defines its own garment fit.",
+    },
+  ],
   "abaya-manufacturing-cost": [],
   "abaya-manufacturer-moq": [],
 };

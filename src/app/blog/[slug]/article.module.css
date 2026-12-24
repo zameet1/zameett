@@ -87,3 +87,15 @@
     padding: 22px 18px;
   }
 }
+
+table.compactTable {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  table.compactTable :is(th, td) {
+    padding: 12px 8px;
+    letter-spacing: normal;
+  }
+}
