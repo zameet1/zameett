@@ -25,7 +25,7 @@ const SEO_POST_DATA=[
   ...base,
   slug: "how-to-create-a-tech-pack",
   title: "How to Create a Tech Pack for Clothing: 12 Steps",
-  description: "Learn how to make a clothing tech pack in 12 steps. Cover flats, materials and measurements, then check what to confirm with a UK sample maker.",
+  description: "Learn how to create a tech pack for clothing in 12 steps. See how to measure a UK 10 jacket and what to check before accepting a sample quote.",
   image: "/images/14.jpeg",
   imageAlt: "Clothing tech pack workflow with technical flats, measurements and material specifications",
   readTime: "16 min read",
@@ -33,7 +33,7 @@ const SEO_POST_DATA=[
   primaryKeyword: "how to create a tech pack",
   keywords: ["how to create a clothing tech pack", "how to create a fashion tech pack", "how to make a tech pack", "create a tech pack for apparel", "clothing tech pack process"],
   date: "2026-10-08",
-  updatedDate: "2026-12-22",
+  updatedDate: "2026-12-25",
   schemaType: "HowTo",
   resourcePromo: {
     title: "Free manufacturer handoff checklist",
