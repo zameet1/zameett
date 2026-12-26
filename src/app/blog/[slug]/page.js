@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import AbayaArticleEnhancements from "@/components/AbayaArticleEnhancements";
 import AbayaClusterLinks from "@/components/AbayaClusterLinks";
 import { ABAYA_CLUSTER_PATHS } from "@/data/abayaCluster";
+import { contactHrefWithSource } from "@/lib/briefLinks";
 import { absoluteUrl, canonicalUrl, createBreadcrumbSchema, ORGANIZATION_ID } from "@/lib/seo";
 import { ARTICLES } from "../articles";
 import { POSTS, getPost } from "../posts";
@@ -57,14 +58,6 @@ export async function generateMetadata({ params }) {
 
 function sectionId(heading) { return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
 function formatDate(value) { return new Date(value + "T12:00:00Z").toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }); }
-function contactHrefWithSource(href, pagePath, serviceHref) {
-  if (!ABAYA_CLUSTER_PATHS.has(pagePath) || !href.startsWith("/contact")) return href;
-  const url = new URL(href, "https://zameett.com");
-  const serviceSlug = serviceHref?.match(/^\/(?:services|solutions)\/([^/?#]+)/)?.[1];
-  if (serviceSlug && !url.searchParams.has("service")) url.searchParams.set("service", serviceSlug);
-  url.searchParams.set("source_page", pagePath);
-  return `${url.pathname}${url.search}${url.hash}`;
-}
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
@@ -213,7 +206,7 @@ export default async function ArticlePage({ params }) {
 
           {article.resourceLinks?.length > 0 && <aside className="article-resources reveal" aria-label="Related project resources">
             <p className="s-tag">Useful Next Steps</p><h2>Continue with the right resource</h2>
-            <ul>{article.resourceLinks.map(([label, href]) => <li key={href}><Link href={href}>{label} <span aria-hidden="true">&rarr;</span></Link></li>)}</ul>
+            <ul>{article.resourceLinks.map(([label, href]) => <li key={href}><Link href={contactHrefWithSource(href, pagePath)}>{label} <span aria-hidden="true">&rarr;</span></Link></li>)}</ul>
           </aside>}
 
           <section className="article-author reveal">

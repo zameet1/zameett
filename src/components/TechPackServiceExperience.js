@@ -26,7 +26,7 @@ const steps = [
   ["04", "Review and hand over", "We apply agreed feedback, check the files and send the final pack."],
 ];
 
-export default function TechPackServiceExperience() {
+export default function TechPackServiceExperience({ quoteHref }) {
   return (
     <section className={styles.experience} aria-labelledby="tech-pack-service-experience-title">
       <div className={`${styles.intro} reveal`}>
@@ -54,7 +54,7 @@ export default function TechPackServiceExperience() {
             For a base size labelled UK 10, share any target garment measurements or fit references
             you have. We will flag open decisions when we review your brief.
           </p>
-          <Link href="/contact?service=fashion-tech-packs#project-brief-form">
+          <Link href={quoteHref}>
             Send your brief <span aria-hidden="true">&rarr;</span>
           </Link>
         </article>
