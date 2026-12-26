@@ -8,6 +8,7 @@ import TechPackServiceExperience, { TECH_PACK_FAQS } from "@/components/TechPack
 import ModestWearDevelopment, { MODEST_WEAR_FAQS } from "@/components/ModestWearDevelopment";
 import TextilePatternDevelopment, { TEXTILE_PATTERN_FAQS } from "@/components/TextilePatternDevelopment";
 import { ORGANIZATION_ID, createPageMetadata } from "@/lib/seo";
+import { briefHref } from "@/lib/briefLinks";
 import { getPackagesByCategory } from "@/data/pricing";
 import { GIGS, getGig } from "../gigs";
 import styles from "../services.module.css";
@@ -49,7 +50,8 @@ export default async function GigPage({ params }) {
     ["Production MOQ", gig.slug === "clothing-manufacturing" ? "Project-specific by product and supplier route" : "Separate if physical production is requested"],
     ["Delivery reach", gig.slug === "clothing-manufacturing" ? "Shipping route confirmed for product and destination" : "Digital handoff for UK and worldwide projects"],
   ];
-  const contactAnchor = gig.slug === "fashion-tech-packs" ? "project-brief-form" : "get-in-touch";
+  const servicePath = `/services/${gig.slug}`;
+  const quoteHref = briefHref(servicePath);
   const learningLinks = {
     "fashion-tech-packs": [
       ["Prepare a supplier handoff brief", "/resources/fashion-development-brief-checklist#manufacturer-handoff"],
@@ -140,7 +142,7 @@ export default async function GigPage({ params }) {
   };
   const serviceActions = (
     <div className="gig-actions">
-      <Link href={`/contact?service=${gig.slug}#${contactAnchor}`} className="btn btn-burg">Send Enquiry <span aria-hidden="true">&rarr;</span></Link>
+      <Link href={quoteHref} className="btn btn-burg">Send Enquiry <span aria-hidden="true">&rarr;</span></Link>
       {gig.slug === "clothing-manufacturing" && <a href="#modest-wear-development" className="btn btn-outline">Explore Development Route</a>}
       {startingPrice !== null && <a href="#service-packages" className="btn btn-outline">{"View Packages From $" + startingPrice}</a>}
       {gig.pdf && <a href={gig.pdf} target="_blank" rel="noopener noreferrer" className="btn btn-outline">View Portfolio PDF</a>}
@@ -205,7 +207,7 @@ export default async function GigPage({ params }) {
             <dl className={`${styles.detailFacts} reveal`} aria-label={`${gig.short} key facts`}>
               {serviceKeyFacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
-            {gig.slug === "fashion-tech-packs" && <TechPackServiceExperience />}
+            {gig.slug === "fashion-tech-packs" && <TechPackServiceExperience quoteHref={quoteHref} />}
             <div className="gig-body">
               <div className="gig-desc reveal">
                 {gig.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -214,7 +216,7 @@ export default async function GigPage({ params }) {
                 <h2>{gig.whyTitle}</h2>
                 <ul className="gig-list">{gig.why.map((item) => <li key={item}>{item}</li>)}</ul>
                 <p className="gig-note">{gig.note}</p>
-                <Link href={`/contact?service=${gig.slug}#${contactAnchor}`} className="btn btn-gold gig-cta">Start Your Project <span aria-hidden="true">&rarr;</span></Link>
+                <Link href={quoteHref} className="btn btn-gold gig-cta">Start Your Project <span aria-hidden="true">&rarr;</span></Link>
               </div>
             </div>
           </div>
@@ -229,7 +231,8 @@ export default async function GigPage({ params }) {
           eyebrow={packages.length ? "Published Service Packages" : "Project-Specific Pricing"}
           title={packages.length ? `Choose the right ${gig.short.toLowerCase()} scope.` : "Review the product before pricing production."}
           description={packages.length ? "See the price, key outputs, delivery and revision scope together. Your brief is reviewed before payment." : "Sampling and manufacturing costs depend on the actual garment, materials, quantity, embellishment, packaging and destination."}
-          quoteHref={`/contact?service=${gig.slug}#get-in-touch`}
+          quoteHref={quoteHref}
+          sourcePage={servicePath}
           customTitle="Modest-wear sampling and manufacturing quote"
           customDescription="We confirm capability, workable MOQ, sample route, materials, production checkpoints and delivery assumptions for the actual project."
         />

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { briefHref, briefSourceGroup } from "../src/lib/briefLinks.js";
+import { briefHref, briefSourceGroup, contactHrefWithSource } from "../src/lib/briefLinks.js";
 import { submitEnquiry } from "../src/lib/submitEnquiry.js";
 import { ABAYA_CLUSTER_PAGES } from "../src/data/abayaCluster.js";
 
@@ -10,7 +10,7 @@ test("quote links preserve the relevant service and only allow known sources", (
     ["/solutions/abaya-tech-pack-designer", "abaya-tech-pack-designer", "abaya_cluster"],
     ["/solutions/abaya-manufacturer-pakistan", "abaya-manufacturer-pakistan", "abaya_cluster"],
     ["/portfolio/tala-mahj", "custom-textile-patterns", "portfolio"],
-    ["/services/fashion-tech-packs", "fashion-tech-packs", ""],
+    ["/services/custom-textile-patterns", "custom-textile-patterns", ""],
   ]) {
     const url = new URL(briefHref(path), "https://zameett.com");
     assert.equal(url.pathname, "/contact");
@@ -23,6 +23,36 @@ test("quote links preserve the relevant service and only allow known sources", (
   assert.equal(briefHref("/"), "/contact#get-in-touch");
   assert.equal(briefSourceGroup("/portfolio/tala-mahj?extra=private"), "");
   assert.equal(briefSourceGroup("https://example.com/"), "");
+});
+
+test("tech pack briefs retain the clicked page on mobile, in the guide and on the service", () => {
+  const service = "/services/fashion-tech-packs";
+  const guide = "/blog/how-to-create-a-tech-pack";
+  const direct = "/contact?service=fashion-tech-packs#project-brief-form";
+  for (const page of [guide, service]) {
+    const url = new URL(briefHref(page), "https://zameett.com");
+    assert.equal(url.pathname, "/contact");
+    assert.equal(url.hash, "#project-brief-form");
+    assert.equal(url.searchParams.get("service"), "fashion-tech-packs");
+    assert.deepEqual(url.searchParams.getAll("source_page"), [page]);
+    assert.equal(briefSourceGroup(page), "fashion_tech_packs");
+    assert.equal(contactHrefWithSource(direct, page, service), briefHref(page));
+  }
+
+  const packageLink = "/contact?package=design-techpack-starter#get-in-touch";
+  const pkg = new URL(contactHrefWithSource(packageLink, service, service), "https://zameett.com");
+  assert.equal(pkg.searchParams.get("package"), "design-techpack-starter");
+  assert.equal(pkg.searchParams.get("source_page"), service);
+  assert.equal(pkg.searchParams.has("service"), false);
+  assert.equal(pkg.hash, "#get-in-touch");
+
+  for (const path of [guide + "?email=private", service + "#private", guide + "-other", "https://zameett.com" + service]) {
+    assert.equal(briefSourceGroup(path), "");
+    assert.equal(contactHrefWithSource(direct, path), direct);
+  }
+  assert.equal(contactHrefWithSource(service, guide), service);
+  assert.equal(contactHrefWithSource("/contact#get-in-touch", "/blog/abaya-size-guide", "/solutions/abaya-tech-pack-designer"),
+    "/contact?service=abaya-tech-pack-designer&source_page=%2Fblog%2Fabaya-size-guide#get-in-touch");
 });
 
 for (const endpoint of ["/api/contact", "/api/resource-updates"]) {

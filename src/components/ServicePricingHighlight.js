@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHrefWithSource } from "@/lib/briefLinks";
 
 export default function ServicePricingHighlight({
   packages = [],
@@ -7,6 +8,7 @@ export default function ServicePricingHighlight({
   title = "Choose the right starting scope.",
   description = "Compare the closest package, then send a brief so scope and fit can be confirmed before payment.",
   quoteHref = "/contact#get-in-touch",
+  sourcePage,
   customTitle = "Project-specific quote",
   customDescription = "Physical development and production are quoted after the product, quantity, materials, complexity and destination have been reviewed.",
   customChecklist = ["Scope and capability review", "MOQ and timeline confirmation", "Written inclusions and commercial terms"],
@@ -39,7 +41,7 @@ export default function ServicePricingHighlight({
                 <div className="service-pricing-actions">
                   <Link
                     className="service-pricing-primary"
-                    href={`/contact?package=${encodeURIComponent(item.contactParam)}#get-in-touch`}
+                    href={contactHrefWithSource(`/contact?package=${encodeURIComponent(item.contactParam)}#get-in-touch`, sourcePage)}
                   >
                     Confirm This Package <span aria-hidden="true">→</span>
                   </Link>
