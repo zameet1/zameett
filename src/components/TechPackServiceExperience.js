@@ -5,16 +5,17 @@ import styles from "./TechPackServiceExperience.module.css";
 export { TECH_PACK_FAQS };
 
 const inputs = [
-  ["Starting with a sketch?", "Send your sketches or references and describe the garment and fit you want."],
+  ["Starting with a sketch?", "Send your sketch or references, intended fit and any fabric or artwork details."],
   ["Working from a garment sample?", "Share front, back and detail photos. Include any measurements or fitting notes you want us to work from."],
   ["Updating a tech pack?", "Send the latest version and mark what should stay and what you want to change."],
+  ["Which sizes need measurements?", "List your sample size and planned range. Include your sample maker’s measurement template and preferred units if available."],
 ];
 
 const deliverables = [
   ["01", "Technical flats", "Front and back drawings show seams, openings and other details. We add close-ups where needed."],
   ["02", "Construction notes", "Notes explain how to join panels, finish edges and attach closures."],
   ["03", "Bill of materials", "A list of fabrics, lining, trims, labels and hardware, with supplier references where known."],
-  ["04", "Measurement sheet", "A chart shows where to measure the garment and the target values for the agreed sizes."],
+  ["04", "Measurement sheet", "A base size sheet gives the finished garment measurements for one sample size. A graded chart shows the targets for each agreed size."],
   ["05", "Artwork placement", "Notes show where prints, embroidery, logos or embellishments go, with scale and colour where needed."],
   ["06", "Final files", "You get a final PDF. The proposal lists any editable source files included in your package."],
 ];
@@ -49,10 +50,9 @@ export default function TechPackServiceExperience({ quoteHref }) {
             {inputs.map(([label, detail]) => <li key={label}><strong>{label}</strong> {detail}</li>)}
           </ul>
           <p>
-            Include the intended size range and any fabric or artwork details you already have.
-            If your UK sample maker uses a measurement template, send it with their preferred units.
-            For a base size labelled UK 10, share any target garment measurements or fit references
-            you have. We will flag open decisions when we review your brief.
+            <strong>Example request for a jacket</strong>
+            Please quote for a <span>UK 10</span> measurement sheet in centimetres.
+            How much would a chart for <span>UK 8–18</span> cost? Our manufacturer will grade the sewing pattern.
           </p>
           <Link href={quoteHref}>
             Send your brief <span aria-hidden="true">&rarr;</span>
