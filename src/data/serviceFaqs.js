@@ -16,8 +16,8 @@ export const TECH_PACK_FAQS = [
     answer: "Not unless those stages are explicitly included in a written proposal. Physical sampling, pattern development, grading, sourcing and manufacturing are separate services and decisions.",
   },
   {
-    question: "Does Zameett sell sewing patterns or grading as standalone services?",
-    answer: "No. Zameett does not advertise sewing-pattern development or grading as standalone services. Where they are relevant to a wider approved development route, responsibilities and deliverables must be confirmed in writing.",
+    question: "Does a graded measurement chart include pattern grading?",
+    answer: "No. A graded chart lists the finished garment measurements for each agreed size. Pattern grading means adjusting the sewing pattern pieces to make those sizes. Our standard tech pack packages exclude pattern making and grading. We do not offer either as a standalone service. If your project needs this work, confirm in writing who will do it before sampling.",
   },
   {
     question: "How are revisions and final file formats handled?",
