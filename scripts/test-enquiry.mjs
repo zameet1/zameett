@@ -25,11 +25,12 @@ test("quote links preserve the relevant service and only allow known sources", (
   assert.equal(briefSourceGroup("https://example.com/"), "");
 });
 
-test("tech pack briefs retain the clicked page on mobile, in the guide and on the service", () => {
+test("tech pack briefs retain the clicked page on mobile, in both guides and on the service", () => {
   const service = "/services/fashion-tech-packs";
   const guide = "/blog/how-to-create-a-tech-pack";
+  const example = "/blog/tech-pack-example";
   const direct = "/contact?service=fashion-tech-packs#project-brief-form";
-  for (const page of [guide, service]) {
+  for (const page of [guide, example, service]) {
     const url = new URL(briefHref(page), "https://zameett.com");
     assert.equal(url.pathname, "/contact");
     assert.equal(url.hash, "#project-brief-form");
@@ -46,7 +47,7 @@ test("tech pack briefs retain the clicked page on mobile, in the guide and on th
   assert.equal(pkg.searchParams.has("service"), false);
   assert.equal(pkg.hash, "#get-in-touch");
 
-  for (const path of [guide + "?email=private", service + "#private", guide + "-other", "https://zameett.com" + service]) {
+  for (const path of [guide + "?email=private", service + "#private", guide + "-other", example + "?ref=private", example + "-other", "https://zameett.com" + service]) {
     assert.equal(briefSourceGroup(path), "");
     assert.equal(contactHrefWithSource(direct, path), direct);
   }

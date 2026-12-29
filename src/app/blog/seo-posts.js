@@ -66,6 +66,12 @@ const SEO_POST_DATA=[
   updatedDate: "2026-12-04",
   serviceHref: "/services/fashion-tech-packs",
   serviceLabel: "Custom tech pack development",
+  quoteCta: {
+    title: "Need a tech pack for your own design?",
+    description: "For a first sample, share a sketch and your sample size. Updating an existing pack? Send the latest revision and a marked-up photo showing what needs to change.",
+    href: "/contact?service=fashion-tech-packs#project-brief-form",
+    label: "Start a tech pack brief",
+  },
   related: ["what-is-a-tech-pack", "prepare-design-for-manufacturer", "bill-of-materials-fashion"],
 },
 {...base,slug:"tech-pack-vs-spec-sheet-pattern",title:"Tech Pack vs Spec Sheet vs Sewing Pattern",description:"Compare tech packs, spec sheets and sewing patterns, including what each document controls and which files quotation, sampling and fitting may need.",image:"/images/techpack.jpeg",imageAlt:"Technical fashion documents comparing a tech pack, garment spec sheet and sewing pattern",readTime:"13 min read",category:T,primaryKeyword:"tech pack vs spec sheet",keywords:["tech pack vs sewing pattern","spec sheet vs tech pack","fashion tech pack difference","garment specification sheet"],updatedDate:"2026-09-13",serviceHref:"/services/fashion-tech-packs",serviceLabel:"Fashion technical design services",related:["what-is-a-tech-pack","tech-pack-example","prepare-design-for-manufacturer"]},
