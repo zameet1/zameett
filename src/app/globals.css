@@ -485,11 +485,13 @@ blockquote p{font-family:var(--font-cormorant),serif;font-size:18px;font-style:i
 .article-sidebar ol{list-style:none;counter-reset:guide;display:grid;gap:12px}
 .article-sidebar li{counter-increment:guide;display:grid;grid-template-columns:20px 1fr;gap:6px;font-size:12px;line-height:1.55;color:var(--mid)}
 .article-sidebar li::before{content:counter(guide,decimal-leading-zero);color:var(--gold-deep);font:500 9px/1.7 var(--font-jost),sans-serif}
-.article-sidebar a:hover{color:var(--burg)}
+.article-sidebar ol a:hover{color:var(--burg)}
 .article-sidebar-card{background:var(--burg-deep)!important;color:var(--ivory)}
 .article-sidebar-card span{color:var(--gold)!important}
 .article-sidebar-card p{font-size:12px;line-height:1.7;color:rgba(250,247,242,.6);margin-bottom:16px}
-.article-sidebar-card a{font:600 9px/1.4 var(--font-jost),sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold-lt)}
+.article-sidebar-card a{display:inline-block;padding-block:4px;font:600 11px/1.5 var(--font-jost),sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold-lt)}
+.article-sidebar-card a:is(:hover,:focus-visible){color:var(--ivory);text-decoration:underline;text-underline-offset:3px}
+.article-sidebar-card a:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
 @media(max-width:960px){
   .article-shell{grid-template-columns:1fr;padding:76px 32px 100px}
   .article-sidebar{display:none}
