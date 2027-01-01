@@ -24,6 +24,8 @@ export const SOLUTIONS = [
     galleryTitleLead: "Review silhouette, material and finish before ",
     galleryTitleAccent: "a production route is approved.",
     galleryAlt: "Illustrative abaya and modest-wear development reference",
+    galleryCtaHref: "/portfolio#portfolio-abayas",
+    galleryCtaLabel: "View Abaya References",
     contactValue: "Custom Clothing Manufacturing (Private Label)",
     trustPoints: ["Scope confirmed before payment", "Sample approval before bulk", "Modest-wear specialist review"],
     fit: "Abaya brands, modest-fashion labels and boutiques developing open or closed abayas, layered pieces, kaftan-inspired silhouettes or embellished styles. Projects are reviewed for proportion, coverage, movement, fabric behaviour, construction, size requirements and the actual supplier route before a scope is offered.",

@@ -284,6 +284,8 @@ export default function SiteChrome() {
       if (target) {
         if (!window.location.hash) {
           window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + requestedHash);
+          // replaceState does not emit the hashchange that linked controls listen for.
+          window.dispatchEvent(new Event("zameett:hash-restored"));
         }
         try {
           sessionStorage.removeItem(PENDING_HASH_KEY);
