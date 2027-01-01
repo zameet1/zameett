@@ -18,9 +18,37 @@ export default function PortfolioGallery() {
   const lightboxRef = useRef(null);
   const closeButtonRef = useRef(null);
   const returnFocusRef = useRef(null);
-  const shown = PORTFOLIO_ITEMS.filter((item) => active === "all" || item.cat === active);
+  const shown = PORTFOLIO_ITEMS.filter(
+    (item) => active === "all" || item.cat === active || item.alsoIn?.includes(active)
+  );
   const lightboxOpen = lightboxIdx !== null;
   const currentItem = lightboxOpen ? shown[lightboxIdx] : null;
+
+  useEffect(() => {
+    function syncGallery() {
+      const { hash } = window.location;
+      const isItem = PORTFOLIO_ITEMS.some((item) => hash === `#${item.slug}`);
+      if (hash && hash !== "#portfolio-abayas" && hash !== "#portfolio-gallery" && !isItem) return;
+      setActive(hash === "#portfolio-abayas" ? "abaya" : "all");
+      setLightboxIdx(null);
+    }
+
+    syncGallery();
+    window.addEventListener("hashchange", syncGallery);
+    window.addEventListener("zameett:hash-restored", syncGallery);
+    return () => {
+      window.removeEventListener("hashchange", syncGallery);
+      window.removeEventListener("zameett:hash-restored", syncGallery);
+    };
+  }, []);
+
+  function selectFilter(category) {
+    if (category !== "abaya" && window.location.hash === "#portfolio-abayas") {
+      window.history.replaceState(window.history.state, "", "#portfolio-gallery");
+    }
+    setActive(category);
+    closeLightbox();
+  }
 
   function closeLightbox() {
     setLightboxIdx(null);
@@ -96,7 +124,25 @@ export default function PortfolioGallery() {
   }, [lightboxIdx, shown.length]);
 
   return <>
-    <div className="pf-bar"><div className="pf-filters reveal" role="group" aria-label="Filter portfolio projects">{FILTERS.map((filter) => <button type="button" key={filter.cat} className={`pf-filter${active === filter.cat ? " active" : ""}`} aria-pressed={active === filter.cat} aria-controls="portfolio-grid" onClick={() => { setActive(filter.cat); closeLightbox(); }}>{filter.label}</button>)}</div><div className="pf-count"><b>{shown.length}</b> selected references</div></div>
+    <div className="pf-bar" id="portfolio-abayas">
+      <div className="pf-filters reveal" role="group" aria-label="Filter portfolio projects">
+        {FILTERS.map((filter) => (
+          <button
+            type="button"
+            key={filter.cat}
+            className={`pf-filter${active === filter.cat ? " active" : ""}`}
+            aria-pressed={active === filter.cat}
+            aria-controls="portfolio-grid"
+            onClick={() => selectFilter(filter.cat)}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+      <div className="pf-count" role="status">
+        <b>{shown.length}</b> selected {shown.length === 1 ? "reference" : "references"}
+      </div>
+    </div>
     <div className="pf-grid" id="portfolio-grid">{shown.map((item, index) => <article className="pf-item" id={item.slug} key={item.src}><button type="button" className="pf-item-button" onClick={(event) => openLightbox(index, event.currentTarget)} aria-label={`Open ${item.alt}`} aria-haspopup="dialog"><div className="pf-shot"><span className="pf-num">{String(index + 1).padStart(2, "0")}</span><span className="pf-view">View</span><CoverImage src={item.src} alt={item.alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div><div className="pf-cap"><div className="pf-cat">{item.evidence} · {item.role}</div><h3>{item.titleLead} <em>{item.titleEmphasis}</em></h3><p>{item.desc}</p></div></button></article>)}</div>
     {currentItem && <div ref={lightboxRef} id="lightbox" className="open" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-role" onClick={(event) => event.target.id === "lightbox" && closeLightbox()}>
       <button ref={closeButtonRef} type="button" className="lb-close" aria-label="Close portfolio preview" onClick={closeLightbox}>×</button>
