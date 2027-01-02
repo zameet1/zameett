@@ -25,6 +25,21 @@ test("quote links preserve the relevant service and only allow known sources", (
   assert.equal(briefSourceGroup("https://example.com/"), "");
 });
 
+test("filtered abaya briefs preserve the chosen service and only the public portfolio path", () => {
+  const target = "/contact#project-brief-form";
+  assert.equal(briefSourceGroup("/portfolio"), "portfolio");
+  assert.equal(briefHref("/portfolio"), "/contact#get-in-touch");
+  for (const service of ["abaya-manufacturer-pakistan", "abaya-tech-pack-designer"]) {
+    const path = `/solutions/${service}`;
+    assert.equal(contactHrefWithSource(target, "/portfolio", path),
+      `/contact?service=${service}&source_page=%2Fportfolio#project-brief-form`);
+    for (const source of ["/portfolio?ref=private", "/portfolio#private", "/portfolio/unknown"]) {
+      assert.equal(briefSourceGroup(source), "");
+      assert.equal(contactHrefWithSource(target, source, path), target);
+    }
+  }
+});
+
 test("tech pack briefs retain the clicked page on mobile, in both guides and on the service", () => {
   const service = "/services/fashion-tech-packs";
   const guide = "/blog/how-to-create-a-tech-pack";

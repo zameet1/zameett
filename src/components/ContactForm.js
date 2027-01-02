@@ -13,6 +13,9 @@ import styles from "./ContactForm.module.css";
 const CUSTOM = "__custom__";
 const GOOGLE_ADS_LEAD_CONVERSION = "AW-18258289518/UDVqCKWikNYcEO7GnYJE";
 const MAX_FILES_BYTES = 5 * 1024 * 1024;
+const ABAYA_TECH_PACK = "Fashion Tech Pack (Abaya / Kaftan / Modest Wear)";
+const ABAYA_PRODUCTION = "Custom Clothing Manufacturing (Private Label)";
+const ABAYA_BRIEF_CHOICES = [ABAYA_PRODUCTION, ABAYA_TECH_PACK];
 const SERVICE_CHOICES = [
   "Fashion Design & Tech Packs",
   "Textile Print Design",
@@ -89,7 +92,7 @@ function getPackagePrefill(packageParam) {
 }
 
 function getServicePrefill(serviceValue) {
-  if (serviceValue === "Fashion Tech Pack (Abaya / Kaftan / Modest Wear)") {
+  if (serviceValue === ABAYA_TECH_PACK) {
     return {
       productCategory: "Modest wear / abaya",
       projectRoute: "Design / technical development only",
@@ -128,7 +131,7 @@ function getServicePrefill(serviceValue) {
   if ([
     "Modest-Wear Manufacturing",
     "Modest-Wear Sampling & Manufacturing",
-    "Custom Clothing Manufacturing (Private Label)",
+    ABAYA_PRODUCTION,
     "Sampling & Production",
   ].includes(serviceValue)) {
     return {
@@ -210,11 +213,14 @@ export default function ContactForm({ initialService = "", initialPackageParam =
     return () => window.clearTimeout(scrollTimer);
   }, []);
   const serviceOptions = useMemo(() => {
+    if (initialSourcePage === "/portfolio" && ABAYA_BRIEF_CHOICES.includes(initialService)) {
+      return [...ABAYA_BRIEF_CHOICES, ...SERVICE_CHOICES];
+    }
     if (service && !SERVICE_CHOICES.includes(service) && service !== CUSTOM) {
       return [service, ...SERVICE_CHOICES];
     }
     return SERVICE_CHOICES;
-  }, [service]);
+  }, [initialSourcePage, initialService, service]);
 
   function applyRequestPrefill(nextService, nextPackageParam) {
     const packagePrefill = getPackagePrefill(nextPackageParam);
