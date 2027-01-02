@@ -1,7 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import CoverImage from "@/components/CoverImage";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
+import { contactHrefWithSource } from "@/lib/briefLinks";
 
 const FILTERS = [
   { cat: "all", label: "All Work" },
@@ -143,7 +145,29 @@ export default function PortfolioGallery() {
         <b>{shown.length}</b> selected {shown.length === 1 ? "reference" : "references"}
       </div>
     </div>
-    <div className="pf-grid" id="portfolio-grid">{shown.map((item, index) => <article className="pf-item" id={item.slug} key={item.src}><button type="button" className="pf-item-button" onClick={(event) => openLightbox(index, event.currentTarget)} aria-label={`Open ${item.alt}`} aria-haspopup="dialog"><div className="pf-shot"><span className="pf-num">{String(index + 1).padStart(2, "0")}</span><span className="pf-view">View</span><CoverImage src={item.src} alt={item.alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div><div className="pf-cap"><div className="pf-cat">{item.evidence} · {item.role}</div><h3>{item.titleLead} <em>{item.titleEmphasis}</em></h3><p>{item.desc}</p></div></button></article>)}</div>
+    <div className="pf-grid" id="portfolio-grid">
+      {shown.map((item, index) => <article className="pf-item" id={item.slug} key={item.src}><button type="button" className="pf-item-button" onClick={(event) => openLightbox(index, event.currentTarget)} aria-label={`Open ${item.alt}`} aria-haspopup="dialog"><div className="pf-shot"><span className="pf-num">{String(index + 1).padStart(2, "0")}</span><span className="pf-view">View</span><CoverImage src={item.src} alt={item.alt} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div><div className="pf-cap"><div className="pf-cat">{item.evidence} · {item.role}</div><h3>{item.titleLead} <em>{item.titleEmphasis}</em></h3><p>{item.desc}</p></div></button></article>)}
+      {active === "abaya" && (
+        <div className="pf-brief" role="group" aria-labelledby="abaya-brief-title">
+          <h3 className="s-title" id="abaya-brief-title">Planning your own <em>abaya?</em></h3>
+          <p>For sampling and production, tell us about your fabric, sizes and quantities. Already have a maker? Request a tech pack to share with them.</p>
+          <div className="cta-btns">
+            <Link
+              className="btn btn-burg"
+              href={contactHrefWithSource("/contact#project-brief-form", "/portfolio", "/solutions/abaya-manufacturer-pakistan")}
+            >
+              Discuss abaya production
+            </Link>
+            <Link
+              className="btn btn-outline"
+              href={contactHrefWithSource("/contact#project-brief-form", "/portfolio", "/solutions/abaya-tech-pack-designer")}
+            >
+              Request an abaya tech pack
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
     {currentItem && <div ref={lightboxRef} id="lightbox" className="open" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-role" onClick={(event) => event.target.id === "lightbox" && closeLightbox()}>
       <button ref={closeButtonRef} type="button" className="lb-close" aria-label="Close portfolio preview" onClick={closeLightbox}>×</button>
       {shown.length > 1 && <button type="button" className="lb-nav lb-prev" aria-label="Previous project" onClick={(event) => { event.stopPropagation(); showPrevious(); }}>‹</button>}

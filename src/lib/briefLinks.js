@@ -5,7 +5,7 @@ const TECH_PACK_GUIDES = new Set(["/blog/how-to-create-a-tech-pack", "/blog/tech
 // Only known public paths may be included in a brief or a conversion event.
 export function briefSourceGroup(path) {
   if (ABAYA_CLUSTER_PATHS.has(path)) return "abaya_cluster";
-  if (path === "/portfolio/tala-mahj") return "portfolio";
+  if (path === "/portfolio" || path === "/portfolio/tala-mahj") return "portfolio";
   if (TECH_PACK_GUIDES.has(path) || path === "/services/fashion-tech-packs") return "fashion_tech_packs";
   return "";
 }
